@@ -152,11 +152,6 @@
   .day h2 .dc { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .day.soon h2 .dl { color: var(--blue); }
 
-  .regs { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; font-size: 0.8rem; color: var(--muted);
-          padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
-  .regs > a { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g-faith); text-decoration: none; }
-  .regs > a:hover { text-decoration: underline; }
-  .regs b { color: var(--ink-2); font-weight: 650; }
 
   /* event rows */
   .ev { display: grid; grid-template-columns: 3.9rem 1fr; gap: 0.9rem; padding: 0.95rem 0 1rem; border-bottom: 1px solid var(--line); }
@@ -229,7 +224,6 @@
       <a href="/amarach" {{if eq .Tab "on"}}class="on" aria-current="page"{{end}}>What's on</a>
       {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on" aria-current="page"{{end}}>New</a>{{end}}
       {{if .History}}<a href="/amarach/follow" {{if eq .Tab "follow"}}class="on" aria-current="page"{{end}}>Follow</a>{{end}}
-      <a href="/amarach/regulars" {{if eq .Tab "regulars"}}class="on" aria-current="page"{{end}}>Regulars</a>
       <a href="/amarach/venues" class="wide-only{{if eq .Tab "venues"}} on{{end}}" {{if eq .Tab "venues"}}aria-current="page"{{end}}>Venues</a>
       <a href="/amarach/map" {{if eq .Tab "map"}}class="on" aria-current="page"{{end}}>Map</a>
     </nav>
@@ -393,7 +387,6 @@
   {{range $i, $d := .Days}}
   <section class="day{{if lt $i 2}}{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}} soon{{end}}{{end}}" id="{{$d.Anchor}}">
     <h2><span class="dl">{{$d.Label}}</span>{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}}<span class="dd">{{$d.Date.Format "Mon 2 January"}}</span>{{end}}{{if $d.Count}}<span class="dc">{{$d.Count}}</span>{{end}}</h2>
-    {{if $d.Regulars}}<div class="regs"><a href="/amarach/regulars">Regulars</a>{{range $d.Regulars}}<span><b>{{.Title}}</b> {{range $i, $t := .Times}}{{if $i}}, {{end}}{{$t}}{{end}} · {{.Venue.Name}}</span>{{end}}</div>{{end}}
     {{range $d.Rows}}
       {{template "amarach_event" .}}
       {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan 15:04"}}</div>{{end}}
@@ -509,47 +502,6 @@
     <ul class="todo">
     {{range .Venues}}<li><a href="{{.URL}}" rel="noopener" target="_blank">{{.Name}}</a> · {{.District}} <span class="note">· {{.Note}}</span></li>{{end}}
     </ul>
-  {{end}}
-{{template "amarach_bottom" .}}{{end}}
-
-{{define "amarach_regulars"}}{{template "amarach_top" .}}
-<style>
-  .tt { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.25rem; margin-top: 1rem; }
-  .tt-h { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-  .tt-h h2 { margin: 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
-  .tt-kind { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gc, var(--muted)); }
-  .tt table { border-collapse: collapse; width: 100%; margin-top: 0.55rem; font-size: 0.92rem; }
-  .tt td { padding: 0.35rem 0; border-top: 1px solid var(--line); vertical-align: top; }
-  .tt td:first-child { width: 45%; color: var(--muted); font-weight: 600; padding-right: 0.6rem; }
-  .tt td:last-child { font-weight: 650; font-variant-numeric: tabular-nums; }
-  .tt tr:first-child td { border-top-color: var(--ink); border-top-width: 1.5px; }
-  .tt .since { font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-top: 0.4rem; }
-  .tt .notes { margin: 0.8rem 0 0; padding: 0.7rem 0.85rem; background: var(--blue-soft); border-radius: 0.6rem; font-size: 0.84rem; }
-  .tt .notes b { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.15rem; }
-  .tt .notes p { margin: 0.15rem 0; }
-  .tt .meta { font-size: 0.76rem; color: var(--muted); margin-top: 0.6rem; }
-  .tt .meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .tt .warn { font-size: 0.8rem; color: var(--red); font-weight: 700; margin-top: 0.5rem; }
-</style>
-<main class="wrap">
-  {{range .Timetables}}
-  <section class="tt" id="{{.Venue.Slug}}">
-    <div class="tt-h">
-      <h2>{{.Venue.Name}}</h2>
-      <span class="tt-kind g-{{.Group}}">{{.Kind}} · {{.Venue.District}}</span>
-    </div>
-    <table>{{range .Lines}}<tr><td>{{.Days}}</td><td>{{.Times}}</td></tr>{{end}}</table>
-    {{if .Since}}<div class="since">{{.Since}}</div>{{end}}
-    {{if .Notes}}<div class="notes"><b>From their page</b>{{range .Notes}}<p>{{.}}</p>{{end}}</div>{{end}}
-    {{if eq .Status.State "broken"}}<div class="warn">The page has changed since these times were checked: confirm with {{.Venue.Name}} before going.</div>{{end}}
-    <div class="meta">
-      {{if .Manual}}Typed in from their page, which Amárach watches for changes. {{end}}{{if .Checked}}Checked {{.Checked}}. {{end}}
-      <a href="{{.Source}}" rel="noopener" target="_blank">Their page ↗</a> ·
-      <a href="https://www.google.com/maps/dir/?api=1&destination={{.Venue.Lat}},{{.Venue.Lng}}" rel="noopener" target="_blank">Directions ↗</a>
-    </div>
-  </section>
-  {{else}}
-  <div class="empty"><strong>Reading the timetables</strong>Refresh in a minute.</div>
   {{end}}
 {{template "amarach_bottom" .}}{{end}}
 
@@ -720,13 +672,8 @@
       let h = '<div class="pop"><div class="pop-h"><b>' + esc(p.name) + '</b><span>' + esc(p.district) + ' · ' +
         esc((groups.find(g => g.key === p.group) || {}).label || '') +
         (state.me ? ' · ' + km(state.me, [p.lat, p.lng]).toFixed(1) + ' km away' : '') + '</span></div>';
-      if (p.regular && p.regular.length) {
-        h += '<div class="pop-d">Every week</div>' + p.regular.map(r => '<div style="font-size:0.8rem;padding:0.1rem 0">' + esc(r) + '</div>').join('');
-      }
       if (!p.covered) {
         h += '<div class="pop-n" style="color:var(--muted)">Not read automatically yet</div>';
-      } else if (!evs.length && p.regular && p.regular.length) {
-        // regular times only: nothing more to say
       } else if (!evs.length) {
         h += '<div class="pop-n" style="color:var(--muted)">Nothing listed ' + WHEN_PHRASE[state.when] + '</div>';
       } else {

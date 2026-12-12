@@ -67,8 +67,6 @@ func TestEventGroup(t *testing.T) {
 		{amarach.Event{Venue: amarach.Venue{Slug: "aviva-stadium", Kind: "stadium"}, Title: "Aer Lingus College Football Classic University of Pittsburgh v University of Wisconsin-Madison"}, "sport"},
 		// Nothing to go on: the venue's kind.
 		{amarach.Event{Venue: whelans, Title: "Liam Lynch", Category: "Just Announced"}, "music"},
-		// Regular timetables keep the venue's group.
-		{amarach.Event{Venue: cathedral, Title: "Concert hall tours", Regular: true}, "faith"},
 	} {
 		if got := eventGroup(c.e); got != c.want {
 			t.Errorf("%s at %s (%q): got %s, want %s", c.e.Title, c.e.Venue.Slug, c.e.Category, got, c.want)

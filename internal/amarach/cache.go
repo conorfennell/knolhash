@@ -62,9 +62,16 @@ func (c *Cache) WithStore(st *Store) *Cache {
 	if latest, err := st.Latest(); err != nil {
 		slog.Warn("amarach: loading saved events", "error", err)
 	} else {
+		live := map[string]bool{}
+		for _, s := range c.sources {
+			live[s.Venue().Slug] = true
+		}
 		c.mu.Lock()
 		for venue, evs := range latest {
-			c.events[venue] = evs
+			// A venue whose source was taken out stays out after a restart.
+			if len(c.sources) == 0 || live[venue] {
+				c.events[venue] = evs
+			}
 		}
 		c.mu.Unlock()
 		slog.Info("amarach: loaded saved events", "venues", len(latest))
@@ -286,7 +293,7 @@ func dayLabel(d, today time.Time) string {
 func tidyTimes(evs []Event) []Event {
 	for i := range evs {
 		e := &evs[i]
-		if e.AllDay || e.Regular {
+		if e.AllDay {
 			continue
 		}
 		h, m := e.Start.Hour(), e.Start.Minute()

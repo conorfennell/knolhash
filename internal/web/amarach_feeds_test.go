@@ -45,7 +45,6 @@ func TestFeedFilter(t *testing.T) {
 		{"q=fontaines", gig, false},
 		{"size=big", gig, false},
 		{"size=big", amarach.Event{Venue: arena, Title: "Kneecap"}, true},
-		{"", amarach.Event{Venue: whelans, Title: "Mass", Regular: true}, false},
 	}
 	for _, c := range cases {
 		if got := parseFeedFilter(mustQuery(t, c.q)).match(c.e); got != c.want {

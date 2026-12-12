@@ -58,9 +58,6 @@ type Event struct {
 	// FirstSeen is when Amárach first saw this event; zero for events from a
 	// venue's baseline fetch (or when no Store is attached).
 	FirstSeen time.Time `json:"-"`
-	// Regular marks an occurrence of a recurring timetable (a daily mass,
-	// Friday prayers). Regular events are never "new".
-	Regular bool `json:"regular,omitempty"`
 }
 
 // Source fetches upcoming events for one venue.
@@ -123,9 +120,6 @@ func DefaultSources() []Source {
 		NewDouglasHyde(),
 		// NewLeinster(): leinsterrugby.ie answers our server with HTTP 202 (a bot
 		// challenge) though it serves a home connection; we don't get round that.
-		NewStAgnes(),
-		NewIslamicFoundation(),
-		NewTransportClub(),
 	}
 }
 

@@ -100,9 +100,6 @@ var bigVenues = func() map[string]bool {
 }()
 
 func (f feedFilter) match(e amarach.Event) bool {
-	if e.Regular {
-		return false
-	}
 	if f.Big && !bigVenues[e.Venue.Slug] {
 		return false
 	}
@@ -439,7 +436,7 @@ func parseAfter(s string, now time.Time) time.Time {
 type amarachFollowView struct {
 	amarachPage
 	Suggested []amarachSuggestion
-	Groups    []amarachChip   // On = in the filter being edited
+	Groups    []amarachChip // On = in the filter being edited
 	Venues    []amarachFollowVenue
 	Current   feedFilter // the filter being edited (from the URL)
 	Words     string     // its keywords, comma-separated, for the text box

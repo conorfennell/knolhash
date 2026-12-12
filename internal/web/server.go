@@ -71,7 +71,7 @@ func NewServer(db *storage.DB, wc *worldcup.Cache, lc *worldcup.LiveCache, fc *f
 		"nice":          niceTitle,
 		"today":         func() time.Time { return time.Now().In(amarach.Dublin) },
 		"isNew": func(e amarach.Event) bool {
-			return !e.Regular && !e.FirstSeen.IsZero() && time.Since(e.FirstSeen) < newWindow
+			return !e.FirstSeen.IsZero() && time.Since(e.FirstSeen) < newWindow
 		},
 		"flagEmoji": func(team string) string {
 			return worldcup.TeamFlags[team]
@@ -452,7 +452,7 @@ func (s *Server) routes() {
 	s.router.HandleFunc("/amarach/venues", withGzip(s.handleGetAmarachVenues()))
 	s.router.HandleFunc("/amarach/map", withGzip(s.handleGetAmarachMap()))
 	s.router.HandleFunc("/amarach/event.ics", s.handleGetAmarachEventICS())
-	s.router.HandleFunc("/amarach/regulars", withGzip(s.handleGetAmarachRegulars()))
+	s.router.Handle("/amarach/regulars", http.RedirectHandler("/amarach", http.StatusMovedPermanently)) // page removed Dec 2026
 	s.router.HandleFunc("/amarach/follow", withGzip(s.handleGetAmarachFollow()))
 	s.router.HandleFunc("/amarach/feed.xml", withGzip(s.handleGetAmarachFeed()))
 	s.router.HandleFunc("/amarach/feed.ics", withGzip(s.handleGetAmarachFeedICS()))

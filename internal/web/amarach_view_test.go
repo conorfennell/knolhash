@@ -100,27 +100,10 @@ func TestAmarachRendersRunsAndRepeats(t *testing.T) {
 	}
 }
 
-func TestAmarachRegulars(t *testing.T) {
+func TestAmarachRegularsGone(t *testing.T) {
 	s := newAmarachServer(t)
-	now := time.Now().In(amarach.Dublin)
-	church := amarach.Venue{Slug: "st-agnes-crumlin", Name: "St Agnes' Parish Crumlin", District: "D12", Kind: "church"}
-	tomorrow := amarach.StartOfDay(now).AddDate(0, 0, 1)
-	s.amarach.Seed("st-agnes-crumlin", []amarach.Event{
-		{Venue: church, Title: "Mass", Start: amarach.At(tomorrow, 9, 0), Regular: true},
-		{Venue: church, Title: "Mass", Start: amarach.At(tomorrow, 11, 0), Regular: true},
-	})
-	_, _, body := get(t, s, "/amarach?when=all")
-	if !strings.Contains(body, `<div class="regs">`) || !strings.Contains(body, "<b>Mass</b> 09:00, 11:00 · St Agnes") {
-		t.Error("want tomorrow's masses in one Regulars line")
-	}
-	if strings.Contains(body, `class="title">Mass<`) {
-		t.Error("a regular mass should not be an event row")
-	}
-	if !strings.Contains(body, "<b>2</b> events at <b>1</b> venue") {
-		t.Error("regular times should not count as events")
-	}
-	if code, _, body := get(t, s, "/amarach/regulars"); code != 200 || !strings.Contains(body, "Regulars") {
-		t.Errorf("/amarach/regulars: %d", code)
+	if code, _, _ := get(t, s, "/amarach/regulars"); code != 301 {
+		t.Errorf("/amarach/regulars: %d, want a redirect to the listing", code)
 	}
 }
 

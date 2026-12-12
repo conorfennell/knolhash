@@ -100,11 +100,7 @@ func (s *Store) Record(venue string, events []Event, now time.Time) error {
 		if !e.Until.IsZero() {
 			until = e.Until.Unix()
 		}
-		b := baseline
-		if e.Regular {
-			b = 1 // a recurring time coming into range is not news
-		}
-		if _, err := stmt.Exec(EventID(e), venue, e.Start.Unix(), string(data), now.Unix(), now.Unix(), b, until); err != nil {
+		if _, err := stmt.Exec(EventID(e), venue, e.Start.Unix(), string(data), now.Unix(), now.Unix(), baseline, until); err != nil {
 			return err
 		}
 	}

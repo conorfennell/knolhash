@@ -188,15 +188,10 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   filtering (when/group, kept in the URL), clustering, the side list and "Near me"
   (geolocation stays in the browser). Tiles: tile.openstreetmap.org (CARTO now needs a
   key), desaturated with CSS.
-- Regulars (`regulars.go`, `/amarach/regulars`): recurring timetables turned into 14
-  days of `Event{Regular: true}` (saved as baseline, so never "new"; left out of counts,
-  map numbers and the New page) plus a `Timetable` for the Regulars page. Shown as one
-  compact "Regulars" line per day. Islamic Foundation: newest Friday-prayers post found
-  on the news page, khutba times regexed. St Agnes' Crumlin: masses typed in by hand
-  (`stAgnesTimes`), the page's standard paragraph is compared with `stAgnesStandard`
-  and the source errors if it changes; dated notices are shown until their dates pass.
-  Transport Club: opening hours and "coming soon" notes (its gigs are only in poster
-  images, which need an LLM: not done).
+- Regulars (masses, Friday prayers, opening hours) were removed in Dec 2026: the user felt they
+  didn't fit an events guide. `/amarach/regulars` redirects to `/amarach`; St Agnes' and the Islamic
+  Foundation left the directory, the Transport Club stays as an uncovered venue (gigs only in posters).
+  Old rows stay in `amarach.db`, but the cache only warm-starts venues that still have a source.
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
 - Look (researched against Barbican, Sydney Opera House, Luma, Shotgun): a flat electric-blue
   top bar (`--blue #2433ff`) with the lowercase wordmark and sections; a big two-tone page

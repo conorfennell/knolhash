@@ -117,6 +117,28 @@ func TestCacheWarmStartAndFirstSeen(t *testing.T) {
 	}
 }
 
+// A venue whose source has been taken out doesn't come back on a restart.
+func TestCacheWarmStartSkipsRemovedSources(t *testing.T) {
+	st, err := OpenStore(filepath.Join(t.TempDir(), "amarach.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	keep, gone := Venue{Slug: "keep", Name: "Keep"}, Venue{Slug: "gone", Name: "Gone"}
+	at := time.Now().Add(72 * time.Hour)
+	if err := st.Record("keep", []Event{{Venue: keep, Title: "Gig", Start: at}}, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.Record("gone", []Event{{Venue: gone, Title: "Mass", Start: at}}, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	c := NewCache([]Source{&fakeSource{v: keep}}).WithStore(st)
+	got := c.Upcoming(time.Now())
+	if len(got) != 1 || got[0].Venue.Slug != "keep" {
+		t.Fatalf("warm start loaded %v, want only the live source's event", got)
+	}
+}
+
 func TestStoreAddedCounts(t *testing.T) {
 	st := openTestStore(t)
 	now := time.Date(2026, 12, 12, 12, 0, 0, 0, Dublin)

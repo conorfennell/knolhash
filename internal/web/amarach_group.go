@@ -87,13 +87,11 @@ func matchRules(rules []groupRule, text string) string {
 
 // eventGroup is the group an event belongs to: music, stage, sport, faith or culture.
 func eventGroup(e amarach.Event) string {
-	if !e.Regular {
-		if g := matchRules(categoryRules, e.Category); g != "" {
-			return g
-		}
-		if g := matchRules(titleRules, e.Title+" "+e.Subtitle); g != "" {
-			return g
-		}
+	if g := matchRules(categoryRules, e.Category); g != "" {
+		return g
+	}
+	if g := matchRules(titleRules, e.Title+" "+e.Subtitle); g != "" {
+		return g
 	}
 	return venueGroup(e.Venue)
 }

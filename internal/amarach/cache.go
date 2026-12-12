@@ -193,6 +193,10 @@ type Day struct {
 	Date   time.Time
 	Label  string // "Today", "Amárach", or "Sat 19 Dec"
 	Events []Event
+	// Running holds runs that started before today and are still on (theatre
+	// seasons, exhibitions). Only today has them; they are shown apart so they
+	// don't bury tonight's one-off events.
+	Running []Event
 }
 
 // GroupByDay splits time-sorted events into days, labelled relative to now.
@@ -200,22 +204,24 @@ func GroupByDay(events []Event, now time.Time) []Day {
 	n := now.In(Dublin)
 	today := time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, Dublin)
 	var days []Day
-	// A run that started before today is shown under today ("until ..."), so
-	// those go first, ahead of the time-sorted rest.
+	// A run that is on today belongs to today, in its Running list.
 	var ongoing, rest []Event
+	tomorrow := today.AddDate(0, 0, 1)
 	for _, e := range events {
-		if e.Start.Before(today) {
+		// Started before today, or a multi-day run that is on today.
+		if e.Start.Before(today) || (e.Start.Before(tomorrow) && !e.Until.IsZero() && !e.Until.Before(tomorrow)) {
 			ongoing = append(ongoing, e)
 		} else {
 			rest = append(rest, e)
 		}
 	}
-	for _, e := range append(ongoing, rest...) {
+	if len(ongoing) > 0 {
+		sort.SliceStable(ongoing, func(i, j int) bool { return ongoing[i].Until.Before(ongoing[j].Until) }) // ending soonest first
+		days = append(days, Day{Date: today, Label: dayLabel(today, today), Running: ongoing})
+	}
+	for _, e := range rest {
 		s := e.Start.In(Dublin)
 		d := time.Date(s.Year(), s.Month(), s.Day(), 0, 0, 0, 0, Dublin)
-		if d.Before(today) {
-			d = today
-		}
 		if len(days) == 0 || !days[len(days)-1].Date.Equal(d) {
 			days = append(days, Day{Date: d, Label: dayLabel(d, today)})
 		}

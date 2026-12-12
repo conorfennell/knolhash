@@ -34,9 +34,16 @@
   .chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .chips a .n { opacity: 0.6; font-weight: 500; margin-left: 0.2rem; }
   .scope { font-size: 0.85rem; margin-top: 0.6rem; }
+  details.running { margin-top: 0.4rem; border-top: 1px dashed var(--line); }
+  details.running summary { cursor: pointer; padding: 0.7rem 0; font-weight: 700; font-size: 0.9rem; }
+  details.running summary span { font-weight: 400; opacity: 0.6; font-size: 0.8rem; margin-left: 0.3rem; }
   form.search { display: flex; gap: 0.4rem; }
   form.search input { flex: 1; min-width: 0; font: inherit; font-size: 0.95rem; padding: 0.45rem 0.7rem; border: 1px solid var(--line);
                       border-radius: 0.5rem; background: var(--card); color: var(--ink); }
+  form.search { flex-wrap: wrap; }
+  form.search select { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.5rem; border: 1px solid var(--line); border-radius: 0.5rem;
+                       background: var(--card); color: var(--ink); max-width: 100%; }
+  @media (max-width: 30rem) { form.search input { flex-basis: 100%; } form.search select { flex: 1; } }
   form.search button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0 0.9rem; border: 0; border-radius: 0.5rem; background: var(--ink); color: #fff; }
   .scope a { color: var(--accent); font-weight: 700; }
 
@@ -131,7 +138,11 @@
   <div class="filters">
     <form class="search" action="/amarach" method="get" role="search">
       <input type="search" name="q" value="{{.Query}}" placeholder="Search acts, shows, venues…" aria-label="Search events">
-      {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}{{if .Venue}}<input type="hidden" name="venue" value="{{.Venue}}">{{end}}
+      {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}
+      <select name="venue" aria-label="Venue" onchange="this.form.submit()">
+        <option value="">All venues</option>
+        {{range .VenueOptions}}<option value="{{.Href}}"{{if .On}} selected{{end}}>{{.Label}} ({{.Count}})</option>{{end}}
+      </select>
       <button type="submit">Search</button>
     </form>
     <div class="chips">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>
@@ -157,6 +168,15 @@
     {{range $d.Events}}
       {{template "amarach_event" .}}
       {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan 15:04"}}</div>{{end}}
+    {{end}}
+    {{if $d.Running}}
+    <details class="running"{{if or (ne $view.Mode "all") (not $d.Events) (le (len $d.Running) 3)}} open{{end}}>
+      <summary>{{if $d.Events}}Also running{{else}}Running now{{end}}: {{len $d.Running}} show{{if ne (len $d.Running) 1}}s{{end}} and exhibitions <span>ending soonest first</span></summary>
+      {{range $d.Running}}
+        {{template "amarach_event" .}}
+        {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan 15:04"}}</div>{{end}}
+      {{end}}
+    </details>
     {{end}}
   </section>
   {{end}}

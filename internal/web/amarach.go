@@ -75,7 +75,8 @@ type amarachView struct {
 	WhenChips          []amarachChip
 	GroupChips         []amarachChip
 	VenueName          string
-	Hidden             int // upcoming events outside the time window
+	VenueOptions       []amarachChip // venue dropdown: every venue with upcoming events, A–Z
+	Hidden             int           // upcoming events outside the time window
 }
 
 type amarachChip struct {
@@ -173,6 +174,19 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			}
 			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue, v.Query)})
 		}
+
+		perVenue := map[string]int{}
+		names := map[string]string{}
+		for _, e := range all {
+			perVenue[e.Venue.Slug]++
+			names[e.Venue.Slug] = e.Venue.Name
+		}
+		for slug, n := range perVenue {
+			v.VenueOptions = append(v.VenueOptions, amarachChip{Label: names[slug], Href: slug, Count: n, On: slug == v.Venue})
+		}
+		sort.Slice(v.VenueOptions, func(i, j int) bool {
+			return strings.TrimPrefix(v.VenueOptions[i].Label, "The ") < strings.TrimPrefix(v.VenueOptions[j].Label, "The ")
+		})
 
 		s.fillDays(&v, shown, now)
 		if len(all) > 0 {

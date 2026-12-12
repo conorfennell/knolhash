@@ -102,8 +102,9 @@ func TestOngoingRunShownToday(t *testing.T) {
 		t.Fatalf("ongoing run dropped: %v", got)
 	}
 	days := GroupByDay(got, snapshotNow)
-	if len(days) != 1 || days[0].Label != "Today" || days[0].Events[0].Title != "Panto" {
-		t.Errorf("want the run first under Today, got %+v", days)
+	if len(days) != 1 || days[0].Label != "Today" || len(days[0].Running) != 1 || days[0].Running[0].Title != "Panto" ||
+		len(days[0].Events) != 1 || days[0].Events[0].Title != "Gig" {
+		t.Errorf("want the run in Today's Running list and the gig in its events, got %+v", days)
 	}
 }
 

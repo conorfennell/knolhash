@@ -330,3 +330,25 @@ func TestHelix(t *testing.T) {
 		}
 	}
 }
+
+func TestGrandSocial(t *testing.T) {
+	evs, err := NewGrandSocial().parse(read(t, "grand-social.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 15 {
+		t.Fatalf("got %d events", len(evs))
+	}
+	var beoga *Event
+	for i, e := range evs {
+		if strings.Contains(e.Title, "BEOGA") {
+			beoga = &evs[i]
+		}
+		if e.AllDay || e.Start.Location() != Dublin {
+			t.Errorf("%s: want an exact Dublin time", e.Title)
+		}
+	}
+	if beoga == nil || beoga.Start.Format("2006-01-02 15:04") != "2026-12-14 20:00" || !strings.Contains(beoga.URL, "ticketmaster.ie") {
+		t.Errorf("Beoga: %+v", beoga)
+	}
+}

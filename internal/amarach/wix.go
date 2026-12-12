@@ -200,3 +200,118 @@ func (w *WixRepeater) parse(body []byte, now time.Time) ([]Event, error) {
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Start.Before(out[j].Start) })
 	return out, nil
 }
+
+// WixEvents reads a page built with the Wix Events app. Its server-rendered
+// "wix-warmup-data" holds the widget's events as JSON with exact start times
+// (UTC) and, for most, the external ticket link. The widget shows the first
+// page of events (Grand Social: 18, about five weeks); the rest load in the
+// browser through Wix's private API, which Amárach does not call.
+type WixEvents struct {
+	Slug     string
+	PageURL  string
+	Category string
+}
+
+// NewGrandSocial reads The Grand Social (Liffey Street).
+func NewGrandSocial() *WixEvents {
+	return &WixEvents{Slug: "grand-social", PageURL: "https://www.thegrandsocial.ie/all-events"}
+}
+
+func (w *WixEvents) Venue() Venue {
+	v := dirVenue(w.Slug)
+	v.URL = w.PageURL
+	return v
+}
+
+func (w *WixEvents) Fetch(ctx context.Context, client *http.Client, now time.Time) ([]Event, error) {
+	body, err := get(ctx, client, w.PageURL)
+	if err != nil {
+		return nil, err
+	}
+	return w.parse(body, now)
+}
+
+type wixEvent struct {
+	Title      string `json:"title"`
+	Slug       string `json:"slug"`
+	Scheduling struct {
+		Config struct {
+			ScheduleTbd bool   `json:"scheduleTbd"`
+			StartDate   string `json:"startDate"`
+		} `json:"config"`
+	} `json:"scheduling"`
+	Registration struct {
+		External struct {
+			Registration string `json:"registration"`
+		} `json:"external"`
+	} `json:"registration"`
+}
+
+// findWixEvents walks the warmup data for lists named "events" whose items
+// carry "scheduling": the Events widget, wherever the page put it.
+func findWixEvents(v any, out *[]json.RawMessage) {
+	switch t := v.(type) {
+	case map[string]any:
+		if list, ok := t["events"].([]any); ok && len(list) > 0 {
+			if first, ok := list[0].(map[string]any); ok && first["scheduling"] != nil {
+				for _, item := range list {
+					b, _ := json.Marshal(item)
+					*out = append(*out, b)
+				}
+				return
+			}
+		}
+		for _, c := range t {
+			findWixEvents(c, out)
+		}
+	case []any:
+		for _, c := range t {
+			findWixEvents(c, out)
+		}
+	}
+}
+
+func (w *WixEvents) parse(body []byte, now time.Time) ([]Event, error) {
+	m := wixWarmupRe.FindSubmatch(body)
+	if m == nil {
+		return nil, errors.New(w.Slug + ": no wix-warmup-data on the page (layout changed?)")
+	}
+	var warm map[string]any
+	if err := json.Unmarshal(m[1], &warm); err != nil {
+		return nil, errors.New(w.Slug + ": wix-warmup-data: " + err.Error())
+	}
+	var raws []json.RawMessage
+	findWixEvents(warm["appsWarmupData"], &raws)
+	if len(raws) == 0 {
+		return nil, errors.New(w.Slug + ": no Wix Events list in wix-warmup-data (layout changed?)")
+	}
+	today := StartOfDay(now)
+	seen := map[string]bool{}
+	var out []Event
+	for _, raw := range raws {
+		var we wixEvent
+		if json.Unmarshal(raw, &we) != nil || we.Scheduling.Config.ScheduleTbd {
+			continue
+		}
+		start, err := time.Parse(time.RFC3339, we.Scheduling.Config.StartDate)
+		if err != nil {
+			continue
+		}
+		e := Event{Venue: w.Venue(), Title: strings.TrimSpace(we.Title), Start: start.In(Dublin), Category: w.Category, URL: w.PageURL}
+		if u := we.Registration.External.Registration; strings.HasPrefix(u, "http") {
+			e.URL = u
+		}
+		if e.Title == "" || e.Start.Before(today) {
+			continue
+		}
+		if id := EventID(e); !seen[id] {
+			seen[id] = true
+			out = append(out, e)
+		}
+	}
+	if len(out) == 0 {
+		return nil, errors.New(w.Slug + ": Wix Events list had no upcoming events")
+	}
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Start.Before(out[j].Start) })
+	return out, nil
+}

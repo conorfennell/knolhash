@@ -133,6 +133,25 @@ func NewProjectArtsCentre() *Ticketsolve {
 		SkipVenues: []string{"mud island", "sponsor"}}
 }
 
+func NewCivicTheatre() *Ticketsolve {
+	return &Ticketsolve{Slug: "civic-theatre", Box: "civictheatre", Listing: "https://www.civictheatre.ie/whats-on/"}
+}
+
+func NewPavilionTheatre() *Ticketsolve {
+	return &Ticketsolve{Slug: "pavilion-theatre", Box: "paviliontheatre", Listing: "https://www.paviliontheatre.ie/"}
+}
+
+func NewBewleys() *Ticketsolve {
+	return &Ticketsolve{Slug: "bewleys-cafe-theatre", Box: "bewleyscafetheatre", Listing: "https://www.bewleyscafetheatre.com/"}
+}
+
+// NewLittleMuseum reads the Little Museum of Dublin's one-off events; its
+// daily guided and walking tours (thousands of slots) are left out.
+func NewLittleMuseum() *Ticketsolve {
+	return &Ticketsolve{Slug: "little-museum", Box: "littlemuseum", Listing: "https://www.littlemuseum.ie/",
+		SkipVenues: []string{"walking tour"}, Skip: []string{"tour", "guided", "experience", "self-guided", "admission"}}
+}
+
 func NewSmockAlley() *Ticketsolve {
 	return &Ticketsolve{Slug: "smock-alley", Box: "smockalley", Listing: "https://smockalley.com/whats-on/"}
 }

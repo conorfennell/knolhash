@@ -8,40 +8,40 @@ christ-church-cathedral	Christ Church Cathedral	D08	church	small	A	53.34338	-6.2
 bord-gais-energy-theatre	Bord Gáis Energy Theatre	D02	theatre	big	B	53.34425	-6.24004	https://www.bordgaisenergytheatre.ie/shows-listing/	52 dates in server HTML, 7 ticket links
 gaiety-theatre	Gaiety Theatre	D02	theatre	big	B	53.34048	-6.26160	https://www.gaietytheatre.ie/events/	70 dates in server HTML
 helix	Helix	D09	theatre	big	B	53.38639	-6.25944	https://www.thehelix.ie/whats-on	169 dates in server HTML
-rds	RDS	D04	arena	big	B	53.32765	-6.22892	https://www.rds.ie/whats-on	401 dates in server HTML
+rds	RDS	D04	arena	big	B	53.32765	-6.22892	https://www.rds.ie/whats-on	what's-on list; members-only events skipped
 vicar-street	Vicar Street	D08	music	big	B	53.34235	-6.27787	https://www.vicarstreet.com/all-shows-at-vicar-street.html	143 dates in server HTML, 108 ticket links
-aviva-stadium	Aviva Stadium	D04	stadium	big	B	53.33528	-6.22833	https://www.avivastadium.ie/whats-on	16 dates in server HTML
-national-concert-hall	National Concert Hall	D02	music	big	C	53.33464	-6.25909	https://www.nch.ie/calendar/	events loaded by JavaScript (Umbraco); the listing pages hold only navigation
+aviva-stadium	Aviva Stadium	D04	stadium	big	B	53.33528	-6.22833	https://www.avivastadium.ie/whats-on	what's-on list
+national-concert-hall	National Concert Hall	D02	music	big	B	53.33464	-6.25909	https://www.nch.ie/calendar/	server-rendered month calendar, /calendar?date=YYYY-MM-01
 croke-park	Croke Park	D03	stadium	big	B	53.36080	-6.25110	https://crokepark.ie/meetings-events	no dated listing (Dec 2026): concerts only in news posts, the What's on page is museum tours
 national-stadium	National Stadium	D08	arena	big	B	53.33080	-6.28033	https://www.thenationalstadium.ie	Ticketmaster links carry name + date (13 parse); others use /artist/ links. Ticketmaster venue id 198253
 button-factory	Button Factory	D02	music	mid	B	53.34492	-6.26459	https://buttonfactory.ie/shows	250 dates in server HTML, 3 ticket links
-light-house-cinema	Light House Cinema	D07	cinema	mid	B	53.34878	-6.27917	https://www.lighthousecinema.ie/event-cinema	45 dates in server HTML
+light-house-cinema	Light House Cinema	D07	cinema	mid	B	53.34878	-6.27917	https://www.lighthousecinema.ie/event-cinema	event-cinema page HTML
 mill-theatre	Mill Theatre Dundrum	D16	theatre	mid	B	53.28844	-6.24307	https://www.milltheatre.ie/whats-on/	30 dates in server HTML, 1 ticket links
-grand-social	The Grand Social	D01	music	mid	B	53.34690	-6.26346	https://www.thegrandsocial.ie/all-events	50 dates in server HTML, 3 ticket links
+grand-social	The Grand Social	D01	music	mid	A	53.34690	-6.26346	https://www.thegrandsocial.ie/all-events	Wix Events warmup JSON (first page)
 workmans-club	The Workman's Club	D02	music	mid	B	53.34532	-6.26649	https://theworkmansclub.com/events/	72 dates in server HTML, 12 ticket links
-laughter-lounge	Laughter Lounge	D01	comedy	mid	B	53.34798	-6.25845	https://laughterlounge.com/collections/december-xmas-tickets	20 dates in server HTML
+laughter-lounge	Laughter Lounge	D01	comedy	mid	A	53.34798	-6.25845	https://laughterlounge.com/collections/december-xmas-tickets	Shopify /products.json
 draiocht	Draíocht	D15	theatre	mid	B	53.39100	-6.39183	https://www.draiocht.ie/whats-on	16 dates in server HTML, 1 ticket links
 abbey-theatre	Abbey Theatre	D01	theatre	mid	B	53.34849	-6.25722	https://www.abbeytheatre.ie/whats-on/?filter=all	15 dates in server HTML
 smock-alley	Smock Alley Theatre	D08	theatre	mid	B	53.34475	-6.26909	https://smockalley.com/whats-on/	14 dates in server HTML, 1 ticket links
 gate-theatre	Gate Theatre	D01	theatre	mid	B	53.35306	-6.26222	https://gatetheatre.ie/whats-on/	13 dates in server HTML
-imma	IMMA	D08	museum	mid	B	53.34308	-6.30004	https://imma.ie/whats-on/	12 dates in server HTML
+imma	IMMA	D08	museum	mid	B	53.34308	-6.30004	https://imma.ie/whats-on/	what's-on grid; recurring tours skipped
 national-gallery	National Gallery of Ireland	D02	museum	mid	B	53.34091	-6.25255	https://www.nationalgallery.ie/whats-on	12 dates in server HTML, 1 ticket links
 sugar-club	The Sugar Club	D02	music	mid	B	53.3361	-6.2582	https://thesugarclub.com/tickets/	11 dates in server HTML
-ifi	Irish Film Institute	D02	cinema	mid	B	53.34463	-6.26490	https://ifi.ie/whats-on	10 dates in server HTML
-moli	MoLI	D02	museum	mid	B	53.33675	-6.26022	https://moli.ie/events	10 dates in server HTML
-project-arts-centre	Project Arts Centre	D02	theatre	mid	B	53.34500	-6.26624	https://projectartscentre.ie/events/	10 dates in server HTML
+ifi	Irish Film Institute	D02	cinema	mid	B	53.34463	-6.26490	https://ifi.ie/whats-on	one /whats-on?date= page per day
+moli	MoLI	D02	museum	mid	B	53.33675	-6.26022	https://moli.ie/events	events page cards
+project-arts-centre	Project Arts Centre	D02	theatre	mid	A	53.34500	-6.26624	https://projectartscentre.ie/events/	Ticketsolve feed (projectartscentre)
 richmond-park	Richmond Park	D08	stadium	mid	B	53.34083	-6.31667	https://stpatsfc.com/fixtures.php	fixtures table empty in the off-season (Dec 2026); add when the 2027 fixtures are out
 dublin-castle	Dublin Castle	D02	heritage	mid	B	53.34289	-6.26743	https://www.dublincastle.ie/events-calendar/	events-calendar page 404s (Dec 2026), outdoor-events empty: nothing to read yet
 whelans	Whelan's	D02	music	mid	B	53.33660	-6.26570	https://www.whelanslive.com/events/	8 dates in server HTML, 1 ticket links
-st-patricks-cathedral	St Patrick's Cathedral	D08	church	small	B	53.33944	-6.27139	https://www.stpatrickscathedral.ie/events	15 dates in server HTML, 1 ticket links
+st-patricks-cathedral	St Patrick's Cathedral	D08	church	small	A	53.33944	-6.27139	https://www.stpatrickscathedral.ie/events	admin-ajax load_events (the page's own request)
 the-ark	The Ark	D02	theatre	small	B	53.34495	-6.26505	https://ark.ie/events	12 dates in server HTML, 1 ticket links
 islamic-foundation	Islamic Foundation of Ireland	D08	mosque	small	B	53.33087	-6.28190	https://islamicfoundation.ie/news/	seasonal 'Friday Prayers' news post, URL changes each season: find newest post, regex the times
 convention-centre	Convention Centre Dublin	D01	conference	big	C	53.34790	-6.23960	https://www.theccd.ie/?s=Event+types	no events page found automatically: mostly conferences, check by hand
-3arena	3Arena	D01	arena	big	C	53.34750	-6.22861	https://3arena.ie/events?sort=upcoming&type=all	events loaded by JS: no dates in HTML; find its JSON endpoint
+3arena	3Arena	D01	arena	big	A	53.34750	-6.22861	https://3arena.ie/events?sort=upcoming&type=all	search/events JSON (limit=200); show-type filters give categories
 axis-ballymun	axis Ballymun	D09	arts_centre	mid	C	53.39582	-6.26294	https://axis-ballymun.ie	near-empty HTML: JS app or redirect, check by hand
 chester-beatty	Chester Beatty	D02	museum	mid	C	53.34220	-6.26745	https://chesterbeatty.ie/whats-on/	only 4 dates in HTML: likely JS-loaded or prose
 opium	Opium	D02	music	mid	C	53.33665	-6.26600	https://opium.ie/dublin-gigs-blog/	only 2 dates in HTML: likely JS-loaded or prose
-bewleys-cafe-theatre	Bewley's Café Theatre	D02	theatre	small	C	53.3418	-6.26	https://bewleyscafetheatre.com	little server-rendered content: JS app, needs its API or a headless browser
+bewleys-cafe-theatre	Bewley's Café Theatre	D02	theatre	small	A	53.3418	-6.26	https://bewleyscafetheatre.com	Ticketsolve feed (bewleyscafetheatre)
 fibber-magees	Fibber Magee's	D01	music	small	C	53.353	-6.2633	https://www.fibbermagees.ie/events	little server-rendered content: JS app, needs its API or a headless browser
 lost-lane	Lost Lane	D02	music	small	C	53.341	-6.2605	https://www.lostlane.ie	little server-rendered content: JS app, needs its API or a headless browser
 pepper-canister	Pepper Canister Church	D02	church	small	C	53.33683	-6.24376	https://www.peppercanister.ie	near-empty HTML: JS app or redirect, check by hand
@@ -50,10 +50,12 @@ st-agnes-crumlin	St Agnes' Parish Crumlin	D12	church	small	D	53.31883	-6.31587	h
 cobblestone	The Cobblestone	D07	music	small	D	53.34986	-6.27782	https://www.cobblestonepub.ie	nightly trad sessions: a recurring schedule, little dated content
 transport-club-crumlin	Transport Club Crumlin	D12	social_club	small	D	53.32589	-6.29040	https://www.transportclubcrumlin.com	dates only in poster images (still showing October); opening hours in text
 dalymount-park	Dalymount Park	D07	stadium	mid	E	53.36208	-6.27494	https://www.bohemians.ie	rejected our fetch: check by hand
-civic-theatre	Civic Theatre Tallaght	D24	theatre	mid	E	53.28846	-6.37213	https://www.civictheatre.ie	rejected our fetch: check by hand
+civic-theatre	Civic Theatre Tallaght	D24	theatre	mid	A	53.28846	-6.37213	https://www.civictheatre.ie	Ticketsolve feed (civictheatre)
 epic	EPIC The Irish Emigration Museum	D01	museum	mid	E	53.34880	-6.24787	https://epicchq.com	rejected our fetch: check by hand
 hugh-lane	Hugh Lane Gallery	D01	museum	mid	E	53.35437	-6.26483	https://www.hughlane.ie	HTTP 403 bot protection
 tolka-park	Tolka Park	D09	stadium	mid	E	53.36750	-6.25194	https://shelbournefc.ie	rejected our fetch: check by hand
 bello-bar	Bello Bar	D08	music	small	E	53.33070	-6.26555	https://www.bellobar.ie	domain does not resolve: real URL needed
 icc-clonskeagh	Islamic Cultural Centre Clonskeagh	D14	mosque	small	E	53.30455	-6.23372	https://www.iccireland.ie	timed out: check by hand
 the-complex	The Complex	D07	arts_centre	small	E	53.3492	-6.274	https://thecomplex.ie	404 at guessed URL: real URL needed
+pavilion-theatre	Pavilion Theatre Dún Laoghaire	Dún Laoghaire	theatre	mid	A	53.29394	-6.13392	https://www.paviliontheatre.ie/	Ticketsolve feed (paviliontheatre)
+little-museum	Little Museum of Dublin	D02	museum	small	A	53.33981	-6.25848	https://www.littlemuseum.ie/	Ticketsolve feed (littlemuseum); daily tours skipped; pin at no. 15 St Stephen's Green, building unlabelled

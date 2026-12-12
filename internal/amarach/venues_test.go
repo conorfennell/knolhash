@@ -607,3 +607,21 @@ func TestNCH(t *testing.T) {
 		}
 	}
 }
+
+func TestMoreTicketsolve(t *testing.T) {
+	for _, c := range []struct {
+		src  *Ticketsolve
+		file string
+		min  int
+	}{{NewCivicTheatre(), "civictheatre.xml", 40}, {NewPavilionTheatre(), "paviliontheatre.xml", 80}, {NewLittleMuseum(), "littlemuseum.xml", 1}} {
+		evs, err := c.src.parse(read(t, c.file), snapshotNow)
+		if err != nil || len(evs) < c.min {
+			t.Errorf("%s: %d events, err %v", c.file, len(evs), err)
+		}
+		for _, e := range evs {
+			if c.file == "littlemuseum.xml" && strings.Contains(strings.ToLower(e.Title), "tour") {
+				t.Errorf("tour kept: %q", e.Title)
+			}
+		}
+	}
+}

@@ -543,3 +543,19 @@ func TestRDS(t *testing.T) {
 		}
 	}
 }
+
+func TestAviva(t *testing.T) {
+	evs, err := NewAviva().(*cardSource).parseBody(read(t, "aviva.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, e := range evs {
+		got[e.Start.Format("2006-01-02")+" "+e.Title] = e.URL
+	}
+	for _, want := range []string{"2027-02-05 Guinness 6 Nations 2027 - Ireland v England", "2027-06-23 Bruno Mars", "2027-06-25 Bruno Mars"} {
+		if _, ok := got[want]; !ok {
+			t.Errorf("missing %q in %v", want, got)
+		}
+	}
+}

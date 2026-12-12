@@ -103,6 +103,7 @@ func DefaultSources() []Source {
 		NewMoLI(),
 		NewIMMA(),
 		NewRDS(),
+		NewAviva(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

@@ -35,7 +35,8 @@ var categoryRules = []groupRule{
 // titleRules are for events with no useful category. Kept to words that are
 // rarely misleading in a show's name.
 var titleRules = []groupRule{
-	{group: "sport", words: []string{"boxing", "fight night", "championship", "wrestling", "darts"}}, // not "vs": "Ukulele Tuesday vs Sonic Uke"
+	{group: "sport", words: []string{"boxing", "fight night", "championship", "wrestling", "darts",
+		"v", "6 nations", "six nations", "nations league", "final", "finals", "euro", "league", "cup", "football", "rugby", "hurling", "gaelic"}}, // a lone "v" is a fixture; not "vs": "Ukulele Tuesday vs Sonic Uke"
 	{group: "stage", words: []string{"comedy", "comedian", "stand-up", "stand up", "panto", "pantomime", "ballet", "the musical",
 		"magician", "psychic", "circus", "theatre company", "a play", "story slam", "storytelling", "poetry"}},
 	{group: "culture", words: []string{"film", "screening", "exhibition", "lecture", "in conversation", "workshop"}},
@@ -49,17 +50,27 @@ var venueGroups = map[string]string{
 	"helix":                 "music",   // mostly concerts; panto and ballet are caught by title
 	"st-patricks-cathedral": "music",   // its listings are concerts; services are not listed
 	"rds":                   "culture", // public listings are shows, fairs and exhibitions
+	"aviva-stadium":         "music",   // concerts are bare artist names; fixtures are caught by title
+	"croke-park":            "music",
 }
 
 func init() {
 	for _, rules := range [][]groupRule{categoryRules, titleRules} {
 		for i, r := range rules {
-			quoted := make([]string, len(r.words))
-			for j, w := range r.words {
-				quoted[j] = regexp.QuoteMeta(w)
+			var long, short []string
+			for _, w := range r.words {
+				if len(w) == 1 {
+					short = append(short, regexp.QuoteMeta(w)) // "v" takes no plural: "vs" is not a fixture
+				} else {
+					long = append(long, regexp.QuoteMeta(w))
+				}
 			}
 			// Whole words only: "mass" must not match "Christmas", nor "class" "Classical".
-			rules[i].re = regexp.MustCompile(`(?i)\b(?:` + strings.Join(quoted, "|") + `)s?\b`)
+			pat := `\b(?:` + strings.Join(long, "|") + `)s?\b`
+			if len(short) > 0 {
+				pat += `|\b(?:` + strings.Join(short, "|") + `)\b`
+			}
+			rules[i].re = regexp.MustCompile(`(?i)` + pat)
 		}
 	}
 }

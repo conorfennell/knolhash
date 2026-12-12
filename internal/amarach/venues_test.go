@@ -625,3 +625,18 @@ func TestMoreTicketsolve(t *testing.T) {
 		}
 	}
 }
+
+func TestOpium(t *testing.T) {
+	evs, err := NewOpium().parseMonth(read(t, "opium-2027-02.html"), 2027, snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 5 {
+		t.Fatalf("got %d events", len(evs))
+	}
+	for _, e := range evs {
+		if e.Title == "" || e.AllDay || e.Start.Month() != time.February || !strings.HasPrefix(e.Price, "€") || strings.Contains(e.Title, "/") {
+			t.Errorf("bad event %+v", e)
+		}
+	}
+}

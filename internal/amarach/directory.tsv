@@ -30,8 +30,8 @@ sugar-club	The Sugar Club	D02	music	mid	B	53.3361	-6.2582	https://thesugarclub.c
 ifi	Irish Film Institute	D02	cinema	mid	B	53.34463	-6.26490	https://ifi.ie/whats-on	10 dates in server HTML
 moli	MoLI	D02	museum	mid	B	53.33675	-6.26022	https://moli.ie/events	10 dates in server HTML
 project-arts-centre	Project Arts Centre	D02	theatre	mid	B	53.34500	-6.26624	https://projectartscentre.ie/events/	10 dates in server HTML
-richmond-park	Richmond Park	D08	stadium	mid	B	53.34083	-6.31667	https://stpatsfc.com/fixtures.php	10 dates in server HTML
-dublin-castle	Dublin Castle	D02	heritage	mid	B	53.34289	-6.26743	https://www.dublincastle.ie/events-calendar/	8 dates in server HTML
+richmond-park	Richmond Park	D08	stadium	mid	B	53.34083	-6.31667	https://stpatsfc.com/fixtures.php	fixtures table empty in the off-season (Dec 2026); add when the 2027 fixtures are out
+dublin-castle	Dublin Castle	D02	heritage	mid	B	53.34289	-6.26743	https://www.dublincastle.ie/events-calendar/	events-calendar page 404s (Dec 2026), outdoor-events empty: nothing to read yet
 whelans	Whelan's	D02	music	mid	B	53.33660	-6.26570	https://www.whelanslive.com/events/	8 dates in server HTML, 1 ticket links
 st-patricks-cathedral	St Patrick's Cathedral	D08	church	small	B	53.33944	-6.27139	https://www.stpatrickscathedral.ie/events	15 dates in server HTML, 1 ticket links
 the-ark	The Ark	D02	theatre	small	B	53.34495	-6.26505	https://ark.ie/events	12 dates in server HTML, 1 ticket links

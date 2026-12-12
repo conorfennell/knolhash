@@ -11,7 +11,9 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	neturl "net/url"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -95,6 +97,7 @@ func DefaultSources() []Source {
 		NewGrandSocial(),
 		NewLaughterLounge(),
 		NewIFI(),
+		NewStPatricks(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),
@@ -103,7 +106,16 @@ func DefaultSources() []Source {
 
 // get fetches url and returns its body, failing on any non-200 status.
 func get(ctx context.Context, client *http.Client, url string) ([]byte, error) {
-	b, wait, err := getOnce(ctx, client, url)
+	return fetchURL(ctx, client, http.MethodGet, url, nil)
+}
+
+// post sends a form, as a venue's own page does to load its listings.
+func post(ctx context.Context, client *http.Client, url string, form neturl.Values) ([]byte, error) {
+	return fetchURL(ctx, client, http.MethodPost, url, form)
+}
+
+func fetchURL(ctx context.Context, client *http.Client, method, url string, form neturl.Values) ([]byte, error) {
+	b, wait, err := fetchOnce(ctx, client, method, url, form)
 	if wait > 0 {
 		// Throttled (429/503): wait as asked, once, and try again with the same
 		// identity. A site that keeps refusing is reported as failing.
@@ -112,7 +124,7 @@ func get(ctx context.Context, client *http.Client, url string) ([]byte, error) {
 			return nil, err
 		case <-time.After(wait):
 		}
-		b, _, err = getOnce(ctx, client, url)
+		b, _, err = fetchOnce(ctx, client, method, url, form)
 	}
 	return b, err
 }
@@ -120,19 +132,26 @@ func get(ctx context.Context, client *http.Client, url string) ([]byte, error) {
 // retryWait is how long to wait before the one retry of a throttled request.
 var retryWait = 15 * time.Second
 
-func getOnce(ctx context.Context, client *http.Client, url string) ([]byte, time.Duration, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+func fetchOnce(ctx context.Context, client *http.Client, method, url string, form neturl.Values) ([]byte, time.Duration, error) {
+	var body io.Reader
+	if form != nil {
+		body = strings.NewReader(form.Encode())
+	}
+	req, err := http.NewRequestWithContext(ctx, method, url, body)
 	if err != nil {
 		return nil, 0, err
 	}
 	req.Header.Set("User-Agent", UserAgent)
+	if form != nil {
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	}
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, 0, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		err := fmt.Errorf("GET %s: HTTP %d", url, resp.StatusCode)
+		err := fmt.Errorf("%s %s: HTTP %d", method, url, resp.StatusCode)
 		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
 			wait := retryWait
 			if n, perr := strconv.Atoi(resp.Header.Get("Retry-After")); perr == nil && n > 0 && n <= 60 {

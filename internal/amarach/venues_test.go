@@ -404,3 +404,31 @@ func TestIFI(t *testing.T) {
 		t.Errorf("Behemoth! at 11:00 with its booking link not found")
 	}
 }
+
+func TestStPatricks(t *testing.T) {
+	evs, err := NewStPatricks().parse(read(t, "stpatricks.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) != 30 {
+		t.Fatalf("got %d events, want 30", len(evs))
+	}
+	want := map[string]string{
+		"Bublé Christmas By Candlelight":        "2026-12-14 20:00",
+		"A Saint Patrick’s Cathedral Christmas": "2026-12-18 19:30",
+		"The Snowman": "2026-12-23 16:00",
+		"Family Workshop – Festive Christmas Crafts": "2026-12-12 11:00",
+		"Motown By Candlelight":                      "2027-05-01 19:30",
+	}
+	for _, e := range evs {
+		if w, ok := want[e.Title]; ok && e.Start.Format("2006-01-02 15:04") == w {
+			delete(want, e.Title)
+		}
+		if strings.Contains(e.Title, "/") {
+			t.Errorf("date suffix left in %q", e.Title)
+		}
+	}
+	for title, w := range want {
+		t.Errorf("%s at %s not found", title, w)
+	}
+}

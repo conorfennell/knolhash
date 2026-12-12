@@ -42,6 +42,8 @@ func TestEventGroup(t *testing.T) {
 		{amarach.Event{Venue: whelans, Title: "UKULELE TUESDAY vs SONIC UKE", Category: "Club"}, "music"},
 		{amarach.Event{Venue: whelans, Title: "UKULELE TUESDAY vs SONIC UKE"}, "music"},
 		{amarach.Event{Venue: whelans, Title: "The Dublin Story Slam – Home"}, "stage"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "st-patricks-cathedral", Kind: "church"}, Title: "Bublé Christmas By Candlelight"}, "music"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "st-patricks-cathedral", Kind: "church"}, Title: "Family Workshop – Festive Christmas Crafts"}, "culture"},
 		// Nothing to go on: the venue's kind.
 		{amarach.Event{Venue: whelans, Title: "Liam Lynch", Category: "Just Announced"}, "music"},
 		// Regular timetables keep the venue's group.

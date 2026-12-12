@@ -290,3 +290,43 @@ func TestAbbeyGateSugar(t *testing.T) {
 		}
 	}
 }
+
+func TestHelix(t *testing.T) {
+	evs, err := NewHelix().parse(read(t, "helix.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 45 {
+		t.Fatalf("got %d shows", len(evs))
+	}
+	byTitle := map[string]Event{}
+	for _, e := range evs {
+		byTitle[e.Title] = e
+		if e.URL == "" || !strings.HasPrefix(e.URL, "https://www.thehelix.ie/") {
+			t.Errorf("%s: url %q", e.Title, e.URL)
+		}
+		if strings.Contains(strings.ToLower(e.Title), "show details") || wixAnyDateRe.MatchString(e.Title) {
+			t.Errorf("bad title %q", e.Title)
+		}
+	}
+	panto := byTitle["The Helix Panto 2026 - NEVERLAND"]
+	if panto.Until.IsZero() || panto.Until.Format("2006-01-02") != "2027-01-10" || panto.Start.Format("2006-01-02") != "2026-11-20" {
+		t.Errorf("panto run: %v – %v", panto.Start, panto.Until)
+	}
+	j := byTitle["The Jerseys"]
+	if got := j.Start.Format("2006-01-02 15:04"); got != "2027-01-17 20:00" || j.AllDay {
+		t.Errorf("Jerseys start %s allday=%v", got, j.AllDay)
+	}
+	if lb := byTitle["Legally Blonde - Sutton Park Secondary School"]; lb.Start.IsZero() {
+		// title may be longer; find by prefix
+		found := false
+		for _, e := range evs {
+			if strings.HasPrefix(e.Title, "Legally Blonde") && e.AllDay && e.Start.Format("2006-01-02") == "2027-03-10" {
+				found = true
+			}
+		}
+		if !found {
+			t.Error("date-only show (Legally Blonde, 10 Mar 2027) missing")
+		}
+	}
+}

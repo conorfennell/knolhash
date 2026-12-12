@@ -655,3 +655,24 @@ func TestSoundHouse(t *testing.T) {
 		t.Errorf("homepage gave %d links", n)
 	}
 }
+
+func TestFibbers(t *testing.T) {
+	evs, err := NewFibbers().parse(read(t, "fibbers-2026-12-17.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]Event{}
+	for _, e := range evs {
+		got[e.Start.Format("01-02 15:04")+" "+e.Title] = e
+		if strings.HasPrefix(e.Title, "The Late Session") {
+			t.Errorf("late session kept")
+		}
+	}
+	e, ok := got["12-18 21:30 Alternative Karaoke"]
+	if !ok || e.Room != "Downstairs Stage" {
+		t.Errorf("karaoke: %+v %v; have %d events", e, ok, len(evs))
+	}
+	if _, ok := got["12-19 14:00 Dr Sketchy Ireland"]; !ok {
+		t.Errorf("Dr Sketchy missing")
+	}
+}

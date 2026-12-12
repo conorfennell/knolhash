@@ -42,7 +42,7 @@ axis-ballymun	axis Ballymun	D09	arts_centre	mid	A	53.39582	-6.26294	https://axis
 chester-beatty	Chester Beatty	D02	museum	mid	C	53.34220	-6.26745	https://chesterbeatty.ie/whats-on/	only 4 dates in HTML: likely JS-loaded or prose
 opium	Opium	D02	music	mid	A	53.33665	-6.26600	https://opium.ie/events/	admin-ajax opiumAjaxEventShortcode, one month per request
 bewleys-cafe-theatre	Bewley's Café Theatre	D02	theatre	small	A	53.3418	-6.26	https://bewleyscafetheatre.com	Ticketsolve feed (bewleyscafetheatre)
-fibber-magees	Fibber Magee's	D01	music	small	C	53.353	-6.2633	https://www.fibbermagees.ie/events	little server-rendered content: JS app, needs its API or a headless browser
+fibber-magees	Fibber Magee's	D01	music	small	B	53.35284	-6.26050	https://fibbermagees.ie/events	events page search form, 5 days per request; nightly Late Session skipped; pin checked on tiles (label beside the Gate Hotel)
 lost-lane	Lost Lane	D02	music	small	C	53.341	-6.2605	https://www.lostlane.ie	little server-rendered content: JS app, needs its API or a headless browser
 pepper-canister	Pepper Canister Church	D02	church	small	C	53.33683	-6.24376	https://www.peppercanister.ie	near-empty HTML: JS app or redirect, check by hand
 leopardstown	Leopardstown Racecourse	D18	sport	big	D	53.26583	-6.18917	https://www.leopardstown.com	no machine-readable events found: prose or images, needs LLM or manual

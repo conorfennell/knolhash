@@ -640,3 +640,18 @@ func TestOpium(t *testing.T) {
 		}
 	}
 }
+
+func TestSoundHouse(t *testing.T) {
+	doc, err := parseHTML(read(t, "soundhouse-event.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, ok := NewSoundHouse().parseEvent(doc, "u", snapshotNow)
+	if !ok || e.Title != "Catacombs 11" || e.Start.Format("2006-01-02 15:04") != "2026-12-20 20:00" {
+		t.Errorf("got %+v %v", e, ok)
+	}
+	home, _ := parseHTML(read(t, "soundhouse-home.html"))
+	if n := len(shLinks(home, map[string]bool{}, nil)); n < 8 {
+		t.Errorf("homepage gave %d links", n)
+	}
+}

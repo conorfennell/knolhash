@@ -59,3 +59,4 @@ icc-clonskeagh	Islamic Cultural Centre Clonskeagh	D14	mosque	small	E	53.30455	-6
 the-complex	The Complex	D07	arts_centre	small	E	53.3492	-6.274	https://thecomplex.ie	404 at guessed URL: real URL needed
 pavilion-theatre	Pavilion Theatre Dún Laoghaire	Dún Laoghaire	theatre	mid	A	53.29394	-6.13392	https://www.paviliontheatre.ie/	Ticketsolve feed (paviliontheatre)
 little-museum	Little Museum of Dublin	D02	museum	small	A	53.33981	-6.25848	https://www.littlemuseum.ie/	Ticketsolve feed (littlemuseum); daily tours skipped; pin at no. 15 St Stephen's Green, building unlabelled
+sound-house	The Sound House	D01	music	small	B	53.34796	-6.25814	https://thesoundhouse.ie/	homepage carousel + each event page (events-page admin-ajax answers 403); pin approximate: Eden Quay beside the Laughter Lounge, building unlabelled

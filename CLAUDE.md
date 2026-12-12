@@ -136,7 +136,7 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   approximate lat/lng and notes; each Source's `Venue()` comes from it via `dirVenue(slug)`
   (a test fails if a source has no row). Coordinates were checked in Dec 2026 against Wikipedia/Wikidata, the
   venue's own site, and by eye on zoomed OSM tiles (the label must sit under the pin; no Overpass/
-  Nominatim queries). Still approximate: Transport Club (129a Rutland Ave, unlabelled building),
+  Nominatim queries). Still approximate: Sound House (Eden Quay), Transport Club (129a Rutland Ave, unlabelled building),
   Bello Bar, Fibber Magee's, The Complex, Bewley's, Sugar Club. Venue sites' own map pins are
   sometimes car parks (Convention Centre, EPIC, Chester Beatty), so don't trust them alone. It drives `/amarach/venues` (coverage + health:
   last OK read, errors, added in last hour/day/week) and `/amarach/map` (Leaflet + OSM tiles).

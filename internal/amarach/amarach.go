@@ -112,6 +112,7 @@ func DefaultSources() []Source {
 		NewLittleMuseum(),
 		NewAxis(),
 		NewOpium(),
+		NewSoundHouse(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

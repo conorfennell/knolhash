@@ -134,7 +134,11 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   `/amarach/daily.xml` (Atom daily newsletter, complete days only, last 14).
 - Venues: `internal/amarach/directory.tsv` (embedded) lists every known venue with tier,
   approximate lat/lng and notes; each Source's `Venue()` comes from it via `dirVenue(slug)`
-  (a test fails if a source has no row). It drives `/amarach/venues` (coverage + health:
+  (a test fails if a source has no row). Coordinates were checked in Dec 2026 against Wikipedia/Wikidata, the
+  venue's own site, and by eye on zoomed OSM tiles (the label must sit under the pin; no Overpass/
+  Nominatim queries). Still approximate: Transport Club (129a Rutland Ave, unlabelled building),
+  Bello Bar, Fibber Magee's, The Complex, Bewley's, Sugar Club. Venue sites' own map pins are
+  sometimes car parks (Convention Centre, EPIC, Chester Beatty), so don't trust them alone. It drives `/amarach/venues` (coverage + health:
   last OK read, errors, added in last hour/day/week) and `/amarach/map` (Leaflet + OSM tiles).
 - Adding a venue: write `internal/amarach/<venue>.go` (Source), add it to `DefaultSources()`,
   save a page snapshot in testdata and a test. Helpers: `dom.go` (tiny selectors over

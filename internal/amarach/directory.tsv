@@ -63,3 +63,4 @@ sound-house	The Sound House	D01	music	small	B	53.34796	-6.25814	https://thesound
 new-theatre	The New Theatre	D02	theatre	small	A	53.34490	-6.26652	https://thenewtheatre.com/	Ticketsolve feed (thenewtheatre); behind Connolly Books, pin on its tile label
 viking-theatre	Viking Theatre	D03	theatre	small	A	53.35914	-6.19563	https://www.vikingtheatre.com/	Ticketsolve feed (vikingtheatredublin); upstairs at Connolly's (The Sheds), Clontarf; pin on its tile label
 airfield	Airfield Estate	D14	heritage	mid	A	53.28865	-6.23444	https://www.airfield.ie/	Ticketsolve feed (airfield): workshops and classes; pin = Wikipedia estate point
+index-dublin	INDEX	D01	music	mid	A	53.34795	-6.26192	https://www.indexdublin.com/	JSON-LD events on the homepage (club nights); in the Academy building (57 Middle Abbey St), labelled on the tiles

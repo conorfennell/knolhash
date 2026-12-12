@@ -690,3 +690,25 @@ func TestLeopardstown(t *testing.T) {
 		t.Errorf("got %+v", e)
 	}
 }
+
+func TestIndex(t *testing.T) {
+	evs, err := NewIndex().parse(read(t, "index-dublin.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 10 {
+		t.Fatalf("got %d nights", len(evs))
+	}
+	var luuk bool
+	for _, e := range evs {
+		if e.Title == "Index: Luuk van Dijk [All Night Long]" && e.Start.Format("2006-01-02 15:04") == "2027-02-27 23:00" {
+			luuk = true
+		}
+		if e.Start.Before(snapshotNow.AddDate(0, 0, -1)) {
+			t.Errorf("past night kept: %v", e.Start)
+		}
+	}
+	if !luuk {
+		t.Error("Luuk van Dijk night missing")
+	}
+}

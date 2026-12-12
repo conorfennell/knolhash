@@ -99,6 +99,7 @@ func DefaultSources() []Source {
 		NewIFI(),
 		NewStPatricks(),
 		NewLightHouse(),
+		NewProjectArtsCentre(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

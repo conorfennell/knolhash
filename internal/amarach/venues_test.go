@@ -460,3 +460,24 @@ func TestLightHouse(t *testing.T) {
 		t.Errorf("first screening %v", evs[0].Start)
 	}
 }
+
+func TestProjectArtsCentre(t *testing.T) {
+	evs, err := NewProjectArtsCentre().parse(read(t, "projectartscentre.xml"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	titles := map[string]bool{}
+	for _, e := range evs {
+		titles[e.Title] = true
+	}
+	for _, want := range []string{"DYKE THE HALLS", "Borderline Festival 2027"} {
+		if !titles[want] {
+			t.Errorf("missing %q (have %v)", want, titles)
+		}
+	}
+	for title := range titles {
+		if strings.Contains(title, "Mud Island") || strings.Contains(title, "Sponsor") {
+			t.Errorf("should be skipped: %q", title)
+		}
+	}
+}

@@ -110,7 +110,8 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   Vicar Street, 3Olympia, Bord Gáis, Gaiety, National Stadium, Button Factory
   (Squarespace JSON, reusable for any Squarespace site), Whelan's (3 month pages),
   Workman's, Abbey, Gate, Sugar Club, Cobblestone (Squarespace), and via the
-  Ticketsolve XML feed: Smock Alley, Draíocht, The Ark, Mill Theatre, National
+  Ticketsolve XML feed: Smock Alley, Draíocht, The Ark, Mill Theatre, Project Arts Centre (`SkipVenues` drops
+  off-site venues in its feed), National
   Gallery. The Grand Social via `WixEvents` (Wix Events app JSON in the warmup data; first
   page only, ~18 events). Laughter Lounge via `ShopifyShows` (`shopify.go`: Shopify's public
   `/products.json`, one product per show date, date in the title; its HTML pages answer 429). IFI

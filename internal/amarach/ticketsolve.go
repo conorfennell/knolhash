@@ -16,12 +16,15 @@ import (
 // Many Irish theatres and arts centres sell through Ticketsolve, so one parser
 // covers them all.
 type Ticketsolve struct {
-	Slug     string
-	Box      string   // the ticketsolve subdomain, e.g. "smockalley"
-	Listing  string   // the venue's own what's-on page, for people
-	Skip     []string // shows whose name contains any of these are left out
-	Days     int      // how far ahead to look (default 120)
-	RunAbove int      // a show with more performances than this becomes one run (default 20)
+	Slug    string
+	Box     string   // the ticketsolve subdomain, e.g. "smockalley"
+	Listing string   // the venue's own what's-on page, for people
+	Skip    []string // shows whose name contains any of these are left out
+	// SkipVenues leaves out the feed's venues whose name contains any of
+	// these: box offices also sell for events elsewhere.
+	SkipVenues []string
+	Days       int // how far ahead to look (default 120)
+	RunAbove   int // a show with more performances than this becomes one run (default 20)
 }
 
 func (t *Ticketsolve) Venue() Venue {
@@ -44,6 +47,7 @@ func (t *Ticketsolve) Fetch(ctx context.Context, client *http.Client, now time.T
 
 type tsFeed struct {
 	Venues []struct {
+		Name  string `xml:"name"`
 		Shows []struct {
 			Name     string `xml:"name"`
 			Category string `xml:"event_category"`
@@ -73,7 +77,13 @@ func (t *Ticketsolve) parse(body []byte, now time.Time) ([]Event, error) {
 	}
 	horizon := now.AddDate(0, 0, days)
 	var out []Event
+venues:
 	for _, v := range f.Venues {
+		for _, skip := range t.SkipVenues {
+			if strings.Contains(strings.ToLower(v.Name), strings.ToLower(skip)) {
+				continue venues
+			}
+		}
 	shows:
 		for _, s := range v.Shows {
 			name := strings.TrimSpace(html.UnescapeString(s.Name))
@@ -116,6 +126,11 @@ func (t *Ticketsolve) parse(body []byte, now time.Time) ([]Event, error) {
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Start.Before(out[j].Start) })
 	return out, nil
+}
+
+func NewProjectArtsCentre() *Ticketsolve {
+	return &Ticketsolve{Slug: "project-arts-centre", Box: "projectartscentre", Listing: "https://projectartscentre.ie/events/",
+		SkipVenues: []string{"mud island", "sponsor"}}
 }
 
 func NewSmockAlley() *Ticketsolve {

@@ -3,6 +3,7 @@ package amarach
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestEverySourceIsInTheDirectory(t *testing.T) {
@@ -378,5 +379,28 @@ func TestLaughterLounge(t *testing.T) {
 	}
 	if c, ok := got["2027-02-24 CREEPMAS 2027 - Creep Dive Live Podcast Show"]; !ok || c.Start.Format("15:04") != "20:00" {
 		t.Errorf("Creepmas (quotes dropped, 8pm): %+v", c)
+	}
+}
+
+func TestIFI(t *testing.T) {
+	day := time.Date(2026, 12, 13, 0, 0, 0, 0, Dublin)
+	evs, err := NewIFI().parseDay(read(t, "ifi-2026-12-13.html"), day)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) != 14 {
+		t.Fatalf("got %d screenings, want 14", len(evs))
+	}
+	var behemoth bool
+	for _, e := range evs {
+		if StartOfDay(e.Start) != day || e.AllDay {
+			t.Errorf("%s: start %v", e.Title, e.Start)
+		}
+		if e.Title == "Behemoth!" && e.Start.Format("15:04") == "11:00" {
+			behemoth = e.URL == "https://shop.ifi.ie/performance/115293/"
+		}
+	}
+	if !behemoth {
+		t.Errorf("Behemoth! at 11:00 with its booking link not found")
 	}
 }

@@ -36,7 +36,8 @@ var categoryRules = []groupRule{
 // rarely misleading in a show's name.
 var titleRules = []groupRule{
 	{group: "sport", words: []string{"boxing", "fight night", "championship", "wrestling", "wwe", "ufc", "darts",
-		"v", "6 nations", "six nations", "nations league", "final", "finals", "euro", "league", "cup", "football", "rugby", "hurling", "gaelic"}}, // a lone "v" is a fixture; not "vs": "Ukulele Tuesday vs Sonic Uke"
+		"v", "6 nations", "six nations", "nations league", "premier league", "champions league", "league of ireland",
+		"league cup", "cup final", "finals", "euro", "cup", "football", "rugby", "hurling", "gaelic"}}, // a lone "v" is a fixture; not "vs": "Ukulele Tuesday vs Sonic Uke"; not a bare "league" (The Human League) or "final" (Final Fantasy)
 	{group: "stage", words: []string{"comedy", "comedian", "stand-up", "stand up", "panto", "pantomime", "ballet", "the musical",
 		"magician", "psychic", "circus", "theatre company", "a play", "story slam", "storytelling", "poetry"}},
 	{group: "culture", words: []string{"film", "screening", "exhibition", "lecture", "in conversation", "workshop"}},

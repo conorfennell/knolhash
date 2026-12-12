@@ -39,6 +39,10 @@ func TestEventGroup(t *testing.T) {
 		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Kevin Bridges", Category: "Comedy"}, "stage"},
 		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Giggly Squad", Category: "Podcast"}, "stage"},
 		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Kneecap"}, "music"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "The Human League"}, "music"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Final Fantasy VII Remake Orchestra World Tour"}, "music"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "aviva-stadium", Kind: "stadium"}, Title: "UEFA Nations League Play Off - Republic of Ireland v Croatia"}, "sport"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "aviva-stadium", Kind: "stadium"}, Title: "Energia All Ireland Men & Women’s Finals 2027"}, "sport"},
 		// Whole words only.
 		{amarach.Event{Venue: draiocht, Title: "Panto Party", Category: "Christmas Variety Show"}, "stage"},
 		{amarach.Event{Venue: whelans, Title: "Brahms", Category: "Classical"}, "music"},

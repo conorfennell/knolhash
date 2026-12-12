@@ -28,7 +28,7 @@ var categoryRules = []groupRule{
 	{group: "culture", words: []string{"cinema", "film", "screening", "workshop", "classes", "education", "exhibition", "talk", "lecture",
 		"conversation", "symposium", "reading", "installation", "literature", "tour", "heritage"}},
 	{group: "stage", words: []string{"comedy", "theatre", "panto", "musical", "ballet", "dance", "drama", "play", "cabaret", "children",
-		"family", "variety", "spoken word", "opera", "circus", "magic"}},
+		"family", "variety", "spoken word", "opera", "circus", "magic", "podcast"}},
 	{group: "music", words: []string{"gig", "concert", "music", "live", "club", "dj", "orchestra", "choir", "choral", "jazz", "trad", "classical"}},
 }
 

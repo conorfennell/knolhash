@@ -559,3 +559,32 @@ func TestAviva(t *testing.T) {
 		}
 	}
 }
+
+func Test3Arena(t *testing.T) {
+	types := map[string]string{"https://3arena.ie/events/joanne-mcnally-1": "Comedy"}
+	evs, err := NewThreeArena().parse(read(t, "3arena.json"), types, snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 70 {
+		t.Fatalf("got %d shows", len(evs))
+	}
+	var jm, sold int
+	for _, e := range evs {
+		if e.Title == "Joanne McNally" && e.Start.Format("2006-01-02 15:04") == "2026-12-12 18:30" {
+			jm++
+			if e.Category != "Comedy" || !e.SoldOut {
+				t.Errorf("Joanne McNally 12 Dec: %+v", e)
+			}
+		}
+		if e.SoldOut {
+			sold++
+		}
+		if strings.HasSuffix(e.Title, ":") || strings.Contains(e.Title, "&amp;") {
+			t.Errorf("untidy title %q", e.Title)
+		}
+	}
+	if jm != 1 || sold == 0 {
+		t.Errorf("jm=%d sold=%d", jm, sold)
+	}
+}

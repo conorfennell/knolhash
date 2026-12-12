@@ -228,7 +228,7 @@ func (s *Server) handleGetAmarachEventICS() http.HandlerFunc {
 func eventICS(e amarach.Event, now time.Time) string {
 	var b strings.Builder
 	b.WriteString("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//knolhash//amarach//EN\r\n")
-	writeVEvent(&b, e, now)
+	writeVEvent(&b, e, now, niceTitle(e.Title))
 	b.WriteString("END:VCALENDAR\r\n")
 	return b.String()
 }
@@ -238,7 +238,7 @@ func icsEscape(s string) string {
 }
 
 // writeVEvent writes one event as a VEVENT block.
-func writeVEvent(b *strings.Builder, e amarach.Event, now time.Time) {
+func writeVEvent(b *strings.Builder, e amarach.Event, now time.Time, summary string) {
 	esc := icsEscape
 	line := func(k, v string) { b.WriteString(k + ":" + v + "\r\n") }
 	line("BEGIN", "VEVENT")
@@ -255,7 +255,7 @@ func writeVEvent(b *strings.Builder, e amarach.Event, now time.Time) {
 		line("DTSTART", e.Start.UTC().Format("20060102T150405Z"))
 		line("DTEND", e.Start.Add(2*time.Hour).UTC().Format("20060102T150405Z"))
 	}
-	line("SUMMARY", esc(niceTitle(e.Title)))
+	line("SUMMARY", esc(summary))
 	loc := e.Venue.Name
 	if e.Room != "" {
 		loc += ", " + e.Room

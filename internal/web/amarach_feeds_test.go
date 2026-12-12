@@ -133,3 +133,26 @@ func TestAmarachFollowPage(t *testing.T) {
 		t.Error("suggested feeds should link their feeds")
 	}
 }
+
+func TestFeedVEvent(t *testing.T) {
+	now := time.Date(2026, 12, 12, 12, 0, 0, 0, amarach.Dublin)
+	gallery := amarach.Venue{Slug: "rha-gallery", Name: "RHA Gallery"}
+	day := func(m time.Month, d int) time.Time { return time.Date(2027, m, d, 0, 0, 0, 0, amarach.Dublin) }
+	write := func(e amarach.Event) string {
+		var b strings.Builder
+		writeFeedVEvent(&b, e, now)
+		return b.String()
+	}
+	running := write(amarach.Event{Venue: gallery, Title: "Technologies of Peace", Start: day(1, 1).AddDate(0, -2, 0), Until: day(3, 1), AllDay: true})
+	if running != "" {
+		t.Errorf("a long run already open should be left out:\n%s", running)
+	}
+	opening := write(amarach.Event{Venue: gallery, Title: "Edith Karlson", Start: day(1, 15), Until: day(4, 30), AllDay: true})
+	if !strings.Contains(opening, "SUMMARY:Opens: Edith Karlson · RHA Gallery") || !strings.Contains(opening, "DTEND;VALUE=DATE:20270116") {
+		t.Errorf("a future long run should be one opening day:\n%s", opening)
+	}
+	weekend := write(amarach.Event{Venue: gallery, Title: "Festival", Start: day(2, 5), Until: day(2, 7), AllDay: true})
+	if !strings.Contains(weekend, "SUMMARY:Festival · RHA Gallery") || !strings.Contains(weekend, "DTEND;VALUE=DATE:20270208") {
+		t.Errorf("a short run keeps its span:\n%s", weekend)
+	}
+}

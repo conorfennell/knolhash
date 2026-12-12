@@ -997,7 +997,7 @@
         <a class="primary" href="{{withQ "/amarach/new" .Query}}">See what's new</a>
         <button type="button" data-follow="{{if .Query}}{{.Query}}{{else}}all{{end}}" data-name="{{.Name}}" hidden>Follow</button>
         <a class="text" href="{{withQ "/amarach/feed.xml" .Query}}" title="Atom feed for a feed reader">Feed</a>
-        <a class="text" href="{{withQ "/amarach/feed.ics" .Query}}" data-webcal title="Subscribe in your calendar app">Calendar</a>
+        {{if .Query}}<a class="text" href="{{withQ "/amarach/feed.ics" .Query}}" data-webcal title="Subscribe in your calendar app">Calendar</a>{{end}}
       </div>
     </article>
   {{end}}
@@ -1044,13 +1044,14 @@
         <a id="b-xml" href="/amarach/feed.xml">Feed reader</a>
         <a id="b-ics" href="/amarach/feed.ics" data-webcal>Calendar</a>
       </div>
+      <span class="hint" id="ics-hint">Narrow it down to get a calendar: every show in Dublin would bury yours.</span>
     </div>
   </form>
 
   <section class="how">
     <div><b>Follow here</b>Amárach remembers your feed in this browser and opens with what's been announced since your last visit. No account, nothing stored about you.</div>
     <div><b>Feed reader</b>Paste the feed link into a reader such as Feedly, NetNewsWire or Inoreader: one item per new show, as venues announce them.</div>
-    <div><b>Calendar</b>Subscribe in Apple, Google or Outlook calendar: every matching show appears, and new ones arrive by themselves.</div>
+    <div><b>Calendar</b>Subscribe in Apple, Google or Outlook calendar: every matching show appears with its venue, and new ones arrive by themselves. Long exhibitions show only their opening day. Best for a narrow feed: a few venues or acts.</div>
     <div><b>Daily round-up</b>Rather have one digest a day? The <a href="/amarach/daily.xml">daily newsletter feed</a> has every venue, one issue a day.</div>
   </section>
   <script>
@@ -1075,6 +1076,7 @@
         document.getElementById('mine-new').href = link('/amarach/new', q);
         document.getElementById('mine-xml').href = link('/amarach/feed.xml', q);
         document.getElementById('mine-ics').href = webcal(link('/amarach/feed.ics', q));
+        document.getElementById('mine-ics').hidden = q === 'all'; // every show in Dublin would bury a calendar
       }
       document.querySelectorAll('[data-follow]').forEach(b => {
         b.hidden = false;
@@ -1120,6 +1122,8 @@
       document.getElementById('sum').textContent = describe();
       document.getElementById('b-xml').href = link('/amarach/feed.xml', q);
       document.getElementById('b-ics').href = webcal(link('/amarach/feed.ics', q));
+      document.getElementById('b-ics').hidden = !q;
+      document.getElementById('ics-hint').hidden = !!q;
       mine();
       clearTimeout(timer);
       timer = setTimeout(() => {

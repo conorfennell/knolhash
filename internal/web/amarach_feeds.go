@@ -365,13 +365,32 @@ func (s *Server) handleGetAmarachFeedICS() http.HandlerFunc {
 			if n++; n > 1000 {
 				break
 			}
-			writeVEvent(&b, e, now)
+			writeFeedVEvent(&b, e, now)
 		}
 		b.WriteString("END:VCALENDAR\r\n")
 		w.Header().Set("Content-Type", "text/calendar; charset=utf-8")
 		w.Header().Set("Cache-Control", "public, max-age=900")
 		fmt.Fprint(w, b.String())
 	}
+}
+
+// longRun is how long an all-day run can be before a calendar shows only its
+// opening: months-long exhibitions would otherwise bar every week.
+const longRun = 4 * 24 * time.Hour
+
+// writeFeedVEvent writes an event for a subscribed calendar, where it sits
+// among the user's own: the venue goes in the title, and a long run is one
+// "Opens:" entry on its first day (left out once it has opened).
+func writeFeedVEvent(b *strings.Builder, e amarach.Event, now time.Time) {
+	summary := niceTitle(e.Title) + " · " + e.Venue.Name
+	if !e.Until.IsZero() && e.Until.Sub(e.Start) > longRun {
+		if e.Start.Before(amarach.StartOfDay(now)) {
+			return
+		}
+		summary = "Opens: " + summary
+		e.Until = time.Time{} // the opening day only
+	}
+	writeVEvent(b, e, now, summary)
 }
 
 // handleGetAmarachNewCount serves /amarach/new.json?after=<unix>&<filter>:

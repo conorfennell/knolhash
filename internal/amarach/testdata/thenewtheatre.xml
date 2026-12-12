@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<venues>
+  <venue id="126563338">
+    <name>
+      <![CDATA[The New Theatre]]>
+    </name>
+    <shows>
+      <show id="873692968">
+        <name>
+          <![CDATA[JUNK by Gary Duggan]]>
+        </name>
+        <description>
+          <![CDATA[<div>&lsquo;One person&rsquo;s junk is another person&rsquo;s treasure&hellip;&rsquo;
+<br>
+A new play by the award-winning writer Gary Duggan - MONGED, STOP/OVER, RTE&rsquo;s AMBER, FAIR CITY - JUNK is a bittersweet and blackly comic story about nostalgia, ageing, alienation, guilt and transformation. 
+<br>
+Bo is a former addict and now manager of a tiny &apos;junk&apos; shop - not quite a charity shop, not quite an antique shop, more a collection of odds and ends, bits of forgotten pop-culture, clothes and secondhand tech. 
+<br>
+Bo&rsquo;s trying to keep his past behind him, avoiding old flames, friends and continuing users from his mostly ignored but very recognisable corner of inner city Dublin. That is, until a young customer he&rsquo;s never met before, confronts him with some long forgotten history that will flip Bo&rsquo;s world on its head. 
+<br>
+A co-production with The New Theatre, funded by The Arts Council / An Chomhairle Eala&iacute;on and directed by Liam Halligan.</div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Pageant Wagon Theatre Company &amp; The New Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events</url>
+        <version>49</version>
+        <tags>
+          <tag>tnt</tag>
+          <tag>tys</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pzazbf2g1rrtw3t98gsy76h7dpxe/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pzazbf2g1rrtw3t98gsy76h7dpxe/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pzazbf2g1rrtw3t98gsy76h7dpxe/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Age Advisory:</name>
+            <value>14+ Contains strong language</value>
+          </property>
+        </properties>
+        <events>
+          <event id="129725753">
+            <name>
+              <![CDATA[02 Mar 2027 - 19:30 @ The New Theatre - (opening time 19:00) JUNK by Gary Duggan]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-02T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-02T19:00:00+00:00</opening_time_iso>
+            <event_number>129725753</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725753</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725753.xml</url>
+            </feed>
+          </event>
+          <event id="129725757">
+            <name>
+              <![CDATA[03 Mar 2027 - 19:30 @ The New Theatre - (opening time 19:00) JUNK by Gary Duggan]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-03T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-03T19:00:00+00:00</opening_time_iso>
+            <event_number>129725757</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725757</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725757.xml</url>
+            </feed>
+          </event>
+          <event id="129725755">
+            <name>
+              <![CDATA[04 Mar 2027 - 19:30 @ The New Theatre - (opening time 19:00) JUNK by Gary Duggan]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-04T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-04T19:00:00+00:00</opening_time_iso>
+            <event_number>129725755</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725755</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725755.xml</url>
+            </feed>
+          </event>
+          <event id="129725754">
+            <name>
+              <![CDATA[05 Mar 2027 - 19:30 @ The New Theatre - (opening time 19:00) JUNK by Gary Duggan]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-05T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-05T19:00:00+00:00</opening_time_iso>
+            <event_number>129725754</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725754</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725754.xml</url>
+            </feed>
+          </event>
+          <event id="129725756">
+            <name>
+              <![CDATA[06 Mar 2027 - 19:30 @ The New Theatre - (opening time 19:00) JUNK by Gary Duggan]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-06T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-06T19:00:00+00:00</opening_time_iso>
+            <event_number>129725756</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725756</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873692968/events/129725756.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873691923">
+        <name>
+          <![CDATA[New Writing Week - Bury The Wren by Rachel Mae Brady]]>
+        </name>
+        <description>
+          <![CDATA[<div>As part of The New Theatre&apos;s New Writing Week 2027, we are delighted to welcome Rachel Mae Brady to present a reading of Bury The Wren.
+<br>
+
+<br>
+Ana, an epigeneticist studying at Oxford, returns to Dublin, for the anniversary of her mother&rsquo;s death. When her English fianc&eacute; arrives unannounced, time fractures and past visions and possible futures collide. Ana must decide whether to break the pattern of familial silence or inherit a life that doesn&rsquo;t belong to her.</div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>The New Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://thenewtheatre.ticketsolve.com/shows/873691923/events</url>
+        <version>63</version>
+        <tags>
+          <tag>tnt</tag>
+          <tag>tys</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/99fjkbsumbyd8dhsdu4t3lnipkaq/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/99fjkbsumbyd8dhsdu4t3lnipkaq/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/99fjkbsumbyd8dhsdu4t3lnipkaq/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129717898">
+            <name>
+              <![CDATA[04 Feb 2027 - 19:30 @ The New Theatre - (opening time 19:00) New Writing Week - Bury The Wren by Rachel Mae Brady]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-04T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-04T19:00:00+00:00</opening_time_iso>
+            <event_number>129717898</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873691923/events/129717898</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873691923/events/129717898.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873691925">
+        <name>
+          <![CDATA[New Writing Week - The Administered Death of Mister Yermen Spenstick By Pádraig O’ Connor]]>
+        </name>
+        <description>
+          <![CDATA[<div>As part of The New Theatre&apos;s New Writing Week 2027, we are delighted to welcome P&aacute;draig O&apos;Connor to present a reading of The Administered Death of Mister Yermen Spenstick.
+<br>
+The Administered Death of Mister Yermen Spenstick is an allegorical drama that explores how fear, bureaucracy, and language erode freedom under the guise of care. Set in a warped hospital where two friends are being held against their will, the play confronts the cost of safety, the seduction of compliance, and the quiet violence of systems that insist they know best.</div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>The New Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://thenewtheatre.ticketsolve.com/shows/873691925/events</url>
+        <version>63</version>
+        <tags>
+          <tag>tnt</tag>
+          <tag>tys</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/t3zp9wfx5g22n4zn7k72ytsze2ob/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/t3zp9wfx5g22n4zn7k72ytsze2ob/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/t3zp9wfx5g22n4zn7k72ytsze2ob/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129717900">
+            <name>
+              <![CDATA[03 Feb 2027 - 19:30 @ The New Theatre - (opening time 19:00) New Writing Week - The Administered Death of Mister Yermen Spenstick By Pádraig O’ Connor]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-03T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-03T19:00:00+00:00</opening_time_iso>
+            <event_number>129717900</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873691925/events/129717900</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873691925/events/129717900.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873691921">
+        <name>
+          <![CDATA[New Writing Week - The Bad One by Aisling Flynn]]>
+        </name>
+        <description>
+          <![CDATA[<div>As part of The New Theatre&apos;s New Writing Week 2027, we are delighted to welcome Aisling Flynn to present a reading of The Bad One.&nbsp;
+<br>
+
+<br>
+
+The Bad One is a black supernatural comedy-drama which unfolds over an increasingly unhinged dinner party.<br>
+
+Adrian anxiously awaits a call confirming his promotion to school principal, but the constantly ringing phone only delivers unsettling interruptions, strange voices, relics from the past. His estranged sister, Chloe, who he believes to have supernatural powers, arrives to a cold welcome. Bonnie, his kooky wife, and Trevor, their overly friendly neighbour, try to diffuse the tension, but their efforts only deepen the unease.<br>
+
+Comedy twists into dread as memories distort and Adrian&rsquo;s violent past emerges. It becomes evident that something supernatural is at play. Adrian can only blame Chloe. But she has come to prove that he had his own part to play in all his bad luck. By night&rsquo;s end, Adrian&rsquo;s control collapses, and Chloe, exercising her control, draws the couple to come away with her, live together as a &ldquo;perfect family&rdquo;.</div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>The New Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://thenewtheatre.ticketsolve.com/shows/873691921/events</url>
+        <version>64</version>
+        <tags>
+          <tag>tnt</tag>
+          <tag>tys</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/nja4i2jv5bskaxxdslzwyi607poy/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/nja4i2jv5bskaxxdslzwyi607poy/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/nja4i2jv5bskaxxdslzwyi607poy/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129717895">
+            <name>
+              <![CDATA[29 Jan 2027 - 19:30 @ The New Theatre - (opening time 19:00) New Writing Week - The Bad One by Aisling Flynn]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-29T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-29T19:00:00+00:00</opening_time_iso>
+            <event_number>129717895</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873691921/events/129717895</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873691921/events/129717895.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873691924">
+        <name>
+          <![CDATA[New Writing Week - The Only Car With Wings by Cáit Moloney]]>
+        </name>
+        <description>
+          <![CDATA[<div>As part of The New Theatre&apos;s New Writing Week 2027, we are delighted to welcome C&aacute;it Moloney to present a reading of The only car with wings.&nbsp;
+<br>
+The only car with wings is an exploration into fallible memory, its ever changing presence with siblings, and the idea of collective sin that bleeds from grief.&nbsp; Non-linear in narrative, it resembles drunken recall, where moments are hazy, retrospectively extracting events, rather than directly calling them forth.&nbsp; It is also a comedy (of sorts).</div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>The New Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://thenewtheatre.ticketsolve.com/shows/873691924/events</url>
+        <version>63</version>
+        <tags>
+          <tag>tnt</tag>
+          <tag>tys</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/q9tvtiript1pcbshbzucdara7jdb/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/q9tvtiript1pcbshbzucdara7jdb/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/q9tvtiript1pcbshbzucdara7jdb/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129717899">
+            <name>
+              <![CDATA[28 Jan 2027 - 19:30 @ The New Theatre - (opening time 19:00) New Writing Week - The Only Car With Wings by Cáit Moloney]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-28T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-28T19:00:00+00:00</opening_time_iso>
+            <event_number>129717899</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873691924/events/129717899</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873691924/events/129717899.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873691896">
+        <name>
+          <![CDATA[New Writing Week: The Loss of You by Colm Maher]]>
+        </name>
+        <description>
+          <![CDATA[<div>As part of The New Theatre&apos;s New Writing Week 2027, we are delighted to welcome Colm Maher to present a reading of The Loss of You.&nbsp;
+<br>
+
+<br>
+
+They meet. Instant attraction. Both are married. They embark on an affair.<br>
+
+One rule: never talk about their personal lives.<br>
+
+As the affair progresses, so do their suspicions of each other.<br>
+
+But they can&rsquo;t give each other up, even when it gets dangerous; their secret love is just too intoxicating.</div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>The New Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://thenewtheatre.ticketsolve.com/shows/873691896/events</url>
+        <version>64</version>
+        <tags>
+          <tag>tnt</tag>
+          <tag>tys</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/551i5328pkp43a36hfuoz29pdvlt/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/551i5328pkp43a36hfuoz29pdvlt/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/551i5328pkp43a36hfuoz29pdvlt/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129717892">
+            <name>
+              <![CDATA[05 Feb 2027 - 19:30 @ The New Theatre - (opening time 19:00) New Writing Week: The Loss of You by Colm Maher]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-05T19:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-05T19:00:00+00:00</opening_time_iso>
+            <event_number>129717892</event_number>
+            <venue_layout>The Fiona Hurley Auditorium</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://thenewtheatre.ticketsolve.com/shows/873691896/events/129717892</url>
+            <status>available</status>
+            <feed>
+              <url>https://thenewtheatre.ticketsolve.com/shows/873691896/events/129717892.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+</venues>
+
+<!-- __CACHE__ -->

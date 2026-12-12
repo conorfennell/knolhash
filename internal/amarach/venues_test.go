@@ -613,7 +613,7 @@ func TestMoreTicketsolve(t *testing.T) {
 		src  *Ticketsolve
 		file string
 		min  int
-	}{{NewCivicTheatre(), "civictheatre.xml", 40}, {NewPavilionTheatre(), "paviliontheatre.xml", 80}, {NewLittleMuseum(), "littlemuseum.xml", 1}, {NewAxis(), "axisballymun.xml", 1}} {
+	}{{NewCivicTheatre(), "civictheatre.xml", 40}, {NewPavilionTheatre(), "paviliontheatre.xml", 80}, {NewLittleMuseum(), "littlemuseum.xml", 1}, {NewAxis(), "axisballymun.xml", 1}, {NewNewTheatre(), "thenewtheatre.xml", 1}, {NewVikingTheatre(), "vikingtheatre.xml", 5}, {NewAirfield(), "airfield.xml", 1}} {
 		evs, err := c.src.parse(read(t, c.file), snapshotNow)
 		if err != nil || len(evs) < c.min {
 			t.Errorf("%s: %d events, err %v", c.file, len(evs), err)

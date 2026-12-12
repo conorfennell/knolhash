@@ -1,0 +1,2292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<venues>
+  <venue id="126564502">
+    <name>
+      <![CDATA[Viking Theatre]]>
+    </name>
+    <shows>
+      <show id="873687464">
+        <name>
+          <![CDATA[A Christmas Carol]]>
+        </name>
+        <description>
+          <![CDATA[<p>Keep up the tradition, get in the festive spirit and join us for our ever popular A Christmas Carol</p><p>Let us take you on Scrooge&rsquo;s wonderful journey to redemption, accompanied by Victorian Songs and Carols and a rich musical score.</p><p>A lovely Christmas evening. Suits ages 10+</p><p>A Christmas Carol</p><p>By Charles Dickens</p><p>This highly theatrical adaptation of A Christmas Carol brings the colour and vivacity of the story to the intimate setting of the Viking Theatre. Three outstanding actors will take you on Scrooge&rsquo;s ghostly journey to redemption, accompanied by Victorian songs and carols and a rich musical score.</p><p>This is the perfect way to experience Dickens&rsquo; masterpiece and to share his world of phantoms, darkness, merriment, and everlasting Goodwill.</p><p>Mon 14th Dec- Tues 23rd Dec</p><p>All seats &euro;20. Nightly 8:00pm No performance Sunday. No latecomers admitted</p>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events</url>
+        <version>260</version>
+        <tags>
+          <tag>christmascarol26</tag>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/thji70b3uk3xhf2eurnj3zoaxrvb/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/thji70b3uk3xhf2eurnj3zoaxrvb/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/thji70b3uk3xhf2eurnj3zoaxrvb/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129687610">
+            <name>
+              <![CDATA[14 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T19:45:00+00:00</opening_time_iso>
+            <event_number>129687610</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687610</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687610.xml</url>
+            </feed>
+          </event>
+          <event id="129687611">
+            <name>
+              <![CDATA[15 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T19:45:00+00:00</opening_time_iso>
+            <event_number>129687611</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687611</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687611.xml</url>
+            </feed>
+          </event>
+          <event id="129687612">
+            <name>
+              <![CDATA[16 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T19:45:00+00:00</opening_time_iso>
+            <event_number>129687612</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687612</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687612.xml</url>
+            </feed>
+          </event>
+          <event id="129687613">
+            <name>
+              <![CDATA[17 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T19:45:00+00:00</opening_time_iso>
+            <event_number>129687613</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687613</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687613.xml</url>
+            </feed>
+          </event>
+          <event id="129687614">
+            <name>
+              <![CDATA[18 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-18T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-18T19:45:00+00:00</opening_time_iso>
+            <event_number>129687614</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687614</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687614.xml</url>
+            </feed>
+          </event>
+          <event id="129687615">
+            <name>
+              <![CDATA[19 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-19T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-19T19:45:00+00:00</opening_time_iso>
+            <event_number>129687615</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687615</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687615.xml</url>
+            </feed>
+          </event>
+          <event id="129687618">
+            <name>
+              <![CDATA[21 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-21T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-21T19:45:00+00:00</opening_time_iso>
+            <event_number>129687618</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687618</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687618.xml</url>
+            </feed>
+          </event>
+          <event id="129687616">
+            <name>
+              <![CDATA[22 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-22T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-22T19:45:00+00:00</opening_time_iso>
+            <event_number>129687616</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687616</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687616.xml</url>
+            </feed>
+          </event>
+          <event id="129687617">
+            <name>
+              <![CDATA[23 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A Christmas Carol]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-23T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-23T19:45:00+00:00</opening_time_iso>
+            <event_number>129687617</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687617</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873687464/events/129687617.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>sold out</status>
+      </show>
+      <show id="873692002">
+        <name>
+          <![CDATA[A TREASURY OF CHRISTMAS READINGS]]>
+        </name>
+        <description>
+          <![CDATA[<p>Dublin North Bay Heritage</p><p>presents</p><p>A TREASURY OF CHRISTMAS READINGS</p><p>Christmas Community occasion where invited readers from all sections of the Dublin North Bay area present favourite Christmas readings/poetry/song.</p><p>Compere will be Dennis McIntyre (Director DNBH) Date: SUNDAY 13TH DECEMBER 2026 at 8:00pm (doors open at 7:45pm) Tickets: &euro;20</p><p>Duration 2 hours including 15 minute interval</p><p>ALL MONIES RAISED GO DIRECTLY TO DUBLIN NORTH BAY HERITAGE</p><p>No latecomers admitted</p>]]>
+        </description>
+        <event_category>Reading</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873692002/events</url>
+        <version>63</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/w72ie6gppr0re656lzb797dy2wgt/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/w72ie6gppr0re656lzb797dy2wgt/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/w72ie6gppr0re656lzb797dy2wgt/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129718535">
+            <name>
+              <![CDATA[13 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) A TREASURY OF CHRISTMAS READINGS]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T19:45:00+00:00</opening_time_iso>
+            <event_number>129718535</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692002/events/129718535</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692002/events/129718535.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873692530">
+        <name>
+          <![CDATA[ANNE GILDEA YOU'RE WELCOME]]>
+        </name>
+        <description>
+          <![CDATA[<p>Anne Gildea &ndash; You&rsquo;re Welcome</p><p>She&rsquo;s back and raring to go. So come along for a night of pure entertainment and expect to laugh yourself giddy at Anne&rsquo;s unique take on everything under the sun and over the moon.</p><p>From New York to Moate, Anne Gildea has been making audiences laugh for decades, formerly as one of The Nualas and most recently with her hit shows Further Adventures in Womaning and How to Get the Menopause and Enjoy It. She is one of Ireland&rsquo;s longest performing female comedians, and up there with the tallest too.</p><p>&ldquo;Wackily original&hellip;must see!&rdquo;-The New York Times</p><p>&ldquo;Side-splittingly funny.&rdquo; ★★★★- Reviews Hub</p><p>&ldquo;World class.&rdquo;-The Sunday Times, London</p><p>&ldquo;Genius.&rdquo; ★★★★★-The Scotsman</p><p>All seats &euro;20. Nightly 8:00pm No performance Sunday.</p><p>No latecomers admitted</p><p>Mon 11th Jan &ndash; Sat 23rd Jan 2027</p>]]>
+        </description>
+        <event_category>Comedy</event_category>
+        <production_company_name>Anne Gildea</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events</url>
+        <version>70</version>
+        <tags>
+          <tag>annegildea</tag>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/3ndrrjaa0dx77vcsv48tshz7ox1b/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/3ndrrjaa0dx77vcsv48tshz7ox1b/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/3ndrrjaa0dx77vcsv48tshz7ox1b/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129720754">
+            <name>
+              <![CDATA[11 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-11T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-11T19:45:00+00:00</opening_time_iso>
+            <event_number>129720754</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720754</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720754.xml</url>
+            </feed>
+          </event>
+          <event id="129720755">
+            <name>
+              <![CDATA[12 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-12T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-12T19:45:00+00:00</opening_time_iso>
+            <event_number>129720755</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720755</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720755.xml</url>
+            </feed>
+          </event>
+          <event id="129720756">
+            <name>
+              <![CDATA[13 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-13T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-13T19:45:00+00:00</opening_time_iso>
+            <event_number>129720756</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720756</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720756.xml</url>
+            </feed>
+          </event>
+          <event id="129720757">
+            <name>
+              <![CDATA[14 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-14T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-14T19:45:00+00:00</opening_time_iso>
+            <event_number>129720757</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720757</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720757.xml</url>
+            </feed>
+          </event>
+          <event id="129720758">
+            <name>
+              <![CDATA[15 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-15T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-15T19:45:00+00:00</opening_time_iso>
+            <event_number>129720758</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720758</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720758.xml</url>
+            </feed>
+          </event>
+          <event id="129720759">
+            <name>
+              <![CDATA[16 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-16T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-16T19:45:00+00:00</opening_time_iso>
+            <event_number>129720759</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720759</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720759.xml</url>
+            </feed>
+          </event>
+          <event id="129720765">
+            <name>
+              <![CDATA[18 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-18T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-18T19:45:00+00:00</opening_time_iso>
+            <event_number>129720765</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720765</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720765.xml</url>
+            </feed>
+          </event>
+          <event id="129720764">
+            <name>
+              <![CDATA[19 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-19T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-19T19:45:00+00:00</opening_time_iso>
+            <event_number>129720764</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720764</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720764.xml</url>
+            </feed>
+          </event>
+          <event id="129720763">
+            <name>
+              <![CDATA[20 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-20T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-20T19:45:00+00:00</opening_time_iso>
+            <event_number>129720763</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720763</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720763.xml</url>
+            </feed>
+          </event>
+          <event id="129720762">
+            <name>
+              <![CDATA[21 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-21T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-21T19:45:00+00:00</opening_time_iso>
+            <event_number>129720762</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720762</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720762.xml</url>
+            </feed>
+          </event>
+          <event id="129720761">
+            <name>
+              <![CDATA[22 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-22T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-22T19:45:00+00:00</opening_time_iso>
+            <event_number>129720761</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720761</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720761.xml</url>
+            </feed>
+          </event>
+          <event id="129720760">
+            <name>
+              <![CDATA[23 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) ANNE GILDEA YOU'RE WELCOME]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-23T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-23T19:45:00+00:00</opening_time_iso>
+            <event_number>129720760</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720760</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692530/events/129720760.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873690312">
+        <name>
+          <![CDATA[Because I’m Worth It  A new One Woman Show  from Barbara Scully]]>
+        </name>
+        <description>
+          <![CDATA[<p>Barbara Scully&rsquo;s brand-new one-woman show <strong>Because I&rsquo;m Worth It</strong> follows the success of her first one-woman show, <em>Older, Bolder, Wiser</em>.</p>
+
+<p>This new show is once again on the theme of getting older, but with a different focus. Like <em>Older, Bolder, Wiser</em>, it is a combination of stand-up comedy and storytelling. This time the focus is on the fact that in her sixties Barbara is now finally able to put herself front and centre of her life as she realises that she is &lsquo;bloody well worth it&rsquo;.</p>
+
+<p>&ldquo;There are now things I don&rsquo;t do anymore because I am worth it, like flying Ryanair for example. I am no longer willing to put up with the risk of whiplash as they execute another &lsquo;on time arrival&rsquo;, never mind the garish, migraine-inducing interior d&eacute;cor and being roared at about raffle tickets like I am at a local GAA fundraiser.&rdquo;</p>
+
+<p>There are also things she insists on doing now too, because she is worth it &mdash; and that is where she comes unstuck at times, with hilarious results. Her stories of pampering herself in spas abroad are hysterical.</p>
+
+<p>Barbara feels that her unique selling point is that she is serving an audience (mainly women over 40) who are not well served by stand-up comedy. And women love the underpinning message of her shows&hellip; which is not to fear getting older, because with a little luck it can actually be a wonderful phase of life.</p>
+
+<p>&ldquo;Doing stand-up comedy and storytelling was not something ever on my radar, but that&rsquo;s the beauty of being in my 60s&hellip; if an adventure or opportunity comes along I say yes now instead of worrying about the &lsquo;what ifs&rsquo;. Because you know&hellip; time!&rdquo;</p>
+
+<p><strong>Some of the feedback from audiences of <em>Because I&rsquo;m Worth It</em>:</strong></p>
+
+<p><em>&ldquo;Wonderful show &ndash; our gang had a blast.&rdquo;</em></p>
+
+<p><em>&ldquo;Barbara you were brilliant. Had a great night, absolutely hilarious and such a treat.&rdquo;</em></p>
+
+<p><em>&ldquo;Really enjoyed the show tonight. Keep it going. Looking forward to more laughs.&rdquo;</em></p>
+
+<p><em>&ldquo;Ribs hurting today. Really enjoyed the show.&rdquo;</em></p>
+
+<p><a href="https://www.barbarascully.com">www.barbarascully.com</a></p>
+
+<p><br></p>]]>
+        </description>
+        <event_category>Comedy</event_category>
+        <production_company_name>Barbara Scully</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873690312/events</url>
+        <version>147</version>
+        <tags>
+          <tag>comedy</tag>
+          <tag>onewomanshow</tag>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/u0qd09igj8c9nsejbgzyypttrfqw/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/u0qd09igj8c9nsejbgzyypttrfqw/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/u0qd09igj8c9nsejbgzyypttrfqw/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Duration:</name>
+            <value>90 mins with interval</value>
+          </property>
+          <property>
+            <name></name>
+            <value>Nightly at 8:00pm. All seats €20. No latecomers admitted.</value>
+          </property>
+        </properties>
+        <events>
+          <event id="129704914">
+            <name>
+              <![CDATA[12 Dec 2026 - 20:00 @ Viking Theatre - (opening time 19:45) Because I’m Worth It  A new One Woman Show  from Barbara Scully]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T19:45:00+00:00</opening_time_iso>
+            <event_number>129704914</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873690312/events/129704914</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873690312/events/129704914.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>sold out</status>
+      </show>
+      <show id="873693591">
+        <name>
+          <![CDATA[CATALPA]]>
+        </name>
+        <description>
+          <![CDATA[<p>In 1876, an unassuming American whaling ship called Catalpa sailed halfway around the world to rescue six Fenian rebels from an Australian penal colony. This is the story of The Fremantle Six. There are secret operatives, jilted lovers, mutiny on the high seas, and a tour-de-force solo performance in which one actor plays over twenty different characters (not to mention a seagull, a whale and a storm!)</p><p>Over the span of 25 years, Geoff Gould and Andrew Musselman&apos;s production has toured Ireland, Canada, Belgium and England, and has been hailed as &quot;magic&quot; (NOW Magazine), &quot;flawless&quot; (The Globe and Mail) and &quot;formidable&quot; (Classical 96.3 FM). You won&apos;t want to miss this theatrical thrill-ride.</p><p>Based on the true 1875&ndash;1876 voyage of the American whaling ship Catalpa from New Bedford, Massachusetts, to Western Australia to rescue six Irish Fenian prisoners from the Fremantle penal colony.</p><p style="color:rgb(0, 0, 0);font-family:Times;font-size:medium;font-style:normal;font-weight:400;letter-spacing:normal;text-align:start;text-indent:0px;white-space:normal;"><br></p>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events</url>
+        <version>47</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/guikuk9sbjgste2gxnpt687sbh3w/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/guikuk9sbjgste2gxnpt687sbh3w/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/guikuk9sbjgste2gxnpt687sbh3w/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Nightly at 8:00pm</name>
+            <value></value>
+          </property>
+          <property>
+            <name>All seats €25</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No performance Sunday</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129732035">
+            <name>
+              <![CDATA[08 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-08T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-08T19:45:00+00:00</opening_time_iso>
+            <event_number>129732035</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732035</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732035.xml</url>
+            </feed>
+          </event>
+          <event id="129732038">
+            <name>
+              <![CDATA[09 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-09T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-09T19:45:00+00:00</opening_time_iso>
+            <event_number>129732038</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732038</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732038.xml</url>
+            </feed>
+          </event>
+          <event id="129732039">
+            <name>
+              <![CDATA[10 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-10T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-10T19:45:00+00:00</opening_time_iso>
+            <event_number>129732039</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732039</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732039.xml</url>
+            </feed>
+          </event>
+          <event id="129732040">
+            <name>
+              <![CDATA[11 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-11T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-11T19:45:00+00:00</opening_time_iso>
+            <event_number>129732040</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732040</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732040.xml</url>
+            </feed>
+          </event>
+          <event id="129732041">
+            <name>
+              <![CDATA[12 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-12T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-12T19:45:00+00:00</opening_time_iso>
+            <event_number>129732041</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732041</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732041.xml</url>
+            </feed>
+          </event>
+          <event id="129732042">
+            <name>
+              <![CDATA[13 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-13T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-13T19:45:00+00:00</opening_time_iso>
+            <event_number>129732042</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732042</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732042.xml</url>
+            </feed>
+          </event>
+          <event id="129732048">
+            <name>
+              <![CDATA[15 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-15T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-15T19:45:00+00:00</opening_time_iso>
+            <event_number>129732048</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732048</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732048.xml</url>
+            </feed>
+          </event>
+          <event id="129732047">
+            <name>
+              <![CDATA[16 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-16T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-16T19:45:00+00:00</opening_time_iso>
+            <event_number>129732047</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732047</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732047.xml</url>
+            </feed>
+          </event>
+          <event id="129732046">
+            <name>
+              <![CDATA[17 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-17T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-17T19:45:00+00:00</opening_time_iso>
+            <event_number>129732046</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732046</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732046.xml</url>
+            </feed>
+          </event>
+          <event id="129732045">
+            <name>
+              <![CDATA[18 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-18T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-18T19:45:00+00:00</opening_time_iso>
+            <event_number>129732045</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732045</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732045.xml</url>
+            </feed>
+          </event>
+          <event id="129732044">
+            <name>
+              <![CDATA[19 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-19T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-19T19:45:00+00:00</opening_time_iso>
+            <event_number>129732044</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732044</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732044.xml</url>
+            </feed>
+          </event>
+          <event id="129732043">
+            <name>
+              <![CDATA[20 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) CATALPA]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-20T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-20T19:45:00+00:00</opening_time_iso>
+            <event_number>129732043</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732043</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693591/events/129732043.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873693957">
+        <name>
+          <![CDATA[FAR FROM THE TREE]]>
+        </name>
+        <description>
+          <![CDATA[<p>A World Premiere by Stephen Jones</p><p>From Stewart Parker Trust Award winner and IFTA-nominated writer Stephen Jones, creator of Northern Lights, From Eden, Summerhill and The Last Pagans, comes a brand-new play about fathers, sons and the complicated business of being a man.</p><p>It&apos;s Christmas in a Dublin mechanics. Three men, three generations, three very different journeys through fatherhood. They&apos;re considerably better at fixing cars than talking about their feelings.</p><p>Amid the relentless slagging, horse racing tips and questionable Christmas decorations, a twenty-year-old disappearance still casts a shadow over their lives. And what begins as another ordinary day at the garage threatens to become anything but.</p><p>With sharp Irish humour and big heart, Far From the Tree is a wickedly funny and deeply moving exploration of fatherhood, grief, the weight of masculine expectation and the things we inherit without ever asking for them. Some things are easier to fix than others.</p><p>Critical praise for Stephen Jones&apos;s previous play, The Last Pagans:</p><p>★★★★★ &ldquo;Greater depth, maturity, honesty and vulnerability&hellip; Jones&rsquo;s easy-flowing dialogue sharper, more humorous and irresistible.&rdquo;&mdash; The Arts Review</p><p>★★★★★ &ldquo;As a playwright, Jones structures the night with patient precision&hellip; allowing humor and heartbreak to coexist without tipping into sentimentality.&rdquo;&mdash; BroadwayWorld</p><p><br></p>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Awake and Sing</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events</url>
+        <version>39</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j2ythjcsdw4clc8ce37x0jkws1kt/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j2ythjcsdw4clc8ce37x0jkws1kt/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/j2ythjcsdw4clc8ce37x0jkws1kt/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>All seats €25.</name>
+            <value></value>
+          </property>
+          <property>
+            <name>Nightly 8:00pm</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No performance Sunday.</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted.</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129733663">
+            <name>
+              <![CDATA[26 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-26T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-26T19:45:00+01:00</opening_time_iso>
+            <event_number>129733663</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733663</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733663.xml</url>
+            </feed>
+          </event>
+          <event id="129733664">
+            <name>
+              <![CDATA[27 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-27T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-27T19:45:00+01:00</opening_time_iso>
+            <event_number>129733664</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733664</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733664.xml</url>
+            </feed>
+          </event>
+          <event id="129733665">
+            <name>
+              <![CDATA[28 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-28T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-28T19:45:00+01:00</opening_time_iso>
+            <event_number>129733665</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733665</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733665.xml</url>
+            </feed>
+          </event>
+          <event id="129733666">
+            <name>
+              <![CDATA[29 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-29T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-29T19:45:00+01:00</opening_time_iso>
+            <event_number>129733666</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733666</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733666.xml</url>
+            </feed>
+          </event>
+          <event id="129733667">
+            <name>
+              <![CDATA[30 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-30T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-30T19:45:00+01:00</opening_time_iso>
+            <event_number>129733667</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733667</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733667.xml</url>
+            </feed>
+          </event>
+          <event id="129733668">
+            <name>
+              <![CDATA[01 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-01T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-01T19:45:00+01:00</opening_time_iso>
+            <event_number>129733668</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733668</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733668.xml</url>
+            </feed>
+          </event>
+          <event id="129733669">
+            <name>
+              <![CDATA[03 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-03T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-03T19:45:00+01:00</opening_time_iso>
+            <event_number>129733669</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733669</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733669.xml</url>
+            </feed>
+          </event>
+          <event id="129733670">
+            <name>
+              <![CDATA[04 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-04T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-04T19:45:00+01:00</opening_time_iso>
+            <event_number>129733670</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733670</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733670.xml</url>
+            </feed>
+          </event>
+          <event id="129733671">
+            <name>
+              <![CDATA[05 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-05T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-05T19:45:00+01:00</opening_time_iso>
+            <event_number>129733671</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733671</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733671.xml</url>
+            </feed>
+          </event>
+          <event id="129733672">
+            <name>
+              <![CDATA[06 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-06T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-06T19:45:00+01:00</opening_time_iso>
+            <event_number>129733672</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733672</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733672.xml</url>
+            </feed>
+          </event>
+          <event id="129733673">
+            <name>
+              <![CDATA[07 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-07T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-07T19:45:00+01:00</opening_time_iso>
+            <event_number>129733673</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733673</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733673.xml</url>
+            </feed>
+          </event>
+          <event id="129733674">
+            <name>
+              <![CDATA[08 May 2027 - 20:00 @ Viking Theatre - (opening time 19:45) FAR FROM THE TREE]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-08T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-08T19:45:00+01:00</opening_time_iso>
+            <event_number>129733674</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733674</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693957/events/129733674.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873692836">
+        <name>
+          <![CDATA[Sharon Mannion & Sue Collins: Work in Progress Shows]]>
+        </name>
+        <description>
+          <![CDATA[<p><font size="2">Join Sharon Mannion and Sue Collins as they present three nights of work-in-progress comedy shows at Viking Theatre, Clontarf, Jan 28th, 29th&amp; 30th 2027 as they both test out their latest funny ideas before heading out on tour with their brand new solo shows.</font></p><p style="color:rgb(0, 0, 0);font-style:normal;font-weight:400;letter-spacing:normal;text-align:start;text-indent:0px;white-space:normal;"><font size="2">Expect lots of laughs, a few crickets and plenty of craic as the ladies road test fresh un-polished material.</font></p><p style="color:rgb(0, 0, 0);font-style:normal;font-weight:400;letter-spacing:normal;text-align:start;text-indent:0px;white-space:normal;"><font size="2">Come along and help them decide what to keep, what to tweak and what to drop!</font></p><p style="color:rgb(0, 0, 0);font-style:normal;font-weight:400;letter-spacing:normal;text-align:start;text-indent:0px;white-space:normal;"><font size="2">Sharon Mannion is best known as co-host of the hugely successful MIDDLE RAGE podcast with Jennifer Zamperelli and Norma Shehan and for her role as Concepta in the highly acclaimed RTE 2/HULU comedy &lsquo;Bridget&amp; Eamon&rsquo;.</font></p><p style="color:rgb(0, 0, 0);font-style:normal;font-weight:400;letter-spacing:normal;text-align:start;text-indent:0px;white-space:normal;"><font size="2">Sue Collins is best known for being one-third of the Nualas and one half of the Dirtbirds, two of Ireland&rsquo;s most successful comedy groups.</font></p><p><font size="2">Nightly at 8:00pm. All seats &euro;20</font></p><p><font size="2">No latecomers admitted.</font></p>]]>
+        </description>
+        <event_category>Comedy</event_category>
+        <production_company_name></production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events</url>
+        <version>41</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/be466rw8llx9z2p7texd5ddf78tc/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/be466rw8llx9z2p7texd5ddf78tc/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/be466rw8llx9z2p7texd5ddf78tc/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events>
+          <event id="129725494">
+            <name>
+              <![CDATA[28 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Sharon Mannion & Sue Collins: Work in Progress Shows]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-28T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-28T19:45:00+00:00</opening_time_iso>
+            <event_number>129725494</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events/129725494</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events/129725494.xml</url>
+            </feed>
+          </event>
+          <event id="129725495">
+            <name>
+              <![CDATA[29 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Sharon Mannion & Sue Collins: Work in Progress Shows]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-29T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-29T19:45:00+00:00</opening_time_iso>
+            <event_number>129725495</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events/129725495</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events/129725495.xml</url>
+            </feed>
+          </event>
+          <event id="129725496">
+            <name>
+              <![CDATA[30 Jan 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Sharon Mannion & Sue Collins: Work in Progress Shows]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-30T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-30T19:45:00+00:00</opening_time_iso>
+            <event_number>129725496</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events/129725496</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873692836/events/129725496.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873693609">
+        <name>
+          <![CDATA[Summerhill]]>
+        </name>
+        <description>
+          <![CDATA[<div>Back after a sold out run!&nbsp;</div><div><span style="font-size:0.875rem;">Written by Stephen Jones&nbsp;</span></div><div><span style="font-size:0.875rem;">Directed by Clare Maguire&nbsp;</span></div><div><span style="font-size:0.875rem;">Starring Carl Maher, Laura Kelly &amp; Lara Meek.&nbsp;</span></div><div><span style="font-size:0.875rem;">Produced by Bungalow Theatre.&nbsp;</span></div><div><span style="font-size:0.875rem;">We are delighted to welcome SUMMERHILL back to The Viking after a previously sold out run.&nbsp;</span></div><div><span style="font-size:0.875rem;">From the writer of Northern Lights, comes a razor-sharp, pitch-black comedy about love, loneliness, and letting go.&nbsp;</span></div><div><span style="font-size:0.875rem;">Julian has lost twelve stone, gained a new lease on life&mdash;and maybe even found love with the mysterious Clara. But when his fiercely protective mother Bernie starts to suspect she&rsquo;s losing her son to the outside world, things spiral into something far darker and more twisted than anyone bargained for. Set in the heart of Dublin, Summerhill is a brilliantly funny and deeply disturbing tale of obsession, identity, and the messy, beautiful madness of family.
+
+
+&lsquo;</span></div><div><span style="font-size:0.875rem;"><br></span></div><div><span style="font-size:0.875rem;">A genuinely suspenseful thriller, a dark,demented, laugh out loud delight.&rsquo; ***** The Arts Review&nbsp;</span></div><div><br></div>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events</url>
+        <version>48</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/vvv6csqzpaqa3sgy3ztldrfvuyzq/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/vvv6csqzpaqa3sgy3ztldrfvuyzq/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/vvv6csqzpaqa3sgy3ztldrfvuyzq/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Age suitability 18+</name>
+            <value></value>
+          </property>
+          <property>
+            <name>Nightly at 8:00pm</name>
+            <value></value>
+          </property>
+          <property>
+            <name>All seats €25</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No performance Sunday</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129732124">
+            <name>
+              <![CDATA[12 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-12T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-12T19:45:00+01:00</opening_time_iso>
+            <event_number>129732124</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732124</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732124.xml</url>
+            </feed>
+          </event>
+          <event id="129732127">
+            <name>
+              <![CDATA[13 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-13T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-13T19:45:00+01:00</opening_time_iso>
+            <event_number>129732127</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732127</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732127.xml</url>
+            </feed>
+          </event>
+          <event id="129732128">
+            <name>
+              <![CDATA[14 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-14T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-14T19:45:00+01:00</opening_time_iso>
+            <event_number>129732128</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732128</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732128.xml</url>
+            </feed>
+          </event>
+          <event id="129732131">
+            <name>
+              <![CDATA[15 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-15T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-15T19:45:00+01:00</opening_time_iso>
+            <event_number>129732131</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732131</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732131.xml</url>
+            </feed>
+          </event>
+          <event id="129732132">
+            <name>
+              <![CDATA[16 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-16T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-16T19:45:00+01:00</opening_time_iso>
+            <event_number>129732132</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732132</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732132.xml</url>
+            </feed>
+          </event>
+          <event id="129732135">
+            <name>
+              <![CDATA[17 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-17T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-17T19:45:00+01:00</opening_time_iso>
+            <event_number>129732135</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732135</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732135.xml</url>
+            </feed>
+          </event>
+          <event id="129732126">
+            <name>
+              <![CDATA[19 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-19T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-19T19:45:00+01:00</opening_time_iso>
+            <event_number>129732126</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732126</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732126.xml</url>
+            </feed>
+          </event>
+          <event id="129732125">
+            <name>
+              <![CDATA[20 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-20T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-20T19:45:00+01:00</opening_time_iso>
+            <event_number>129732125</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732125</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732125.xml</url>
+            </feed>
+          </event>
+          <event id="129732129">
+            <name>
+              <![CDATA[21 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-21T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-21T19:45:00+01:00</opening_time_iso>
+            <event_number>129732129</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732129</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732129.xml</url>
+            </feed>
+          </event>
+          <event id="129732130">
+            <name>
+              <![CDATA[22 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-22T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-22T19:45:00+01:00</opening_time_iso>
+            <event_number>129732130</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732130</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732130.xml</url>
+            </feed>
+          </event>
+          <event id="129732133">
+            <name>
+              <![CDATA[23 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-23T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-23T19:45:00+01:00</opening_time_iso>
+            <event_number>129732133</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732133</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732133.xml</url>
+            </feed>
+          </event>
+          <event id="129732134">
+            <name>
+              <![CDATA[24 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Summerhill]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-24T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-24T19:45:00+01:00</opening_time_iso>
+            <event_number>129732134</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732134</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693609/events/129732134.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873693621">
+        <name>
+          <![CDATA[THE LAST CÉILÍ]]>
+        </name>
+        <description>
+          <![CDATA[<p>Lisa Lambe | Eva Carroll | Caoimhe N&iacute; Mhaolag&aacute;in</p><p>Part c&eacute;il&iacute;. Part play. One last night in Ireland.</p><p>Ireland, 1847. In the depths of the Great Hunger, three sisters prepare to leave their homeland.</p><p>Tomorrow, they will begin their journey across the Atlantic. Tonight, there will be music, stories, laughter and dancing.</p><p>An American Wake. Their last c&eacute;il&iacute;.</p><p>Marking the 180th anniversary of Black &rsquo;47, The Last C&eacute;il&iacute; brings together three of Ireland&rsquo;s distinctive traditional artists: internationally acclaimed singer, actor and folklorist Lisa Lambe, East Clare concertina player and singer Eva Carroll, and Dublin fiddle player and sean n&oacute;s dancer Caoimhe N&iacute; Mhaolag&aacute;in.</p><p>Blending live traditional music, song, dance and theatre, The Last C&eacute;il&iacute; tells a remarkable story of leaving home, of what was lost and of a culture that survived.</p><p>At the Viking, you are not simply watching the story. You are part of the gathering. And when the evening becomes a c&eacute;il&iacute;, the invitation to dance is yours.</p><p>Ahead of a major international tour of the United States, Europe and Australia, The Last C&eacute;il&iacute; will be performed in an intimate staging created especially for the Viking Theatre.</p><p>Eight performances. A rare opportunity to experience this new Irish work at such close quarters.</p><p>Nightly at 8pm Saturday 6 February matinee at 3pm</p><p><br></p>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events</url>
+        <version>39</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/n9peo1qc1unr0vjh67ocbdre7roo/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/n9peo1qc1unr0vjh67ocbdre7roo/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/n9peo1qc1unr0vjh67ocbdre7roo/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Duration 90 minutes</name>
+            <value></value>
+          </property>
+          <property>
+            <name>All seats €25</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129732146">
+            <name>
+              <![CDATA[01 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-01T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-01T19:45:00+00:00</opening_time_iso>
+            <event_number>129732146</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732146</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732146.xml</url>
+            </feed>
+          </event>
+          <event id="129732148">
+            <name>
+              <![CDATA[02 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-02T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-02T19:45:00+00:00</opening_time_iso>
+            <event_number>129732148</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732148</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732148.xml</url>
+            </feed>
+          </event>
+          <event id="129732149">
+            <name>
+              <![CDATA[03 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-03T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-03T19:45:00+00:00</opening_time_iso>
+            <event_number>129732149</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732149</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732149.xml</url>
+            </feed>
+          </event>
+          <event id="129732150">
+            <name>
+              <![CDATA[04 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-04T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-04T19:45:00+00:00</opening_time_iso>
+            <event_number>129732150</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732150</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732150.xml</url>
+            </feed>
+          </event>
+          <event id="129732153">
+            <name>
+              <![CDATA[05 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-05T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-05T19:45:00+00:00</opening_time_iso>
+            <event_number>129732153</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732153</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732153.xml</url>
+            </feed>
+          </event>
+          <event id="129732154">
+            <name>
+              <![CDATA[06 Feb 2027 - 15:00 @ Viking Theatre - (opening time 14:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-06T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-06T14:45:00+00:00</opening_time_iso>
+            <event_number>129732154</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732154</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732154.xml</url>
+            </feed>
+          </event>
+          <event id="129732151">
+            <name>
+              <![CDATA[06 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-06T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-06T19:45:00+00:00</opening_time_iso>
+            <event_number>129732151</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732151</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732151.xml</url>
+            </feed>
+          </event>
+          <event id="129732152">
+            <name>
+              <![CDATA[07 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) THE LAST CÉILÍ]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-07T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-07T19:45:00+00:00</opening_time_iso>
+            <event_number>129732152</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732152</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693621/events/129732152.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873693597">
+        <name>
+          <![CDATA[The Problem With Kate Winslet’s Dress]]>
+        </name>
+        <description>
+          <![CDATA[<p>Starring Fiona Coughlan, Hannah Carnegie &amp; Peter Devlin</p><p>Directed by Rachael Carnegie &amp; Robbie Crosbie</p><p>**** &lsquo;One of the sweetest most charming shows of the festival&rsquo;</p><p>&lsquo;Intelligently crafted &amp; delivered with amiable directness&rsquo;</p><p>Ever wondered why real life never quite lives up to the movies? From epic romances to unforgettable friendships, we grow up believing life should come with a soundtrack, perfect lighting and a Hollywood ending. But what happens when reality gets in the way?</p><p>Funny, heartfelt and full of surprises, The Problem with Kate Winslet&rsquo;s Dress is an entertaining observational comedy about love, loss, friendship and the wonderfully messy business of being human.</p><p>Inspired by a fateful nighttime sailing on the Atlantic, Fiona Coughlan and Hannah Carnegie blend sharp humour, nostalgia, original music and cinematic storytelling to explore the films that shaped our expectations of life &ndash; and the reality that keeps us on our toes.</p><p>Originally developed at Dublin&rsquo;s Scene + Heard Festival, the show went on to make its Edinburgh Fringe debut and now returns to Dublin. Presented by Switch Theatre in collaboration with Centre Stage Theatre Company, this warm, witty and uplifting Irish play is a joyful celebration of life beyond the silver screen. Because sometimes life is nothing like the movies&hellip; and sometimes, unexpectedly, it is.</p><p><br></p>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events</url>
+        <version>122</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pmjum69z9g4qgb6ioc36soqybwok/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pmjum69z9g4qgb6ioc36soqybwok/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/pmjum69z9g4qgb6ioc36soqybwok/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Nightly at 8:00pm</name>
+            <value></value>
+          </property>
+          <property>
+            <name>All seats €25</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No performance Sunday</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129732108">
+            <name>
+              <![CDATA[29 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-03-29T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-03-29T19:45:00+01:00</opening_time_iso>
+            <event_number>129732108</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732108</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732108.xml</url>
+            </feed>
+          </event>
+          <event id="129732109">
+            <name>
+              <![CDATA[30 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-03-30T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-03-30T19:45:00+01:00</opening_time_iso>
+            <event_number>129732109</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732109</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732109.xml</url>
+            </feed>
+          </event>
+          <event id="129732110">
+            <name>
+              <![CDATA[31 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-03-31T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-03-31T19:45:00+01:00</opening_time_iso>
+            <event_number>129732110</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732110</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732110.xml</url>
+            </feed>
+          </event>
+          <event id="129732111">
+            <name>
+              <![CDATA[01 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-01T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-01T19:45:00+01:00</opening_time_iso>
+            <event_number>129732111</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732111</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732111.xml</url>
+            </feed>
+          </event>
+          <event id="129732112">
+            <name>
+              <![CDATA[02 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-02T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-02T19:45:00+01:00</opening_time_iso>
+            <event_number>129732112</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732112</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732112.xml</url>
+            </feed>
+          </event>
+          <event id="129732113">
+            <name>
+              <![CDATA[03 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-03T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-03T19:45:00+01:00</opening_time_iso>
+            <event_number>129732113</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732113</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732113.xml</url>
+            </feed>
+          </event>
+          <event id="129732117">
+            <name>
+              <![CDATA[05 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-05T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-05T19:45:00+01:00</opening_time_iso>
+            <event_number>129732117</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732117</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732117.xml</url>
+            </feed>
+          </event>
+          <event id="129732116">
+            <name>
+              <![CDATA[06 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-06T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-06T19:45:00+01:00</opening_time_iso>
+            <event_number>129732116</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732116</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732116.xml</url>
+            </feed>
+          </event>
+          <event id="129732118">
+            <name>
+              <![CDATA[07 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-07T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-07T19:45:00+01:00</opening_time_iso>
+            <event_number>129732118</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732118</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732118.xml</url>
+            </feed>
+          </event>
+          <event id="129732115">
+            <name>
+              <![CDATA[08 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-08T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-08T19:45:00+01:00</opening_time_iso>
+            <event_number>129732115</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732115</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732115.xml</url>
+            </feed>
+          </event>
+          <event id="129732114">
+            <name>
+              <![CDATA[09 Apr 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Problem With Kate Winslet’s Dress]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-09T20:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-09T19:45:00+01:00</opening_time_iso>
+            <event_number>129732114</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732114</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693597/events/129732114.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873693594">
+        <name>
+          <![CDATA[The Stars in Peru]]>
+        </name>
+        <description>
+          <![CDATA[<p>By Tony Doyle</p><p>Starring Michael Glenn Murphy &amp; Tony Doyle</p><p>&quot;Tom is a blue collar worker, sitting in the same seat at the same bar for the same few pints every Friday night. Recently separated after 30 years of marriage, he&rsquo;s lost in his insular world. Enter Karl, his son: a successful &ldquo;Life Coach&rdquo; based in Dubai, with the world at his feet, home for a few weeks to try to bring his dad out of his shell. As Tom finally starts to expand his horizons, a shock revelation turns their worlds upside down. Can father and son face up to the challenges and difficult decisions their respective futures hold?</p><p>Rise Productions returns to the Viking, direct from their Off-Broadway run of Fight Night, with this world premiere from award-winning writer Tony Doyle, starring acclaimed actor Michael Glenn Murphy in this hilarious and heartfelt drama charting their journey of hope, loss, and redemption.&rdquo;</p><p><br></p>]]>
+        </description>
+        <event_category>Theatre</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events</url>
+        <version>51</version>
+        <tags>
+          <tag>group</tag>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/9ftbegcbm28fkxwxkf4io43srft9/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/9ftbegcbm28fkxwxkf4io43srft9/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/9ftbegcbm28fkxwxkf4io43srft9/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Duration: 75 mins (No interval)</name>
+            <value></value>
+          </property>
+          <property>
+            <name>Age Suitability: 14+</name>
+            <value></value>
+          </property>
+          <property>
+            <name>Nightly at 8:00pm</name>
+            <value></value>
+          </property>
+          <property>
+            <name>All seats €25</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No performance Sunday</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129732049">
+            <name>
+              <![CDATA[22 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-22T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-22T19:45:00+00:00</opening_time_iso>
+            <event_number>129732049</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732049</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732049.xml</url>
+            </feed>
+          </event>
+          <event id="129732050">
+            <name>
+              <![CDATA[23 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-23T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-23T19:45:00+00:00</opening_time_iso>
+            <event_number>129732050</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732050</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732050.xml</url>
+            </feed>
+          </event>
+          <event id="129732052">
+            <name>
+              <![CDATA[25 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-25T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-25T19:45:00+00:00</opening_time_iso>
+            <event_number>129732052</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732052</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732052.xml</url>
+            </feed>
+          </event>
+          <event id="129732053">
+            <name>
+              <![CDATA[26 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-26T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-26T19:45:00+00:00</opening_time_iso>
+            <event_number>129732053</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732053</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732053.xml</url>
+            </feed>
+          </event>
+          <event id="129732054">
+            <name>
+              <![CDATA[27 Feb 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-27T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-27T19:45:00+00:00</opening_time_iso>
+            <event_number>129732054</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732054</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732054.xml</url>
+            </feed>
+          </event>
+          <event id="129732055">
+            <name>
+              <![CDATA[01 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-01T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-01T19:45:00+00:00</opening_time_iso>
+            <event_number>129732055</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732055</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732055.xml</url>
+            </feed>
+          </event>
+          <event id="129732060">
+            <name>
+              <![CDATA[02 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-02T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-02T19:45:00+00:00</opening_time_iso>
+            <event_number>129732060</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732060</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732060.xml</url>
+            </feed>
+          </event>
+          <event id="129732059">
+            <name>
+              <![CDATA[03 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-03T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-03T19:45:00+00:00</opening_time_iso>
+            <event_number>129732059</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732059</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732059.xml</url>
+            </feed>
+          </event>
+          <event id="129732058">
+            <name>
+              <![CDATA[04 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-04T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-04T19:45:00+00:00</opening_time_iso>
+            <event_number>129732058</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732058</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732058.xml</url>
+            </feed>
+          </event>
+          <event id="129732057">
+            <name>
+              <![CDATA[05 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-05T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-05T19:45:00+00:00</opening_time_iso>
+            <event_number>129732057</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732057</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732057.xml</url>
+            </feed>
+          </event>
+          <event id="129732056">
+            <name>
+              <![CDATA[06 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) The Stars in Peru]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-06T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-06T19:45:00+00:00</opening_time_iso>
+            <event_number>129732056</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732056</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693594/events/129732056.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+      <show id="873693595">
+        <name>
+          <![CDATA[Toilet Talk - Part 2]]>
+        </name>
+        <description>
+          <![CDATA[<p>A stand-up comedy show about the most honest and hilarious conversations from our sacred sanctuary - the ladies&rsquo; loos.</p><p>We are back with you again for TOILET TALK part 2. We have new material for you from the loos. What a year it has been for everyone! So much has happened that we need to break it down in the powder room.</p><p>Expect hilarious chats, brilliant banter, and the downright insane stories from their lives and ladies&apos; loo&rsquo;s.</p><p>Former Clontarfian Claire Roche will be hosting this event. She might even have a story or two about you in the audience, so watch out.</p><p>Joining your host and MC on the night are the most talented comedians whom you may remember from last year&rsquo;s show: Amy Cassidy, Laura Greene, Donna Fletcher (what a name!), Fiona O&rsquo;Mahony, and Justine Halpin. This year, we have added a very well-known comedian on the circuit to the troupe: Breda Hegarty. We also love to support new talent on the rise, so please welcome Sarah McKenna, who can literally find her way out of any situation with her maps. All will be revealed!</p><p>Toilet Talk 2 is a brand new show with new material from all comedians.</p><p>So, if you came last year, we are armed and ready for you.</p><p>What else can be said about all of us except that we are feicin hilarious women and we are here to bring you a week of laughs at</p><p>The Viking Theatre kicking off the week on International Women&apos;s Day Monday 8th March.</p><p>Don&rsquo;t be afraid to bring your husband, boyfriend, brother, or lover. They can only learn from our world (we live in hope).</p><p><br></p>]]>
+        </description>
+        <event_category>Comedy</event_category>
+        <production_company_name>Viking Theatre</production_company_name>
+        <priority>0</priority>
+        <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events</url>
+        <version>34</version>
+        <tags>
+          <tag>tys</tag>
+          <tag>viking</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/lrz2g65yxescot58gy7ni27auzgk/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/lrz2g65yxescot58gy7ni27auzgk/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://d235gwso45fsgz.cloudfront.net/as-assets/variants/lrz2g65yxescot58gy7ni27auzgk/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+          <property>
+            <name>Nightly at 8:00pm</name>
+            <value></value>
+          </property>
+          <property>
+            <name>All seats €25</name>
+            <value></value>
+          </property>
+          <property>
+            <name>No latecomers admitted</name>
+            <value></value>
+          </property>
+        </properties>
+        <events>
+          <event id="129732061">
+            <name>
+              <![CDATA[08 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Toilet Talk - Part 2]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-08T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-08T19:45:00+00:00</opening_time_iso>
+            <event_number>129732061</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732061</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732061.xml</url>
+            </feed>
+          </event>
+          <event id="129732062">
+            <name>
+              <![CDATA[09 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Toilet Talk - Part 2]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-09T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-09T19:45:00+00:00</opening_time_iso>
+            <event_number>129732062</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732062</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732062.xml</url>
+            </feed>
+          </event>
+          <event id="129732063">
+            <name>
+              <![CDATA[10 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Toilet Talk - Part 2]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-10T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-10T19:45:00+00:00</opening_time_iso>
+            <event_number>129732063</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732063</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732063.xml</url>
+            </feed>
+          </event>
+          <event id="129732066">
+            <name>
+              <![CDATA[11 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Toilet Talk - Part 2]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-11T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-11T19:45:00+00:00</opening_time_iso>
+            <event_number>129732066</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732066</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732066.xml</url>
+            </feed>
+          </event>
+          <event id="129732064">
+            <name>
+              <![CDATA[12 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Toilet Talk - Part 2]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-12T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-12T19:45:00+00:00</opening_time_iso>
+            <event_number>129732064</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732064</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732064.xml</url>
+            </feed>
+          </event>
+          <event id="129732065">
+            <name>
+              <![CDATA[13 Mar 2027 - 20:00 @ Viking Theatre - (opening time 19:45) Toilet Talk - Part 2]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-13T20:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-13T19:45:00+00:00</opening_time_iso>
+            <event_number>129732065</event_number>
+            <venue_layout>The Sheds</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732065</url>
+            <status>available</status>
+            <feed>
+              <url>https://vikingtheatredublin.ticketsolve.com/shows/873693595/events/129732065.xml</url>
+            </feed>
+          </event>
+        </events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+</venues>
+
+<!-- __CACHE__ -->

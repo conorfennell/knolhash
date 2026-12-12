@@ -60,3 +60,6 @@ the-complex	The Complex	D07	arts_centre	small	E	53.3492	-6.274	https://thecomple
 pavilion-theatre	Pavilion Theatre Dún Laoghaire	Dún Laoghaire	theatre	mid	A	53.29394	-6.13392	https://www.paviliontheatre.ie/	Ticketsolve feed (paviliontheatre)
 little-museum	Little Museum of Dublin	D02	museum	small	A	53.33981	-6.25848	https://www.littlemuseum.ie/	Ticketsolve feed (littlemuseum); daily tours skipped; pin at no. 15 St Stephen's Green, building unlabelled
 sound-house	The Sound House	D01	music	small	B	53.34796	-6.25814	https://thesoundhouse.ie/	homepage carousel + each event page (events-page admin-ajax answers 403); pin approximate: Eden Quay beside the Laughter Lounge, building unlabelled
+new-theatre	The New Theatre	D02	theatre	small	A	53.34490	-6.26652	https://thenewtheatre.com/	Ticketsolve feed (thenewtheatre); behind Connolly Books, pin on its tile label
+viking-theatre	Viking Theatre	D03	theatre	small	A	53.35914	-6.19563	https://www.vikingtheatre.com/	Ticketsolve feed (vikingtheatredublin); upstairs at Connolly's (The Sheds), Clontarf; pin on its tile label
+airfield	Airfield Estate	D14	heritage	mid	A	53.28865	-6.23444	https://www.airfield.ie/	Ticketsolve feed (airfield): workshops and classes; pin = Wikipedia estate point

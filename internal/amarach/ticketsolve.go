@@ -156,6 +156,18 @@ func NewAxis() *Ticketsolve {
 	return &Ticketsolve{Slug: "axis-ballymun", Box: "axisballymun", Listing: "https://axisballymun.ticketsolve.com/"}
 }
 
+func NewNewTheatre() *Ticketsolve {
+	return &Ticketsolve{Slug: "new-theatre", Box: "thenewtheatre", Listing: "https://thenewtheatre.com/"}
+}
+
+func NewVikingTheatre() *Ticketsolve {
+	return &Ticketsolve{Slug: "viking-theatre", Box: "vikingtheatredublin", Listing: "https://vikingtheatredublin.ticketsolve.com/"}
+}
+
+func NewAirfield() *Ticketsolve {
+	return &Ticketsolve{Slug: "airfield", Box: "airfield", Listing: "https://airfield.ticketsolve.com/"}
+}
+
 func NewSmockAlley() *Ticketsolve {
 	return &Ticketsolve{Slug: "smock-alley", Box: "smockalley", Listing: "https://smockalley.com/whats-on/"}
 }

@@ -65,6 +65,7 @@ func NewServer(db *storage.DB, wc *worldcup.Cache, lc *worldcup.LiveCache, fc *f
 		// Amárach
 		"groupOf":    groupOf,
 		"amarachURL": amarachURL,
+		"nice": niceTitle,
 		"isNew": func(e amarach.Event) bool {
 			return !e.FirstSeen.IsZero() && time.Since(e.FirstSeen) < newWindow
 		},
@@ -446,6 +447,7 @@ func (s *Server) routes() {
 	s.router.HandleFunc("/amarach/daily.xml", s.handleGetAmarachDaily())
 	s.router.HandleFunc("/amarach/venues", s.handleGetAmarachVenues())
 	s.router.HandleFunc("/amarach/map", s.handleGetAmarachMap())
+	s.router.HandleFunc("/amarach/event.ics", s.handleGetAmarachEventICS())
 
 	// Secret
 	s.router.HandleFunc("/secret/fibonacci/", s.handleFibonacci())

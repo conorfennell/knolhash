@@ -70,6 +70,26 @@
   .chip.g-sport { background: #dcfce7; color: var(--green); }
   .chip.g-culture { background: #e0f2fe; color: #075985; }
   .chip.new { background: #c2410c; color: #fff; }
+  .ev.past { opacity: 0.5; }
+  .ev.soldout .title { color: var(--muted); }
+  .ev.soldout { opacity: 0.75; }
+  body.hide-sold .ev.soldout { display: none; }
+  .more-times { font-size: 0.82rem; margin-top: 0.15rem; color: var(--muted); }
+  .more-times a { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .more-times .gone { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+  .cal { font-size: 0.72rem; color: var(--muted); text-decoration: none; margin-left: auto; white-space: nowrap; }
+  .cal:hover { color: var(--accent); text-decoration: underline; }
+  .strip { position: sticky; top: 0; z-index: 2; display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none;
+           background: var(--paper); padding: 0.5rem 0; margin-top: 0.4rem; border-bottom: 1px solid var(--line); }
+  .strip a { flex: none; text-align: center; text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 0.45rem; min-width: 3.1rem;
+             font-size: 0.74rem; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); }
+  .strip a.we { background: #fff1e6; border-color: #fed7aa; }
+  .strip a span { display: block; font-size: 0.66rem; font-weight: 500; color: var(--muted); }
+  .has-strip .day h2 { top: 3.05rem; }
+  .day { scroll-margin-top: 3.2rem; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
+  .toolbar label { display: inline-flex; gap: 0.3rem; align-items: center; cursor: pointer; white-space: nowrap; }
+  .empty a { color: var(--accent); font-weight: 700; }
   .added { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
   .issue-nav { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.85rem; font-weight: 700; }
   .empty { margin: 2rem 0; padding: 1.2rem; background: var(--card); border: 1px dashed var(--line); border-radius: 0.6rem; color: var(--muted); text-align: center; }
@@ -106,18 +126,21 @@
 {{end}}
 
 {{define "amarach_event"}}
-<article class="ev">
+<article class="ev{{if .Ended}} past{{end}}{{if .AllSoldOut}} soldout{{end}}">
   {{if .AllDay}}<time class="allday">{{if not .Until.IsZero}}Running{{else}}All day{{end}}</time>{{else}}<time datetime="{{.Start.Format "2006-01-02T15:04:05Z07:00"}}">{{.Start.Format "15:04"}}</time>{{end}}
   <div>
-    {{if .URL}}<a class="title" href="{{.URL}}" rel="noopener" target="_blank">{{.Title}}</a>{{else}}<span class="title">{{.Title}}</span>{{end}}
+    {{if .URL}}<a class="title" href="{{.URL}}" rel="noopener" target="_blank">{{nice .Title}}</a>{{else}}<span class="title">{{nice .Title}}</span>{{end}}
     {{if .Subtitle}}<div class="sub">{{.Subtitle}}</div>{{end}}
     {{if not .Until.IsZero}}<div class="run">{{.Start.Format "Mon 2 Jan"}} – {{.Until.Format "Mon 2 Jan"}}</div>{{end}}
+    {{if .More}}<div class="more-times">Also {{range $i, $p := .More}}{{if $i}}, {{end}}{{if $p.URL}}<a href="{{$p.URL}}" rel="noopener" target="_blank"{{if $p.SoldOut}} class="gone" title="Sold out"{{end}}>{{$p.At.Format "15:04"}}</a>{{else}}<span{{if $p.SoldOut}} class="gone"{{end}}>{{$p.At.Format "15:04"}}</span>{{end}}{{end}}</div>{{end}}
     <div class="where">
       <a class="venue" href="/amarach?venue={{.Venue.Slug}}&when=all">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</a>
       <span class="chip">{{.Venue.District}}</span>
-      {{if .Category}}<span class="chip g-{{groupOf .Venue.Kind}}">{{.Category}}</span>{{end}}
-      {{if .SoldOut}}<span class="chip sold">Sold out</span>{{else if .Price}}<span class="chip">{{.Price}}</span>{{end}}
-      {{if isNew .}}<span class="chip new">New</span>{{end}}
+      {{if .Category}}<span class="chip g-{{groupOf .Venue.Kind}}">{{nice .Category}}</span>{{end}}
+      {{if .AllSoldOut}}<span class="chip sold">Sold out</span>{{else if .SoldOut}}<span class="chip sold">{{.Start.Format "15:04"}} sold out</span>{{else if .Price}}<span class="chip">{{nice .Price}}</span>{{end}}
+      {{if isNew .Event}}<span class="chip new">New</span>{{end}}
+      {{if .Past}}<span class="chip">started</span>{{end}}
+      <a class="cal" href="/amarach/event.ics?id={{.ID}}" title="Add to calendar" aria-label="Add {{nice .Title}} to your calendar">＋ calendar</a>
     </div>
   </div>
 </article>
@@ -155,23 +178,38 @@
   {{if .Building}}
     <div class="empty">Just started up: reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">{{if eq .Tab "on"}}Nothing in this window.{{if .Hidden}} <a href="{{amarachURL "all" .Group .Venue .Query}}">See all {{.Hidden}} later events</a>.{{end}}{{else}}Nothing new in this window yet. New listings are picked up every 6 hours.{{end}}</div>
+    <div class="empty">{{if eq .Tab "on"}}Nothing in this window.{{if .Hidden}} <a href="{{amarachURL "all" .Group .Venue .Query}}">See all {{.Hidden}} later events</a>.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else}}this week{{end}}.</strong><br>
+      Amárach notes each listing the first time it sees it, so this fills up as venues announce shows.
+      {{if not .NextCheck.IsZero}}Next check of the venues: {{.NextCheck.Format "15:04"}}.{{end}}
+      <br><a href="/amarach?when=weekend">See what's on this weekend →</a>{{end}}</div>
   {{end}}
   {{if eq .Mode "issue"}}
     <div class="issue-nav"><a href="/amarach/new?day={{.Prev}}">← {{.Prev}}</a>{{if .Next}}<a href="/amarach/new?day={{.Next}}">{{.Next}} →</a>{{end}}</div>
   {{end}}
 
+  {{if and (eq .Tab "on") .Days}}
+  <div class="toolbar">
+    <span>{{.Total}} event{{if ne .Total 1}}s{{end}} at {{.Venues}} venue{{if ne .Venues 1}}s{{end}}</span>
+    <label><input type="checkbox" id="hide-sold"> Hide sold out</label>
+  </div>
+  {{if gt (len .Days) 2}}
+  <nav class="strip" aria-label="Jump to a day">
+    {{range .Days}}<a href="#{{.Anchor}}"{{if .Weekend}} class="we"{{end}}>{{.Short}}<span>{{.Count}}</span></a>{{end}}
+  </nav>
+  {{end}}
+  {{end}}
+  <div class="{{if and (eq .Tab "on") (gt (len .Days) 2)}}has-strip{{end}}">
   {{$view := .}}
   {{range $i, $d := .Days}}
-  <section class="day{{if lt $i 2}}{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}} soon{{end}}{{end}}">
+  <section class="day{{if lt $i 2}}{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}} soon{{end}}{{end}}" id="{{$d.Anchor}}">
     <h2>{{$d.Label}}</h2>
-    {{range $d.Events}}
+    {{range $d.Rows}}
       {{template "amarach_event" .}}
       {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan 15:04"}}</div>{{end}}
     {{end}}
     {{if $d.Running}}
-    <details class="running"{{if or (ne $view.Mode "all") (not $d.Events) (le (len $d.Running) 3)}} open{{end}}>
-      <summary>{{if $d.Events}}Also running{{else}}Running now{{end}}: {{len $d.Running}} show{{if ne (len $d.Running) 1}}s{{end}} and exhibitions <span>ending soonest first</span></summary>
+    <details class="running"{{if or (ne $view.Mode "all") (not $d.Rows) (le (len $d.Running) 3)}} open{{end}}>
+      <summary>{{if $d.Rows}}Also running{{else}}Running now{{end}}: {{len $d.Running}} show{{if ne (len $d.Running) 1}}s{{end}} and exhibitions <span>ending soonest first</span></summary>
       {{range $d.Running}}
         {{template "amarach_event" .}}
         {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan 15:04"}}</div>{{end}}
@@ -179,6 +217,18 @@
     </details>
     {{end}}
   </section>
+  {{end}}
+  </div>
+  {{if and (eq .Tab "on") .Days}}
+  <script>
+    (() => {
+      const box = document.getElementById('hide-sold');
+      if (!box) return;
+      const apply = () => { document.body.classList.toggle('hide-sold', box.checked); try { localStorage.setItem('amarach-hide-sold', box.checked ? '1' : ''); } catch (e) {} };
+      try { box.checked = localStorage.getItem('amarach-hide-sold') === '1'; } catch (e) {}
+      box.addEventListener('change', apply); apply();
+    })();
+  </script>
   {{end}}
 
   {{if and (eq .Tab "on") .Hidden .Days}}
@@ -207,6 +257,18 @@
   .vc-grid span { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
   .vc-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
   .vc-meta a { color: var(--accent); font-weight: 700; }
+  .vl { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; }
+  .vr { display: grid; grid-template-columns: 0.7rem 1fr; gap: 0.6rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .vr:last-child { border-bottom: 0; }
+  .vr.broken { background: #fff5f5; }
+  .dotst { width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-top: 0.4rem; background: var(--muted); }
+  .dotst.ok { background: #16a34a; } .dotst.broken { background: var(--red); }
+  .vr-top { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+  .vr-n { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+  .vr-n b { color: var(--ink); } .vr-n b.hot { color: var(--accent); }
+  .vr-meta { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+  .vr-meta a { color: var(--accent); font-weight: 700; }
+  .vr-meta .bad { color: var(--red); }
   .err { font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--red); word-break: break-all; margin-top: 0.35rem; }
   .todo { font-size: 0.85rem; }
   .todo li { margin: 0.3rem 0; }
@@ -216,31 +278,31 @@
   <div class="stats">
     <div class="stat"><b>{{len .Covered}}<small style="font-size:0.9rem;color:var(--muted)">/{{.Known}}</small></b><span>venues covered</span></div>
     <div class="stat"><b>{{.Upcoming}}</b><span>upcoming events</span></div>
-    <div class="stat"><b>{{.Added.Hour}} · {{.Added.Day}} · {{.Added.Week}}</b><span>added hour · day · week</span></div>
+    <div class="stat"><b>{{.Added.Week}}</b><span>new this week{{if .Added.Day}} · {{.Added.Day}} today{{end}}</span></div>
     <div class="stat"><b {{if .Broken}}style="color:var(--red)"{{end}}>{{.Broken}}</b><span>need fixing</span></div>
   </div>
 
-  <h2 class="sec">Covered venues</h2>
+  <h2 class="sec">Covered venues · {{len .Covered}}</h2>
+  <div class="vl">
   {{range .Covered}}
-  <div class="vc {{.Status.State}}">
-    <div class="vc-head">
-      <a class="vc-name" href="/amarach?venue={{.Slug}}&when=all">{{.Name}}</a>
-      <span class="vc-state {{.Status.State}}">{{if eq .Status.State "ok"}}✓ healthy{{else if eq .Status.State "broken"}}✗ failing{{else}}checking…{{end}}</span>
+  <div class="vr {{.Status.State}}">
+    <span class="dotst {{.Status.State}}" title="{{if eq .Status.State "ok"}}healthy{{else if eq .Status.State "broken"}}failing{{else}}checking{{end}}"></span>
+    <div class="vr-main">
+      <div class="vr-top">
+        <a class="vc-name" href="/amarach?venue={{.Slug}}&when=all">{{.Name}}</a>
+        <span class="vr-n"><b>{{.Upcoming}}</b> upcoming{{if .Added.Week}} · <b class="hot">+{{.Added.Week}}</b> this week{{end}}</span>
+      </div>
+      <div class="vr-meta">
+        {{.District}} ·
+        {{if eq .Status.State "broken"}}<b class="bad">failing</b> · last OK {{if .LastOK}}{{.LastOK}}{{else}}never{{end}}{{else if .LastOK}}read {{.LastOK}}{{else}}checking…{{end}}
+        {{if .Next}} · next {{.Next.Start.Format "Mon 2 Jan"}}: {{nice .Next.Title}}{{end}}{{if .Running}} · {{.Running}} running{{end}}
+        · <a href="{{.URL}}" rel="noopener" target="_blank">listings ↗</a>
+      </div>
+      {{if .Status.Err}}<div class="err">{{.Status.Err}}</div>{{end}}
     </div>
-    <div class="vc-grid">
-      <div><b>{{.Upcoming}}</b><span>upcoming</span></div>
-      <div><b {{if .Added.Hour}}class="hot"{{end}}>{{.Added.Hour}}</b><span>new 1h</span></div>
-      <div><b {{if .Added.Day}}class="hot"{{end}}>{{.Added.Day}}</b><span>new 24h</span></div>
-      <div><b {{if .Added.Week}}class="hot"{{end}}>{{.Added.Week}}</b><span>new 7d</span></div>
-    </div>
-    <div class="vc-meta">
-      {{.District}} · {{if .LastOK}}last read OK {{.LastOK}} ({{.Status.LastOK.Format "Mon 2 Jan 15:04"}}){{else}}not read yet{{end}}{{if and .Status.Ago (ne .Status.State "ok")}} · last try {{.Status.Ago}}{{end}}
-      {{if .Next}}<br>Next: {{.Next.Start.Format "Mon 2 Jan"}} · {{.Next.Title}}{{end}}
-      <br><a href="{{.URL}}" rel="noopener" target="_blank">Venue's listings ↗</a>
-    </div>
-    {{if .Status.Err}}<div class="err">{{.Status.Err}}</div>{{end}}
   </div>
   {{end}}
+  </div>
 
   <h2 class="sec">Not covered yet</h2>
   <p class="todo">These venues have events Amárach can't read automatically yet, easiest first. Until then, check their own sites.</p>
@@ -256,6 +318,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
   #map { height: 70vh; min-height: 22rem; border-radius: 0.6rem; border: 1px solid var(--line); margin-top: 1rem; }
+  .legend label { cursor: pointer; }
   .legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; flex-wrap: wrap; }
   .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; vertical-align: -0.05rem; margin-right: 0.25rem; }
   .pop b { font-size: 0.95rem; } .pop ul { margin: 0.35rem 0; padding-left: 1rem; } .pop a { color: #c2410c; font-weight: 700; }
@@ -264,7 +327,7 @@
   <div id="map" role="region" aria-label="Map of Dublin venues"></div>
   <div class="legend">
     <span><span class="dot" style="background:#c2410c"></span>read automatically</span>
-    <span><span class="dot" style="background:#a8a29e"></span>not covered yet</span>
+    <label><input type="checkbox" id="show-uncovered" checked> <span class="dot" style="background:#a8a29e"></span>not covered yet</label>
     <span>Bigger dot = more upcoming events. Locations are approximate.</span>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -275,12 +338,13 @@
       maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const coveredLayer = L.layerGroup().addTo(map), otherLayer = L.layerGroup().addTo(map);
     for (const p of pins) {
       const r = p.covered ? 7 + Math.min(10, Math.sqrt(p.upcoming)) : 6;
       const m = L.circleMarker([p.lat, p.lng], {
         radius: r, weight: 2, color: '#fff',
         fillColor: p.covered ? '#c2410c' : '#a8a29e', fillOpacity: p.covered ? 0.9 : 0.7
-      }).addTo(map);
+      }).addTo(p.covered ? coveredLayer : otherLayer);
       let html = '<div class="pop"><b>' + esc(p.name) + '</b>';
       if (p.covered) {
         html += '<br>' + p.upcoming + ' upcoming';
@@ -291,5 +355,10 @@
       }
       m.bindPopup(html + '</div>');
     }
+    const cov = pins.filter(p => p.covered).map(p => [p.lat, p.lng]);
+    if (cov.length > 1) map.fitBounds(cov, { padding: [24, 24], maxZoom: 14 });
+    document.getElementById('show-uncovered').addEventListener('change', e => {
+      if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer);
+    });
   </script>
 {{template "amarach_bottom" .}}{{end}}

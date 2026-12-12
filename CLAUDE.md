@@ -135,6 +135,10 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   for multi-day runs. Don't add deps that raise go.mod's `go` line: the Dockerfile is Go 1.25.
 - Main page defaults to the next 2 weeks; filters `when` (today/weekend/2w/month/all),
   `group` (music/stage/sport/faith/culture, from venue kind) and `venue`.
+- Display layer `internal/web/amarach_view.go`: `buildDays` folds repeat performances
+  of a show on one day into one row ("Also 19:30"), marks started/sold-out rows;
+  `niceTitle` (template `nice`) calms ALL-CAPS titles at display time only;
+  `/amarach/event.ics?id=<EventID>` is the per-event "add to calendar" file.
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
 - Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
   `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.

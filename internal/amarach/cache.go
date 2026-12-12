@@ -35,6 +35,13 @@ type Cache struct {
 	status map[string]SourceStatus
 }
 
+// Seed sets a venue's events directly, without fetching (tests and tools).
+func (c *Cache) Seed(slug string, events []Event) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.events[slug] = events
+}
+
 func NewCache(sources []Source) *Cache {
 	return &Cache{
 		sources: sources,

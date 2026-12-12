@@ -59,15 +59,16 @@ type amarachPage struct {
 
 type amarachView struct {
 	amarachPage
-	Mode     string // list mode: "all", "hour", "day", "week" or "issue"
-	Days     []amarach.Day
-	Sources  []amarachSourceView
-	Total    int
-	Venues   int
-	Building bool // nothing to show yet and no source has answered (just after first deploy)
-	NewSince time.Time
-	Prev     string // issue mode: previous day, YYYY-MM-DD
-	Next     string // issue mode: next day, "" if it would be today or later
+	Mode      string // list mode: "all", "hour", "day", "week" or "issue"
+	Days      []amarachDay
+	Sources   []amarachSourceView
+	Total     int
+	Venues    int
+	Building  bool // nothing to show yet and no source has answered (just after first deploy)
+	NewSince  time.Time
+	Prev      string    // issue mode: previous day, YYYY-MM-DD
+	Next      string    // issue mode: next day, "" if it would be today or later
+	NextCheck time.Time // when the venues are next read (soonest), for empty states
 
 	// Filters (main page only)
 	When, Group, Venue string
@@ -331,7 +332,8 @@ type amarachVenueRow struct {
 	amarach.DirEntry
 	Status   amarachSourceView
 	Upcoming int
-	Next     *amarach.Event
+	Next     *amarach.Event // next event starting today or later
+	Running  int            // runs already on
 	Added    amarach.AddedCounts
 	LastOK   string // "3h ago", "" if never
 }
@@ -383,8 +385,13 @@ func (s *Server) handleGetAmarachVenues() http.HandlerFunc {
 			}
 			row := amarachVenueRow{DirEntry: d, Status: st, Upcoming: len(upcoming[d.Slug]), Added: added[d.Slug]}
 			row.URL = st.Venue.URL
-			if evs := upcoming[d.Slug]; len(evs) > 0 {
-				row.Next = &evs[0]
+			today := amarach.StartOfDay(now)
+			for i, e := range upcoming[d.Slug] {
+				if !e.Start.Before(today) {
+					row.Next = &upcoming[d.Slug][i]
+					break
+				}
+				row.Running++
 			}
 			if !st.LastOK.IsZero() {
 				row.LastOK = ago(now.Sub(st.LastOK))
@@ -564,12 +571,17 @@ func (s *Server) amarachBase(now time.Time, tab, mode string) amarachView {
 		if sv.Ago != "" {
 			v.Building = false
 		}
+		if !sv.LastTry.IsZero() {
+			if next := sv.LastTry.Add(amarach.RefreshInterval); v.NextCheck.IsZero() || next.Before(v.NextCheck) {
+				v.NextCheck = next
+			}
+		}
 	}
 	return v
 }
 
 func (s *Server) fillDays(v *amarachView, events []amarach.Event, now time.Time) {
-	v.Days = amarach.GroupByDay(events, now)
+	v.Days = buildDays(events, now, true)
 	v.Total = len(events)
 	venues := map[string]bool{}
 	for _, e := range events {

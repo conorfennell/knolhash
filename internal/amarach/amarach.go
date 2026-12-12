@@ -49,6 +49,10 @@ type Event struct {
 	Price    string
 	SoldOut  bool
 	URL      string // event or ticket page
+
+	// FirstSeen is when Amárach first saw this event; zero for events from a
+	// venue's baseline fetch (or when no Store is attached).
+	FirstSeen time.Time `json:"-"`
 }
 
 // Source fetches upcoming events for one venue.

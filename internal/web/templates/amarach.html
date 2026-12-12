@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amárach · what's on around Dublin</title>
+<title>Amárach · {{.Heading}}</title>
+<link rel="alternate" type="application/atom+xml" title="Amárach daily: new events" href="/amarach/daily.xml">
 <meta name="description" content="Gigs, concerts, matches and sung services at Dublin venues, gathered from the venues' own listings.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
 <style>
@@ -44,6 +45,15 @@
 
   .empty { margin: 2rem 0; padding: 1.2rem; background: var(--card); border: 1px dashed var(--line); border-radius: 0.6rem; color: var(--muted); text-align: center; }
 
+  nav.tabs { display: flex; gap: 0.4rem; margin-top: 0.9rem; flex-wrap: wrap; }
+  nav.tabs a { font-size: 0.82rem; font-weight: 700; text-decoration: none; padding: 0.3rem 0.75rem; border-radius: 99px;
+               background: rgba(255,255,255,0.18); color: #fff; }
+  nav.tabs a.on { background: #fff; color: #9a3412; }
+  .chip.new { background: #c2410c; color: #fff; }
+  .added { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+  .issue-nav { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.85rem; font-weight: 700; }
+  .feed { font-weight: 700; color: var(--accent); }
+
   footer { margin: 2rem 0 2.5rem; font-size: 0.8rem; color: var(--muted); }
   footer h3 { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.4rem; }
   .src { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
@@ -57,8 +67,15 @@
 <header>
   <div class="wrap">
     <h1>Amárach</h1>
-    <p>What's on around Dublin, straight from the venues' own listings.</p>
-    <div class="count">{{.Total}} upcoming events · {{.Venues}} venues</div>
+    <p>{{.Heading}}. {{.Intro}}</p>
+    <div class="count">{{.Total}} {{if eq .Mode "all"}}upcoming{{else}}new{{end}} event{{if ne .Total 1}}s{{end}} · {{.Venues}} venue{{if ne .Venues 1}}s{{end}}</div>
+    {{if .History}}
+    <nav class="tabs">
+      <a href="/amarach" {{if eq .Mode "all"}}class="on"{{end}}>Everything</a>
+      <a href="/amarach/new" {{if eq .Mode "week"}}class="on"{{end}}>New this week</a>
+      <a href="/amarach/new?since=day" {{if eq .Mode "day"}}class="on"{{end}}>New since yesterday</a>
+    </nav>
+    {{end}}
   </div>
 </header>
 
@@ -66,9 +83,13 @@
   {{if .Building}}
     <div class="empty">Just started up: reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">Nothing upcoming right now.</div>
+    <div class="empty">{{if eq .Mode "all"}}Nothing upcoming right now.{{else}}Nothing new in this window yet. New listings are picked up every 6 hours.{{end}}</div>
+  {{end}}
+  {{if eq .Mode "issue"}}
+    <div class="issue-nav"><a href="/amarach/new?day={{.Prev}}">← {{.Prev}}</a>{{if .Next}}<a href="/amarach/new?day={{.Next}}">{{.Next}} →</a>{{end}}</div>
   {{end}}
 
+  {{$view := .}}
   {{range $i, $d := .Days}}
   <section class="day{{if lt $i 2}}{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}} soon{{end}}{{end}}">
     <h2>{{$d.Label}}</h2>
@@ -83,7 +104,9 @@
           <span class="chip">{{.Venue.District}}</span>
           {{if .Category}}<span class="chip kind-{{.Venue.Kind}}">{{.Category}}</span>{{end}}
           {{if .SoldOut}}<span class="chip sold">Sold out</span>{{else if .Price}}<span class="chip">{{.Price}}</span>{{end}}
+          {{if and (eq $view.Mode "all") (not .FirstSeen.IsZero) (.FirstSeen.After $view.NewSince)}}<span class="chip new">New</span>{{end}}
         </div>
+        {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan"}}</div>{{end}}
       </div>
     </article>
     {{end}}
@@ -101,7 +124,7 @@
       <div class="state {{.State}}">{{if eq .State "ok"}}✓ {{.Ago}}{{else if eq .State "broken"}}✗ broken{{else}}waiting{{end}}</div>
     </div>
     {{end}}
-    <p class="about">Listings refresh every 6 hours. Always check the venue before you go.{{if .Commit}} · {{.Commit}}{{end}}</p>
+    <p class="about">{{if .History}}<a class="feed" href="/amarach/daily.xml">Daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours. Always check the venue before you go.{{if .Commit}} · {{.Commit}}{{end}}</p>
   </footer>
 </main>
 </body>

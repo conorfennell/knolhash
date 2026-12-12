@@ -436,6 +436,8 @@ func (s *Server) routes() {
 
 	// Amárach: local events guide
 	s.router.HandleFunc("/amarach", s.handleGetAmarach())
+	s.router.HandleFunc("/amarach/new", s.handleGetAmarachNew())
+	s.router.HandleFunc("/amarach/daily.xml", s.handleGetAmarachDaily())
 
 	// Secret
 	s.router.HandleFunc("/secret/fibonacci/", s.handleFibonacci())

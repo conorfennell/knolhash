@@ -28,6 +28,7 @@ type SourceStatus struct {
 type Cache struct {
 	sources []Source
 	client  *http.Client
+	store   *Store // optional: first-seen history and warm start
 
 	mu     sync.RWMutex
 	events map[string][]Event // by venue slug
@@ -41,6 +42,23 @@ func NewCache(sources []Source) *Cache {
 		events:  map[string][]Event{},
 		status:  map[string]SourceStatus{},
 	}
+}
+
+// WithStore attaches a Store: fetches are recorded in it, events carry their
+// first-seen time, and the cache starts from the last saved fetch.
+func (c *Cache) WithStore(st *Store) *Cache {
+	c.store = st
+	if latest, err := st.Latest(); err != nil {
+		slog.Warn("amarach: loading saved events", "error", err)
+	} else {
+		c.mu.Lock()
+		for venue, evs := range latest {
+			c.events[venue] = evs
+		}
+		c.mu.Unlock()
+		slog.Info("amarach: loaded saved events", "venues", len(latest))
+	}
+	return c
 }
 
 // Start fetches every source now (in the background, so startup isn't held
@@ -63,6 +81,9 @@ func (c *Cache) Refresh(ctx context.Context) {
 		v := s.Venue()
 		now := time.Now()
 		evs, err := s.Fetch(ctx, c.client, now)
+		if err == nil && c.store != nil {
+			evs = c.record(v.Slug, evs, now)
+		}
 
 		c.mu.Lock()
 		st := c.status[v.Slug]
@@ -78,6 +99,41 @@ func (c *Cache) Refresh(ctx context.Context) {
 		c.status[v.Slug] = st
 		c.mu.Unlock()
 	}
+}
+
+// record saves a fetch and returns the events with their first-seen times.
+// If the store fails the fetched events are still used.
+func (c *Cache) record(venue string, evs []Event, now time.Time) []Event {
+	if len(evs) == 0 {
+		return evs // nothing to save, and Latest would hand back the previous fetch
+	}
+	if err := c.store.Record(venue, evs, now); err != nil {
+		slog.Warn("amarach: recording fetch", "venue", venue, "error", err)
+		return evs
+	}
+	latest, err := c.store.Latest()
+	if err != nil {
+		slog.Warn("amarach: reloading events", "venue", venue, "error", err)
+		return evs
+	}
+	return latest[venue]
+}
+
+// HasHistory reports whether "new since" queries are available.
+func (c *Cache) HasHistory() bool { return c.store != nil }
+
+// Added returns events first seen in [from, to) that start today or later.
+func (c *Cache) Added(from, to, now time.Time) ([]Event, error) {
+	if c.store == nil {
+		return nil, nil
+	}
+	return c.store.Added(from, to, StartOfDay(now))
+}
+
+// StartOfDay is midnight (Dublin) at the start of t's day.
+func StartOfDay(t time.Time) time.Time {
+	t = t.In(Dublin)
+	return time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, Dublin)
 }
 
 // Upcoming returns all events starting from the beginning of today (Dublin),

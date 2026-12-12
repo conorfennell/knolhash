@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 	_ "time/tzdata" // embed timezone database so Docker containers don't need system tzdata
@@ -99,7 +100,7 @@ func main() {
 	}
 	defer db.Close() // 4. Dispatch based on flags (now using config values)
 	if cfg.Serve {
-		runWebServer(db, cfg.ListenAddr, cfg.GRPCListenAddr, cfg.SyncInterval)
+		runWebServer(db, cfg.DBPath, cfg.ListenAddr, cfg.GRPCListenAddr, cfg.SyncInterval)
 		return
 	}
 
@@ -108,7 +109,7 @@ func main() {
 }
 
 // runWebServer starts the HTTP and gRPC servers and a background sync ticker.
-func runWebServer(db *storage.DB, addr string, grpcAddr string, syncInterval time.Duration) {
+func runWebServer(db *storage.DB, dbPath string, addr string, grpcAddr string, syncInterval time.Duration) {
 	startBackgroundSync(db, syncInterval)
 
 	wc := worldcup.NewCache()
@@ -134,6 +135,12 @@ func runWebServer(db *storage.DB, addr string, grpcAddr string, syncInterval tim
 	}()
 
 	ac := amarach.NewCache(amarach.DefaultSources())
+	// History lives next to the main DB, on the same data volume.
+	if st, err := amarach.OpenStore(filepath.Join(filepath.Dir(dbPath), "amarach.db")); err != nil {
+		slog.Error("amarach: store unavailable, running without new-event history", "error", err)
+	} else {
+		ac.WithStore(st)
+	}
 	ac.Start()
 
 	server := web.NewServer(db, wc, lc, fc, fl, fh, commit, buildDate)

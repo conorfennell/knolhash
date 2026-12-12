@@ -109,6 +109,12 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   venueCloud API its site uses (`venueCloudId=21`; the page's `__NEXT_DATA__` is stale),
   Christ Church Cathedral via the WordPress Events Calendar REST API (routine
   Worship/Visit-only items dropped).
+- `Store` (`data/amarach.db`, next to the main DB) records each event's first-seen time.
+  A venue's first successful fetch is a baseline and never counts as new. Event id =
+  venue + start + title. Also warm-starts the cache after a restart.
+- Routes: `/amarach` (all, "New" badge = first seen in 7 days), `/amarach/new` (last 7
+  days), `?since=day` (since start of yesterday), `?day=YYYY-MM-DD` (one day's issue),
+  `/amarach/daily.xml` (Atom daily newsletter, complete days only, last 14).
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
 - Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
   `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.

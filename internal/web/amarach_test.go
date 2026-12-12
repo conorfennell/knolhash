@@ -1,0 +1,108 @@
+package web
+
+import (
+	"encoding/xml"
+	"io"
+	"net/http/httptest"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/conorfennell/knolhash/internal/amarach"
+)
+
+// newAmarachServer returns a server whose store holds a baseline fetch two
+// days ago and one event that first appeared yesterday at midday.
+func newAmarachServer(t *testing.T) *Server {
+	t.Helper()
+	st, err := amarach.OpenStore(filepath.Join(t.TempDir(), "amarach.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { st.Close() })
+
+	v := amarach.Venue{Slug: "hall", Name: "The Hall", District: "D02", Kind: "music"}
+	now := time.Now().In(amarach.Dublin)
+	yesterdayNoon := amarach.StartOfDay(now).Add(-12 * time.Hour)
+	old := amarach.Event{Venue: v, Title: "Old Favourite", Start: now.AddDate(0, 0, 10)}
+	fresh := amarach.Event{Venue: v, Title: "Fresh <Act>", Start: now.AddDate(0, 0, 20), URL: "https://tickets.example/fresh", Price: "€20"}
+	if err := st.Record("hall", []amarach.Event{old}, yesterdayNoon.AddDate(0, 0, -1)); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.Record("hall", []amarach.Event{old, fresh}, yesterdayNoon); err != nil {
+		t.Fatal(err)
+	}
+
+	s := NewServer(nil, nil, nil, nil, nil, nil, "abcdef1234", "")
+	s.SetAmarach(amarach.NewCache(nil).WithStore(st))
+	return s
+}
+
+func get(t *testing.T, s *Server, path string) (int, string, string) {
+	t.Helper()
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, httptest.NewRequest("GET", path, nil))
+	body, _ := io.ReadAll(rec.Body)
+	return rec.Code, rec.Header().Get("Content-Type"), string(body)
+}
+
+func TestAmarachPages(t *testing.T) {
+	s := newAmarachServer(t)
+
+	code, _, body := get(t, s, "/amarach")
+	if code != 200 || !strings.Contains(body, "Old Favourite") || !strings.Contains(body, `class="chip new"`) {
+		t.Fatalf("/amarach: %d, want both events and a New badge", code)
+	}
+	if strings.Count(body, `class="chip new"`) != 1 {
+		t.Errorf("only the fresh event should be badged New")
+	}
+
+	for _, path := range []string{"/amarach/new", "/amarach/new?since=day"} {
+		code, _, body := get(t, s, path)
+		if code != 200 {
+			t.Fatalf("%s: HTTP %d", path, code)
+		}
+		if !strings.Contains(body, "Fresh &lt;Act&gt;") || strings.Contains(body, "Old Favourite") {
+			t.Errorf("%s: want only the fresh event", path)
+		}
+		if !strings.Contains(body, "added ") {
+			t.Errorf("%s: want the added date shown", path)
+		}
+	}
+
+	yesterday := amarach.StartOfDay(time.Now()).AddDate(0, 0, -1).Format("2006-01-02")
+	if _, _, body := get(t, s, "/amarach/new?day="+yesterday); !strings.Contains(body, "Fresh &lt;Act&gt;") {
+		t.Errorf("issue for %s should list the fresh event", yesterday)
+	}
+	if code, _, _ := get(t, s, "/amarach/new?day=2999-01-01"); code != 400 {
+		t.Errorf("future issue: HTTP %d, want 400", code)
+	}
+}
+
+func TestAmarachDailyFeed(t *testing.T) {
+	s := newAmarachServer(t)
+	code, ctype, body := get(t, s, "/amarach/daily.xml")
+	if code != 200 || !strings.HasPrefix(ctype, "application/atom+xml") {
+		t.Fatalf("feed: %d %s", code, ctype)
+	}
+	var feed struct {
+		Entries []struct {
+			Title   string `xml:"title"`
+			Content string `xml:"content"`
+		} `xml:"entry"`
+	}
+	if err := xml.Unmarshal([]byte(body), &feed); err != nil {
+		t.Fatalf("feed is not valid XML: %v\n%s", err, body)
+	}
+	if len(feed.Entries) != 1 {
+		t.Fatalf("got %d issues, want 1 (yesterday)", len(feed.Entries))
+	}
+	e := feed.Entries[0]
+	if !strings.Contains(e.Title, "1 new event") || strings.Contains(e.Title, "events") {
+		t.Errorf("title = %q", e.Title)
+	}
+	if !strings.Contains(e.Content, "Fresh &lt;Act&gt;") || !strings.Contains(e.Content, `href="https://tickets.example/fresh"`) {
+		t.Errorf("issue content missing the event or its link: %s", e.Content)
+	}
+}

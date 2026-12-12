@@ -499,3 +499,23 @@ func TestMoLI(t *testing.T) {
 		t.Errorf("first run %v – %v", evs[0].Start, evs[0].Until)
 	}
 }
+
+func TestIMMA(t *testing.T) {
+	evs, err := NewIMMA().(*cardSource).parseBody(read(t, "imma.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]Event{}
+	for _, e := range evs {
+		got[e.Title] = e
+		if strings.Contains(e.Title, "Drop-in") || strings.Contains(e.Title, "Art as Agency") {
+			t.Errorf("recurring item kept: %q", e.Title)
+		}
+	}
+	if e, ok := got["Technologies of Peace"]; !ok || e.Until.Format("2006-01-02") != "2027-05-09" || !strings.HasPrefix(e.Subtitle, "Art and Transition") {
+		t.Errorf("exhibition run: %+v", e)
+	}
+	if e, ok := got["Turas Treoraithe trí Ghaeilge"]; !ok || e.Start.Format("2006-01-02 15:04") != "2026-12-12 13:30" {
+		t.Errorf("Irish-language tour: %+v", e)
+	}
+}

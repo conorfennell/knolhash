@@ -432,3 +432,31 @@ func TestStPatricks(t *testing.T) {
 		t.Errorf("%s at %s not found", title, w)
 	}
 }
+
+func TestLightHouse(t *testing.T) {
+	evs, err := NewLightHouse().parse(read(t, "lighthouse.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var nut, sold, cameron int
+	for _, e := range evs {
+		switch {
+		case e.Title == "Royal Ballet: The Nutcracker (Encore)" && e.Start.Format("2006-01-02 15:04") == "2026-12-13 12:00":
+			nut++
+			if !strings.HasPrefix(e.URL, "https://web-booking.lighthousegroup.ie/") || strings.Contains(e.URL, " ") {
+				t.Errorf("Nutcracker booking link %q", e.URL)
+			}
+		case e.Title == "Cameron Winter at Carnegie Hall":
+			cameron++
+			if e.SoldOut {
+				sold++
+			}
+		}
+	}
+	if nut != 1 || cameron != 8 || sold != 3 {
+		t.Errorf("nutcracker=%d cameron=%d (sold out %d), want 1, 8, 3", nut, cameron, sold)
+	}
+	if evs[0].Start.Year() != 2026 {
+		t.Errorf("first screening %v", evs[0].Start)
+	}
+}

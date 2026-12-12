@@ -90,11 +90,7 @@ func (s *StPatricks) parse(body []byte, now time.Time) ([]Event, error) {
 		}
 		day, _ := strconv.Atoi(m[1])
 		month := shopMonths[m[2]]
-		// No year on the page: the next such date from today.
-		start := time.Date(today.Year(), month, day, 0, 0, 0, 0, Dublin)
-		if start.Before(today.AddDate(0, -1, 0)) {
-			start = start.AddDate(1, 0, 0)
-		}
+		start := yearless(today, month, day)
 		e := Event{Venue: s.Venue(), Title: title, Start: start, AllDay: true, URL: href(p, "/event/")}
 		if h, mi, ok := spcClock(firstText(p, ".time")); ok {
 			e.Start, e.AllDay = start.Add(time.Duration(h)*time.Hour+time.Duration(mi)*time.Minute), false
@@ -108,4 +104,14 @@ func (s *StPatricks) parse(body []byte, now time.Time) ([]Event, error) {
 		out = append(out, e)
 	}
 	return out, nil
+}
+
+// yearless dates a "Sat 12 Dec" that has no year: this year, unless that is
+// more than a month gone, then next year.
+func yearless(today time.Time, month time.Month, day int) time.Time {
+	t := time.Date(today.Year(), month, day, 0, 0, 0, 0, Dublin)
+	if t.Before(today.AddDate(0, -1, 0)) {
+		t = t.AddDate(1, 0, 0)
+	}
+	return t
 }

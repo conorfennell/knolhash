@@ -24,7 +24,7 @@ type groupRule struct {
 // "Worship · Music" is faith and "Theatre / Spoken Word / Live Music" is stage.
 var categoryRules = []groupRule{
 	{group: "faith", words: []string{"worship", "mass", "evensong", "service", "prayer", "liturgy"}},
-	{group: "sport", words: []string{"match", "fixture", "league", "boxing", "rugby", "football", "hurling", "gaa", "darts", "wrestling", "racing"}},
+	{group: "sport", words: []string{"sport", "match", "fixture", "league", "boxing", "rugby", "football", "hurling", "gaa", "darts", "wrestling", "racing"}},
 	{group: "culture", words: []string{"cinema", "film", "screening", "workshop", "classes", "education", "exhibition", "talk", "lecture",
 		"conversation", "symposium", "reading", "installation", "literature", "tour", "heritage"}},
 	{group: "stage", words: []string{"comedy", "theatre", "panto", "musical", "ballet", "dance", "drama", "play", "cabaret", "children",
@@ -35,7 +35,7 @@ var categoryRules = []groupRule{
 // titleRules are for events with no useful category. Kept to words that are
 // rarely misleading in a show's name.
 var titleRules = []groupRule{
-	{group: "sport", words: []string{"boxing", "fight night", "championship", "wrestling", "darts",
+	{group: "sport", words: []string{"boxing", "fight night", "championship", "wrestling", "wwe", "ufc", "darts",
 		"v", "6 nations", "six nations", "nations league", "final", "finals", "euro", "league", "cup", "football", "rugby", "hurling", "gaelic"}}, // a lone "v" is a fixture; not "vs": "Ukulele Tuesday vs Sonic Uke"
 	{group: "stage", words: []string{"comedy", "comedian", "stand-up", "stand up", "panto", "pantomime", "ballet", "the musical",
 		"magician", "psychic", "circus", "theatre company", "a play", "story slam", "storytelling", "poetry"}},

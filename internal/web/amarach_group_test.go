@@ -34,6 +34,11 @@ func TestEventGroup(t *testing.T) {
 		{amarach.Event{Venue: draiocht, Title: "Aladdin", Category: "Panto"}, "stage"},
 		{amarach.Event{Venue: draiocht, Title: "The Dubliners Tribute", Category: "Music"}, "music"},
 		{amarach.Event{Venue: smock, Title: "X", Category: "Theatre / Spoken Word / Rap / Live Music"}, "stage"},
+		// 3Arena: categories come from its show-type filters.
+		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "WWE Monday Night RAW", Category: "Sport"}, "sport"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Kevin Bridges", Category: "Comedy"}, "stage"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Giggly Squad", Category: "Podcast"}, "stage"},
+		{amarach.Event{Venue: amarach.Venue{Slug: "3arena", Kind: "arena"}, Title: "Kneecap"}, "music"},
 		// Whole words only.
 		{amarach.Event{Venue: draiocht, Title: "Panto Party", Category: "Christmas Variety Show"}, "stage"},
 		{amarach.Event{Venue: whelans, Title: "Brahms", Category: "Classical"}, "music"},

@@ -32,9 +32,10 @@ func mustLoad(name string) *time.Location {
 type Venue struct {
 	Slug     string
 	Name     string
-	District string // Dublin postal district, e.g. "D08"
-	Kind     string // music, church, stadium, ...
-	URL      string // the venue's own events page, for people to click through
+	District string  // Dublin postal district, e.g. "D08"
+	Kind     string  // music, church, stadium, ...
+	URL      string  // the venue's own events page, for people to click through
+	Lat, Lng float64 // approximate, for the map
 }
 
 // Event is one dated happening at a venue.
@@ -43,6 +44,7 @@ type Event struct {
 	Title    string
 	Subtitle string    // support acts, competition, choir...
 	Start    time.Time // in Dublin time
+	Until    time.Time // last day of a multi-day run (theatre runs, festivals); zero for a single date
 	AllDay   bool
 	Room     string // a room inside the venue ("The Academy 2"), if any
 	Category string // free text from the source: "Concert", "League of Ireland"...
@@ -68,6 +70,8 @@ func DefaultSources() []Source {
 		NewShamrockRovers(),
 		NewAcademy(),
 		NewChristChurch(),
+		NewVicarStreet(),
+		NewOlympia(),
 	}
 }
 

@@ -130,6 +130,18 @@ func (c *Cache) Added(from, to, now time.Time) ([]Event, error) {
 	return c.store.Added(from, to, StartOfDay(now))
 }
 
+// AddedCounts reports per-venue additions in the last hour/day/week.
+func (c *Cache) AddedCounts(now time.Time) map[string]AddedCounts {
+	if c.store == nil {
+		return nil
+	}
+	m, err := c.store.AddedCounts(now)
+	if err != nil {
+		slog.Warn("amarach: added counts", "error", err)
+	}
+	return m
+}
+
 // StartOfDay is midnight (Dublin) at the start of t's day.
 func StartOfDay(t time.Time) time.Time {
 	t = t.In(Dublin)
@@ -147,7 +159,7 @@ func (c *Cache) Upcoming(now time.Time) []Event {
 	var out []Event
 	for _, evs := range c.events {
 		for _, e := range evs {
-			if !e.Start.Before(today) {
+			if !e.Start.Before(today) || (!e.Until.IsZero() && !e.Until.Before(today)) {
 				out = append(out, e)
 			}
 		}
@@ -188,9 +200,22 @@ func GroupByDay(events []Event, now time.Time) []Day {
 	n := now.In(Dublin)
 	today := time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, Dublin)
 	var days []Day
+	// A run that started before today is shown under today ("until ..."), so
+	// those go first, ahead of the time-sorted rest.
+	var ongoing, rest []Event
 	for _, e := range events {
+		if e.Start.Before(today) {
+			ongoing = append(ongoing, e)
+		} else {
+			rest = append(rest, e)
+		}
+	}
+	for _, e := range append(ongoing, rest...) {
 		s := e.Start.In(Dublin)
 		d := time.Date(s.Year(), s.Month(), s.Day(), 0, 0, 0, 0, Dublin)
+		if d.Before(today) {
+			d = today
+		}
 		if len(days) == 0 || !days[len(days)-1].Date.Equal(d) {
 			days = append(days, Day{Date: d, Label: dayLabel(d, today)})
 		}

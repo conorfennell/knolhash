@@ -1,12 +1,12 @@
-{{define "amarach"}}<!DOCTYPE html>
+{{define "amarach_top"}}<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amárach · {{.Heading}}</title>
-<link rel="alternate" type="application/atom+xml" title="Amárach daily: new events" href="/amarach/daily.xml">
-<meta name="description" content="Gigs, concerts, matches and sung services at Dublin venues, gathered from the venues' own listings.">
+<meta name="description" content="Gigs, theatre, concerts, matches and sung services at Dublin venues, gathered from the venues' own listings.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+<link rel="alternate" type="application/atom+xml" title="Amárach daily: new events" href="/amarach/daily.xml">
 <style>
   :root {
     --ink: #1d1b16; --muted: #6b6558; --line: #e4ddcc; --paper: #faf6ec; --card: #fffdf7;
@@ -16,74 +16,125 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.35; }
   a { color: inherit; }
-  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
 
-  header { background: linear-gradient(160deg, #7c2d12 0%, #c2410c 55%, #f59e0b 100%); color: #fff; padding: 1.4rem 0 1.1rem; }
-  header h1 { margin: 0; font-size: 2.3rem; letter-spacing: -0.02em; font-weight: 900; }
-  header p { margin: 0.25rem 0 0; opacity: 0.9; font-size: 0.95rem; }
-  header .count { margin-top: 0.7rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+  header { background: linear-gradient(160deg, #7c2d12 0%, #c2410c 55%, #f59e0b 100%); color: #fff; padding: 1.2rem 0 0.9rem; }
+  header .brand { margin: 0; font-size: 2.1rem; letter-spacing: -0.02em; font-weight: 900; text-decoration: none; display: inline-block; }
+  header p { margin: 0.2rem 0 0; opacity: 0.92; font-size: 0.95rem; }
+  header .count { margin-top: 0.55rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+  nav.tabs { display: flex; gap: 0.35rem; margin-top: 0.8rem; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs a { font-size: 0.84rem; font-weight: 700; text-decoration: none; padding: 0.32rem 0.8rem; border-radius: 99px;
+               background: rgba(255,255,255,0.18); color: #fff; white-space: nowrap; }
+  nav.tabs a.on { background: #fff; color: #9a3412; }
 
-  .day { margin-top: 1.1rem; }
+  .filters { margin-top: 0.8rem; display: grid; gap: 0.45rem; }
+  .chips { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.1rem; }
+  .chips a { font-size: 0.8rem; font-weight: 600; text-decoration: none; padding: 0.28rem 0.7rem; border-radius: 99px;
+             background: var(--card); border: 1px solid var(--line); white-space: nowrap; color: var(--ink); }
+  .chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chips a .n { opacity: 0.6; font-weight: 500; margin-left: 0.2rem; }
+  .scope { font-size: 0.85rem; margin-top: 0.6rem; }
+  .scope a { color: var(--accent); font-weight: 700; }
+
+  .day { margin-top: 1rem; }
   .day h2 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 0.45rem 0; background: var(--paper);
             font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
             border-bottom: 2px solid var(--line); }
   .day.soon h2 { color: var(--accent); border-bottom-color: var(--accent); }
-
   .ev { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
   .ev time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.95rem; padding-top: 0.05rem; }
-  .ev time.allday { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .ev time.allday { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .title { font-weight: 700; font-size: 1.02rem; text-decoration: none; }
   .title:hover { text-decoration: underline; }
   .sub { color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
+  .run { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-top: 0.1rem; }
   .where { font-size: 0.82rem; margin-top: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; }
-  .venue { font-weight: 600; }
+  .venue { font-weight: 600; text-decoration: none; }
+  .venue:hover { text-decoration: underline; }
   .chip { font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 99px; background: #efe7d4; color: var(--muted); white-space: nowrap; }
   .chip.sold { background: #fee2e2; color: var(--red); }
-  .chip.kind-music { background: #ffedd5; color: #9a3412; }
-  .chip.kind-church { background: #ede9fe; color: #5b21b6; }
-  .chip.kind-stadium { background: #dcfce7; color: var(--green); }
-
-  .empty { margin: 2rem 0; padding: 1.2rem; background: var(--card); border: 1px dashed var(--line); border-radius: 0.6rem; color: var(--muted); text-align: center; }
-
-  nav.tabs { display: flex; gap: 0.4rem; margin-top: 0.9rem; flex-wrap: wrap; }
-  nav.tabs a { font-size: 0.82rem; font-weight: 700; text-decoration: none; padding: 0.3rem 0.75rem; border-radius: 99px;
-               background: rgba(255,255,255,0.18); color: #fff; }
-  nav.tabs a.on { background: #fff; color: #9a3412; }
+  .chip.g-music { background: #ffedd5; color: #9a3412; }
+  .chip.g-stage { background: #fce7f3; color: #9d174d; }
+  .chip.g-faith { background: #ede9fe; color: #5b21b6; }
+  .chip.g-sport { background: #dcfce7; color: var(--green); }
+  .chip.g-culture { background: #e0f2fe; color: #075985; }
   .chip.new { background: #c2410c; color: #fff; }
   .added { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
   .issue-nav { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.85rem; font-weight: 700; }
-  .feed { font-weight: 700; color: var(--accent); }
+  .empty { margin: 2rem 0; padding: 1.2rem; background: var(--card); border: 1px dashed var(--line); border-radius: 0.6rem; color: var(--muted); text-align: center; }
+  .more { margin: 1.2rem 0; text-align: center; font-weight: 700; }
+  .more a { color: var(--accent); }
 
   footer { margin: 2rem 0 2.5rem; font-size: 0.8rem; color: var(--muted); }
-  footer h3 { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.4rem; }
-  .src { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
-  .src .state { font-weight: 700; white-space: nowrap; }
-  .state.ok { color: var(--green); } .state.broken { color: var(--red); } .state.waiting { color: var(--muted); }
-  .err { font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--red); word-break: break-all; }
-  footer .about { margin-top: 0.9rem; }
+  footer a { color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>Amárach</h1>
+    <a class="brand" href="/amarach">Amárach</a>
     <p>{{.Heading}}. {{.Intro}}</p>
-    <div class="count">{{.Total}} {{if eq .Mode "all"}}upcoming{{else}}new{{end}} event{{if ne .Total 1}}s{{end}} · {{.Venues}} venue{{if ne .Venues 1}}s{{end}}</div>
-    {{if .History}}
     <nav class="tabs">
-      <a href="/amarach" {{if eq .Mode "all"}}class="on"{{end}}>Everything</a>
-      <a href="/amarach/new" {{if eq .Mode "week"}}class="on"{{end}}>New this week</a>
-      <a href="/amarach/new?since=day" {{if eq .Mode "day"}}class="on"{{end}}>New since yesterday</a>
+      <a href="/amarach" {{if eq .Tab "on"}}class="on"{{end}}>What's on</a>
+      {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on"{{end}}>New</a>{{end}}
+      <a href="/amarach/venues" {{if eq .Tab "venues"}}class="on"{{end}}>Venues</a>
+      <a href="/amarach/map" {{if eq .Tab "map"}}class="on"{{end}}>Map</a>
     </nav>
-    {{end}}
   </div>
 </header>
+{{end}}
 
+{{define "amarach_bottom"}}
+  <footer>
+    {{if .History}}<a href="/amarach/daily.xml">Daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours, straight from each venue's own site. Always check with the venue before you go.
+    · <a href="/amarach/venues">Venues &amp; coverage</a>{{if .Commit}} · {{.Commit}}{{end}}
+  </footer>
+</main>
+</body>
+</html>
+{{end}}
+
+{{define "amarach_event"}}
+<article class="ev">
+  {{if .AllDay}}<time class="allday">{{if not .Until.IsZero}}Running{{else}}All day{{end}}</time>{{else}}<time datetime="{{.Start.Format "2006-01-02T15:04:05Z07:00"}}">{{.Start.Format "15:04"}}</time>{{end}}
+  <div>
+    {{if .URL}}<a class="title" href="{{.URL}}" rel="noopener" target="_blank">{{.Title}}</a>{{else}}<span class="title">{{.Title}}</span>{{end}}
+    {{if .Subtitle}}<div class="sub">{{.Subtitle}}</div>{{end}}
+    {{if not .Until.IsZero}}<div class="run">{{.Start.Format "Mon 2 Jan"}} – {{.Until.Format "Mon 2 Jan"}}</div>{{end}}
+    <div class="where">
+      <a class="venue" href="/amarach?venue={{.Venue.Slug}}&when=all">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</a>
+      <span class="chip">{{.Venue.District}}</span>
+      {{if .Category}}<span class="chip g-{{groupOf .Venue.Kind}}">{{.Category}}</span>{{end}}
+      {{if .SoldOut}}<span class="chip sold">Sold out</span>{{else if .Price}}<span class="chip">{{.Price}}</span>{{end}}
+      {{if isNew .}}<span class="chip new">New</span>{{end}}
+    </div>
+  </div>
+</article>
+{{end}}
+
+{{define "amarach"}}{{template "amarach_top" .}}
 <main class="wrap">
+  {{if eq .Tab "new"}}
+  <div class="filters">
+    <div class="chips">
+      <a href="/amarach/new?since=hour" {{if eq .Mode "hour"}}class="on"{{end}}>Last hour</a>
+      <a href="/amarach/new?since=day" {{if eq .Mode "day"}}class="on"{{end}}>Since yesterday</a>
+      <a href="/amarach/new" {{if eq .Mode "week"}}class="on"{{end}}>This week</a>
+    </div>
+  </div>
+  {{end}}
+  {{if eq .Tab "on"}}
+  <div class="filters">
+    <div class="chips">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>
+    {{if not .Venue}}<div class="chips">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
+  </div>
+  {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="/amarach">all venues</a></div>{{end}}
+  {{end}}
+
   {{if .Building}}
     <div class="empty">Just started up: reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">{{if eq .Mode "all"}}Nothing upcoming right now.{{else}}Nothing new in this window yet. New listings are picked up every 6 hours.{{end}}</div>
+    <div class="empty">{{if eq .Tab "on"}}Nothing in this window.{{if .Hidden}} <a href="{{amarachURL "all" .Group .Venue}}">See all {{.Hidden}} later events</a>.{{end}}{{else}}Nothing new in this window yet. New listings are picked up every 6 hours.{{end}}</div>
   {{end}}
   {{if eq .Mode "issue"}}
     <div class="issue-nav"><a href="/amarach/new?day={{.Prev}}">← {{.Prev}}</a>{{if .Next}}<a href="/amarach/new?day={{.Next}}">{{.Next}} →</a>{{end}}</div>
@@ -94,39 +145,121 @@
   <section class="day{{if lt $i 2}}{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}} soon{{end}}{{end}}">
     <h2>{{$d.Label}}</h2>
     {{range $d.Events}}
-    <article class="ev">
-      {{if .AllDay}}<time class="allday">All day</time>{{else}}<time datetime="{{.Start.Format "2006-01-02T15:04:05Z07:00"}}">{{.Start.Format "15:04"}}</time>{{end}}
-      <div>
-        {{if .URL}}<a class="title" href="{{.URL}}" rel="noopener" target="_blank">{{.Title}}</a>{{else}}<span class="title">{{.Title}}</span>{{end}}
-        {{if .Subtitle}}<div class="sub">{{.Subtitle}}</div>{{end}}
-        <div class="where">
-          <span class="venue">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</span>
-          <span class="chip">{{.Venue.District}}</span>
-          {{if .Category}}<span class="chip kind-{{.Venue.Kind}}">{{.Category}}</span>{{end}}
-          {{if .SoldOut}}<span class="chip sold">Sold out</span>{{else if .Price}}<span class="chip">{{.Price}}</span>{{end}}
-          {{if and (eq $view.Mode "all") (not .FirstSeen.IsZero) (.FirstSeen.After $view.NewSince)}}<span class="chip new">New</span>{{end}}
-        </div>
-        {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan"}}</div>{{end}}
-      </div>
-    </article>
+      {{template "amarach_event" .}}
+      {{if and (ne $view.Mode "all") (not .FirstSeen.IsZero)}}<div class="added">added {{.FirstSeen.Format "Mon 2 Jan 15:04"}}</div>{{end}}
     {{end}}
   </section>
   {{end}}
 
-  <footer>
-    <h3>Sources</h3>
-    {{range .Sources}}
-    <div class="src">
-      <div>
-        <a href="{{.Venue.URL}}" rel="noopener" target="_blank">{{.Venue.Name}}</a> · {{.Events}} events
-        {{if .Err}}<div class="err">{{.Err}}</div>{{end}}
-      </div>
-      <div class="state {{.State}}">{{if eq .State "ok"}}✓ {{.Ago}}{{else if eq .State "broken"}}✗ broken{{else}}waiting{{end}}</div>
+  {{if and (eq .Tab "on") .Hidden .Days}}
+    <div class="more"><a href="{{amarachURL "all" .Group .Venue}}">{{.Hidden}} more events later →</a></div>
+  {{end}}
+{{template "amarach_bottom" .}}{{end}}
+
+{{define "amarach_venues"}}{{template "amarach_top" .}}
+<style>
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 1rem; }
+  @media (min-width: 40rem) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.6rem 0.75rem; }
+  .stat b { display: block; font-size: 1.45rem; font-weight: 900; }
+  .stat span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+  h2.sec { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 1.6rem 0 0.4rem; }
+  .vc { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.75rem 0.85rem; margin-bottom: 0.55rem; }
+  .vc.broken { border-color: #fca5a5; background: #fff7f7; }
+  .vc-head { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; }
+  .vc-name { font-weight: 800; font-size: 1.02rem; text-decoration: none; }
+  .vc-state { font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+  .vc-state.ok { color: var(--green); } .vc-state.broken { color: var(--red); } .vc-state.waiting { color: var(--muted); }
+  .vc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; margin-top: 0.55rem; text-align: center; }
+  .vc-grid div { background: var(--paper); border-radius: 0.4rem; padding: 0.3rem 0.2rem; }
+  .vc-grid b { display: block; font-size: 1.05rem; }
+  .vc-grid b.hot { color: var(--accent); }
+  .vc-grid span { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+  .vc-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+  .vc-meta a { color: var(--accent); font-weight: 700; }
+  .err { font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--red); word-break: break-all; margin-top: 0.35rem; }
+  .todo { font-size: 0.85rem; }
+  .todo li { margin: 0.3rem 0; }
+  .todo .note { color: var(--muted); font-size: 0.78rem; }
+</style>
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><b>{{len .Covered}}<small style="font-size:0.9rem;color:var(--muted)">/{{.Known}}</small></b><span>venues covered</span></div>
+    <div class="stat"><b>{{.Upcoming}}</b><span>upcoming events</span></div>
+    <div class="stat"><b>{{.Added.Hour}} · {{.Added.Day}} · {{.Added.Week}}</b><span>added hour · day · week</span></div>
+    <div class="stat"><b {{if .Broken}}style="color:var(--red)"{{end}}>{{.Broken}}</b><span>need fixing</span></div>
+  </div>
+
+  <h2 class="sec">Covered venues</h2>
+  {{range .Covered}}
+  <div class="vc {{.Status.State}}">
+    <div class="vc-head">
+      <a class="vc-name" href="/amarach?venue={{.Slug}}&when=all">{{.Name}}</a>
+      <span class="vc-state {{.Status.State}}">{{if eq .Status.State "ok"}}✓ healthy{{else if eq .Status.State "broken"}}✗ failing{{else}}checking…{{end}}</span>
     </div>
-    {{end}}
-    <p class="about">{{if .History}}<a class="feed" href="/amarach/daily.xml">Daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours. Always check the venue before you go.{{if .Commit}} · {{.Commit}}{{end}}</p>
-  </footer>
-</main>
-</body>
-</html>
-{{end}}
+    <div class="vc-grid">
+      <div><b>{{.Upcoming}}</b><span>upcoming</span></div>
+      <div><b {{if .Added.Hour}}class="hot"{{end}}>{{.Added.Hour}}</b><span>new 1h</span></div>
+      <div><b {{if .Added.Day}}class="hot"{{end}}>{{.Added.Day}}</b><span>new 24h</span></div>
+      <div><b {{if .Added.Week}}class="hot"{{end}}>{{.Added.Week}}</b><span>new 7d</span></div>
+    </div>
+    <div class="vc-meta">
+      {{.District}} · {{if .LastOK}}last read OK {{.LastOK}} ({{.Status.LastOK.Format "Mon 2 Jan 15:04"}}){{else}}not read yet{{end}}{{if and .Status.Ago (ne .Status.State "ok")}} · last try {{.Status.Ago}}{{end}}
+      {{if .Next}}<br>Next: {{.Next.Start.Format "Mon 2 Jan"}} · {{.Next.Title}}{{end}}
+      <br><a href="{{.URL}}" rel="noopener" target="_blank">Venue's listings ↗</a>
+    </div>
+    {{if .Status.Err}}<div class="err">{{.Status.Err}}</div>{{end}}
+  </div>
+  {{end}}
+
+  <h2 class="sec">Not covered yet</h2>
+  <p class="todo">These venues have events Amárach can't read automatically yet, easiest first. Until then, check their own sites.</p>
+  {{range .Uncovered}}
+    <h3 style="font-size:0.85rem;margin:1rem 0 0.2rem">{{.Label}}</h3>
+    <ul class="todo">
+    {{range .Venues}}<li><a href="{{.URL}}" rel="noopener" target="_blank">{{.Name}}</a> · {{.District}} <span class="note">· {{.Note}}</span></li>{{end}}
+    </ul>
+  {{end}}
+{{template "amarach_bottom" .}}{{end}}
+
+{{define "amarach_map"}}{{template "amarach_top" .}}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  #map { height: 70vh; min-height: 22rem; border-radius: 0.6rem; border: 1px solid var(--line); margin-top: 1rem; }
+  .legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; vertical-align: -0.05rem; margin-right: 0.25rem; }
+  .pop b { font-size: 0.95rem; } .pop ul { margin: 0.35rem 0; padding-left: 1rem; } .pop a { color: #c2410c; font-weight: 700; }
+</style>
+<main class="wrap">
+  <div id="map" role="region" aria-label="Map of Dublin venues"></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#c2410c"></span>read automatically</span>
+    <span><span class="dot" style="background:#a8a29e"></span>not covered yet</span>
+    <span>Bigger dot = more upcoming events. Locations are approximate.</span>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const pins = {{.Pins}};
+    const map = L.map('map', { scrollWheelZoom: false }).setView([53.345, -6.27], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    for (const p of pins) {
+      const r = p.covered ? 7 + Math.min(10, Math.sqrt(p.upcoming)) : 6;
+      const m = L.circleMarker([p.lat, p.lng], {
+        radius: r, weight: 2, color: '#fff',
+        fillColor: p.covered ? '#c2410c' : '#a8a29e', fillOpacity: p.covered ? 0.9 : 0.7
+      }).addTo(map);
+      let html = '<div class="pop"><b>' + esc(p.name) + '</b>';
+      if (p.covered) {
+        html += '<br>' + p.upcoming + ' upcoming';
+        if (p.next && p.next.length) html += '<ul>' + p.next.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
+        html += '<a href="/amarach?venue=' + encodeURIComponent(p.slug) + '&when=all">See all →</a>';
+      } else {
+        html += '<br>Not covered yet · <a href="' + esc(p.url) + '" target="_blank" rel="noopener">their listings ↗</a>';
+      }
+      m.bindPopup(html + '</div>');
+    }
+  </script>
+{{template "amarach_bottom" .}}{{end}}

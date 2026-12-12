@@ -25,8 +25,9 @@ func NewChristChurch() *ChristChurch {
 }
 
 func (c *ChristChurch) Venue() Venue {
-	return Venue{Slug: "christ-church-cathedral", Name: "Christ Church Cathedral", District: "D08", Kind: "church",
-		URL: "https://christchurchcathedral.ie/whats-on/"}
+	v := dirVenue("christ-church-cathedral")
+	v.URL = "https://christchurchcathedral.ie/whats-on/"
+	return v
 }
 
 type tribePage struct {

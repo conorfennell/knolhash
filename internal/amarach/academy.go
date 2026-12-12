@@ -22,8 +22,9 @@ func NewAcademy() *Academy {
 }
 
 func (a *Academy) Venue() Venue {
-	return Venue{Slug: "the-academy", Name: "The Academy", District: "D01", Kind: "music",
-		URL: "https://www.theacademydublin.com"}
+	v := dirVenue("the-academy")
+	v.URL = "https://www.theacademydublin.com"
+	return v
 }
 
 func (a *Academy) Fetch(ctx context.Context, client *http.Client, now time.Time) ([]Event, error) {

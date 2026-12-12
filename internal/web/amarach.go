@@ -2,11 +2,14 @@ package web
 
 import (
 	"bytes"
+	"encoding/json"
 	"encoding/xml"
 	"fmt"
 	"html/template"
 	"log/slog"
 	"net/http"
+	"net/url"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -20,21 +23,64 @@ func (s *Server) SetAmarach(c *amarach.Cache) { s.amarach = c }
 // newWindow is how long an event counts as "new" for the badge on the main page.
 const newWindow = 7 * 24 * time.Hour
 
+// Groups of venue kinds for the filter chips. As venues are added, a new kind
+// just needs a line here.
+var amarachGroups = []struct {
+	Key, Label string
+	Kinds      []string
+}{
+	{"music", "Music", []string{"music"}},
+	{"stage", "Stage & comedy", []string{"theatre", "comedy", "arts_centre"}},
+	{"sport", "Sport", []string{"stadium", "sport", "arena"}},
+	{"faith", "Churches & faith", []string{"church", "mosque"}},
+	{"culture", "Museums, film & more", []string{"museum", "heritage", "cinema", "conference", "social_club"}},
+}
+
+func groupOf(kind string) string {
+	for _, g := range amarachGroups {
+		for _, k := range g.Kinds {
+			if k == kind {
+				return g.Key
+			}
+		}
+	}
+	return "culture"
+}
+
+// amarachPage is shared by every Amárach page: header, tabs and footer.
+type amarachPage struct {
+	Tab     string // "on", "new", "venues", "map"
+	Heading string
+	Intro   string
+	Commit  string
+	History bool
+	Now     time.Time
+}
+
 type amarachView struct {
-	Mode     string // "all", "week", "day" (since yesterday) or "issue" (one day's additions)
-	Heading  string
-	Intro    string
+	amarachPage
+	Mode     string // list mode: "all", "hour", "day", "week" or "issue"
 	Days     []amarach.Day
 	Sources  []amarachSourceView
 	Total    int
 	Venues   int
-	Now      time.Time
-	Commit   string
 	Building bool // nothing to show yet and no source has answered (just after first deploy)
-	History  bool // "new" pages available
 	NewSince time.Time
 	Prev     string // issue mode: previous day, YYYY-MM-DD
 	Next     string // issue mode: next day, "" if it would be today or later
+
+	// Filters (main page only)
+	When, Group, Venue string
+	WhenChips          []amarachChip
+	GroupChips         []amarachChip
+	VenueName          string
+	Hidden             int // upcoming events outside the time window
+}
+
+type amarachChip struct {
+	Label, Href string
+	Count       int
+	On          bool
 }
 
 type amarachSourceView struct {
@@ -53,17 +99,139 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			return
 		}
 		now := time.Now().In(amarach.Dublin)
-		v := s.amarachBase(now, "all")
+		q := r.URL.Query()
+		v := s.amarachBase(now, "on", "all")
 		v.Heading = "What's on around Dublin"
 		v.Intro = "Straight from the venues' own listings."
 		v.NewSince = now.Add(-newWindow)
-		s.fillDays(&v, s.amarach.Upcoming(now), now)
-		s.renderAmarach(w, v)
+		v.When, v.Group, v.Venue = q.Get("when"), q.Get("group"), q.Get("venue")
+		if v.When == "" {
+			v.When = "2w"
+		}
+
+		all := s.amarach.Upcoming(now)
+		// Venue and group filters first, then count what each time window holds.
+		var scoped []amarach.Event
+		for _, e := range all {
+			if v.Venue != "" && e.Venue.Slug != v.Venue {
+				continue
+			}
+			if v.Group != "" && groupOf(e.Venue.Kind) != v.Group {
+				continue
+			}
+			scoped = append(scoped, e)
+		}
+		if v.Venue != "" {
+			for _, d := range amarach.Directory() {
+				if d.Slug == v.Venue {
+					v.VenueName = d.Name
+				}
+			}
+		}
+		windows := []struct{ key, label string }{{"today", "Today"}, {"weekend", "This weekend"}, {"2w", "Next 2 weeks"}, {"month", "Next month"}, {"all", "Everything"}}
+		var shown []amarach.Event
+		for _, wnd := range windows {
+			from, to := window(wnd.key, now)
+			n := 0
+			for _, e := range scoped {
+				if overlaps(e, from, to) {
+					n++
+					if wnd.key == v.When {
+						shown = append(shown, e)
+					}
+				}
+			}
+			v.WhenChips = append(v.WhenChips, amarachChip{Label: wnd.label, Count: n, On: wnd.key == v.When,
+				Href: amarachURL(wnd.key, v.Group, v.Venue)})
+		}
+		v.Hidden = len(scoped) - len(shown)
+
+		// Group chips count within the chosen time window (ignoring the group filter itself).
+		from, to := window(v.When, now)
+		counts := map[string]int{}
+		total := 0
+		for _, e := range all {
+			if (v.Venue == "" || e.Venue.Slug == v.Venue) && overlaps(e, from, to) {
+				counts[groupOf(e.Venue.Kind)]++
+				total++
+			}
+		}
+		v.GroupChips = append(v.GroupChips, amarachChip{Label: "All", Count: total, On: v.Group == "", Href: amarachURL(v.When, "", v.Venue)})
+		for _, g := range amarachGroups {
+			if counts[g.Key] == 0 && v.Group != g.Key {
+				continue
+			}
+			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue)})
+		}
+
+		s.fillDays(&v, shown, now)
+		if len(all) > 0 {
+			v.Building = false
+		}
+		s.renderAmarach(w, "amarach", v, v.Sources)
 	}
 }
 
-// handleGetAmarachNew serves /amarach/new: events added since last week
-// (default), since yesterday (?since=day), or on one day (?day=2026-12-12).
+// window returns the [from, to) span for a "when" filter.
+func window(key string, now time.Time) (time.Time, time.Time) {
+	today := amarach.StartOfDay(now)
+	switch key {
+	case "today":
+		return today, today.AddDate(0, 0, 1)
+	case "weekend":
+		// Friday to Sunday; during the weekend, from today.
+		var fri time.Time
+		switch wd := int(today.Weekday()); wd { // Sunday = 0
+		case 0:
+			fri = today.AddDate(0, 0, -2)
+		case 6:
+			fri = today.AddDate(0, 0, -1)
+		default:
+			fri = today.AddDate(0, 0, 5-wd)
+		}
+		from := fri
+		if from.Before(today) {
+			from = today
+		}
+		return from, fri.AddDate(0, 0, 3)
+	case "month":
+		return today, today.AddDate(0, 1, 0)
+	case "all":
+		return today, today.AddDate(10, 0, 0)
+	default: // "2w"
+		return today, today.AddDate(0, 0, 14)
+	}
+}
+
+// overlaps reports whether an event (or run) touches [from, to).
+func overlaps(e amarach.Event, from, to time.Time) bool {
+	last := e.Start
+	if !e.Until.IsZero() {
+		last = e.Until.Add(24*time.Hour - time.Second)
+	}
+	return e.Start.Before(to) && !last.Before(from)
+}
+
+func amarachURL(when, group, venue string) string {
+	q := url.Values{}
+	if when != "" && when != "2w" {
+		q.Set("when", when)
+	}
+	if group != "" {
+		q.Set("group", group)
+	}
+	if venue != "" {
+		q.Set("venue", venue)
+	}
+	if len(q) == 0 {
+		return "/amarach"
+	}
+	return "/amarach?" + q.Encode()
+}
+
+// handleGetAmarachNew serves /amarach/new: events added in the last 7 days
+// (default), since yesterday (?since=day), in the last hour (?since=hour), or
+// on one day (?day=2026-12-12).
 func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if !s.amarachReady(w) {
@@ -80,7 +248,7 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 				http.Error(w, "day must be YYYY-MM-DD, not in the future", http.StatusBadRequest)
 				return
 			}
-			v = s.amarachBase(now, "issue")
+			v = s.amarachBase(now, "new", "issue")
 			from, to = d, d.AddDate(0, 0, 1)
 			v.Heading = "New on " + d.Format("Monday 2 January")
 			v.Intro = "Events that appeared in the venues' listings that day."
@@ -88,16 +256,23 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 			if to.Before(today) {
 				v.Next = to.Format("2006-01-02")
 			}
-		} else if r.URL.Query().Get("since") == "day" {
-			v = s.amarachBase(now, "day")
-			from, to = today.AddDate(0, 0, -1), now.Add(time.Minute)
-			v.Heading = "New since yesterday"
-			v.Intro = "Events that appeared in the venues' listings since the start of yesterday."
 		} else {
-			v = s.amarachBase(now, "week")
-			from, to = today.AddDate(0, 0, -7), now.Add(time.Minute)
-			v.Heading = "New this week"
-			v.Intro = "Events that appeared in the venues' listings in the last 7 days."
+			switch r.URL.Query().Get("since") {
+			case "hour":
+				v = s.amarachBase(now, "new", "hour")
+				from = now.Add(-time.Hour)
+				v.Heading = "New in the last hour"
+			case "day":
+				v = s.amarachBase(now, "new", "day")
+				from = today.AddDate(0, 0, -1)
+				v.Heading = "New since yesterday"
+			default:
+				v = s.amarachBase(now, "new", "week")
+				from = today.AddDate(0, 0, -7)
+				v.Heading = "New this week"
+			}
+			to = now.Add(time.Minute)
+			v.Intro = "Events that have just appeared in the venues' listings."
 		}
 
 		events, err := s.amarach.Added(from, to, now)
@@ -109,9 +284,165 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 		v.NewSince = from
 		s.fillDays(&v, events, now)
 		v.Building = false // an empty "new" list is a real answer
-		s.renderAmarach(w, v)
+		s.renderAmarach(w, "amarach", v, v.Sources)
 	}
 }
+
+// ── Venues & health ─────────────────────────────────────────────────────
+
+type amarachVenuesView struct {
+	amarachPage
+	Covered   []amarachVenueRow
+	Uncovered []amarachTier
+	Known     int
+	Broken    int
+	Upcoming  int
+	Added     amarach.AddedCounts
+}
+
+type amarachVenueRow struct {
+	amarach.DirEntry
+	Status   amarachSourceView
+	Upcoming int
+	Next     *amarach.Event
+	Added    amarach.AddedCounts
+	LastOK   string // "3h ago", "" if never
+}
+
+type amarachTier struct {
+	Tier, Label string
+	Venues      []amarach.DirEntry
+}
+
+var tierLabels = map[string]string{
+	"A": "Tier A · publishes a feed: next up",
+	"B": "Tier B · listings in the page: a parser each",
+	"C": "Tier C · loaded by JavaScript: need their data source",
+	"D": "Tier D · posters or written schedules: need reading by hand or AI",
+	"E": "Tier E · blocked us or the address is wrong: check by hand",
+}
+
+func (s *Server) handleGetAmarachVenues() http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if !s.amarachReady(w) {
+			return
+		}
+		now := time.Now().In(amarach.Dublin)
+		v := amarachVenuesView{amarachPage: s.amarachPageFor(now, "venues")}
+		v.Heading = "Venues & coverage"
+		v.Intro = "Which venues Amárach reads, when each was last checked, and what's still to do."
+
+		upcoming := map[string][]amarach.Event{}
+		for _, e := range s.amarach.Upcoming(now) {
+			upcoming[e.Venue.Slug] = append(upcoming[e.Venue.Slug], e)
+		}
+		added := s.amarach.AddedCounts(now)
+		status := map[string]amarachSourceView{}
+		for _, st := range s.sourceViews(now) {
+			status[st.Venue.Slug] = st
+		}
+		tiers := map[string]*amarachTier{}
+		for _, d := range amarach.Directory() {
+			v.Known++
+			st, covered := status[d.Slug]
+			if !covered {
+				t := tiers[d.Tier]
+				if t == nil {
+					t = &amarachTier{Tier: d.Tier, Label: tierLabels[d.Tier]}
+					tiers[d.Tier] = t
+				}
+				t.Venues = append(t.Venues, d)
+				continue
+			}
+			row := amarachVenueRow{DirEntry: d, Status: st, Upcoming: len(upcoming[d.Slug]), Added: added[d.Slug]}
+			row.URL = st.Venue.URL
+			if evs := upcoming[d.Slug]; len(evs) > 0 {
+				row.Next = &evs[0]
+			}
+			if !st.LastOK.IsZero() {
+				row.LastOK = ago(now.Sub(st.LastOK))
+			}
+			if st.State == "broken" {
+				v.Broken++
+			}
+			v.Upcoming += row.Upcoming
+			v.Added.Hour += row.Added.Hour
+			v.Added.Day += row.Added.Day
+			v.Added.Week += row.Added.Week
+			v.Covered = append(v.Covered, row)
+		}
+		sort.SliceStable(v.Covered, func(i, j int) bool {
+			bi, bj := v.Covered[i].Status.State == "broken", v.Covered[j].Status.State == "broken"
+			if bi != bj {
+				return bi // problems first
+			}
+			return v.Covered[i].Name < v.Covered[j].Name
+		})
+		for _, t := range []string{"A", "B", "C", "D", "E"} {
+			if tiers[t] != nil {
+				v.Uncovered = append(v.Uncovered, *tiers[t])
+			}
+		}
+		s.renderAmarach(w, "amarach_venues", v, nil)
+	}
+}
+
+// ── Map ─────────────────────────────────────────────────────────────────
+
+type amarachMapView struct {
+	amarachPage
+	Pins template.JS // JSON array for the map script
+}
+
+type amarachPin struct {
+	Name     string   `json:"name"`
+	Slug     string   `json:"slug"`
+	Lat      float64  `json:"lat"`
+	Lng      float64  `json:"lng"`
+	Group    string   `json:"group"`
+	Covered  bool     `json:"covered"`
+	Upcoming int      `json:"upcoming"`
+	Next     []string `json:"next"` // "Sat 19 Dec · Title"
+	URL      string   `json:"url"`
+}
+
+func (s *Server) handleGetAmarachMap() http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if !s.amarachReady(w) {
+			return
+		}
+		now := time.Now().In(amarach.Dublin)
+		v := amarachMapView{amarachPage: s.amarachPageFor(now, "map")}
+		v.Heading = "Map"
+		v.Intro = "Every venue Amárach knows about. Orange ones are read automatically."
+
+		upcoming := map[string][]amarach.Event{}
+		for _, e := range s.amarach.Upcoming(now) {
+			upcoming[e.Venue.Slug] = append(upcoming[e.Venue.Slug], e)
+		}
+		covered := map[string]bool{}
+		for _, st := range s.amarach.Status() {
+			covered[st.Venue.Slug] = true
+		}
+		var pins []amarachPin
+		for _, d := range amarach.Directory() {
+			p := amarachPin{Name: d.Name, Slug: d.Slug, Lat: d.Lat, Lng: d.Lng, Group: groupOf(d.Kind),
+				Covered: covered[d.Slug], Upcoming: len(upcoming[d.Slug]), URL: d.URL}
+			for i, e := range upcoming[d.Slug] {
+				if i == 3 {
+					break
+				}
+				p.Next = append(p.Next, e.Start.Format("Mon 2 Jan")+" · "+e.Title)
+			}
+			pins = append(pins, p)
+		}
+		b, _ := json.Marshal(pins)
+		v.Pins = template.JS(b)
+		s.renderAmarach(w, "amarach_map", v, nil)
+	}
+}
+
+// ── Daily newsletter feed ───────────────────────────────────────────────
 
 // handleGetAmarachDaily serves /amarach/daily.xml: an Atom feed with one entry
 // per complete day that added events (the daily newsletter). Today is left out
@@ -131,7 +462,7 @@ func (s *Server) handleGetAmarachDaily() http.HandlerFunc {
 		feed := atomFeed{
 			XMLNS: "http://www.w3.org/2005/Atom", ID: base + "/amarach/daily.xml",
 			Title: "Amárach · new in Dublin today", Updated: today.Format(time.RFC3339),
-			Links: []atomLink{{Rel: "self", Href: base + "/amarach/daily.xml"}, {Rel: "alternate", Href: base + "/amarach/new"}},
+			Links:  []atomLink{{Rel: "self", Href: base + "/amarach/daily.xml"}, {Rel: "alternate", Href: base + "/amarach/new"}},
 			Author: atomPerson{Name: "Amárach"},
 		}
 		for i := 1; i <= 14; i++ {
@@ -167,6 +498,8 @@ func (s *Server) handleGetAmarachDaily() http.HandlerFunc {
 	}
 }
 
+// ── Shared ──────────────────────────────────────────────────────────────
+
 func (s *Server) amarachReady(w http.ResponseWriter) bool {
 	if s.amarach == nil {
 		http.Error(w, "events guide not running", http.StatusServiceUnavailable)
@@ -175,8 +508,12 @@ func (s *Server) amarachReady(w http.ResponseWriter) bool {
 	return true
 }
 
-func (s *Server) amarachBase(now time.Time, mode string) amarachView {
-	v := amarachView{Mode: mode, Now: now, Commit: shortCommit(s.commit), History: s.amarach.HasHistory(), Building: true}
+func (s *Server) amarachPageFor(now time.Time, tab string) amarachPage {
+	return amarachPage{Tab: tab, Now: now, Commit: shortCommit(s.commit), History: s.amarach.HasHistory()}
+}
+
+func (s *Server) sourceViews(now time.Time) []amarachSourceView {
+	var out []amarachSourceView
 	for _, st := range s.amarach.Status() {
 		sv := amarachSourceView{SourceStatus: st, State: "waiting"}
 		switch {
@@ -186,10 +523,20 @@ func (s *Server) amarachBase(now time.Time, mode string) amarachView {
 			sv.State = "ok"
 		}
 		if !st.LastTry.IsZero() {
-			v.Building = false
 			sv.Ago = ago(now.Sub(st.LastTry))
 		}
-		v.Sources = append(v.Sources, sv)
+		out = append(out, sv)
+	}
+	return out
+}
+
+func (s *Server) amarachBase(now time.Time, tab, mode string) amarachView {
+	v := amarachView{amarachPage: s.amarachPageFor(now, tab), Mode: mode, Building: true}
+	v.Sources = s.sourceViews(now)
+	for _, sv := range v.Sources {
+		if sv.Ago != "" {
+			v.Building = false
+		}
 	}
 	return v
 }
@@ -207,18 +554,23 @@ func (s *Server) fillDays(v *amarachView, events []amarach.Event, now time.Time)
 	}
 }
 
-func (s *Server) renderAmarach(w http.ResponseWriter, v amarachView) {
+// renderAmarach executes an Amárach template. A page rendered while any source is
+// still on its first fetch is marked no-store so it isn't cached half-loaded.
+func (s *Server) renderAmarach(w http.ResponseWriter, name string, data any, sources []amarachSourceView) {
 	var buf bytes.Buffer
-	if err := s.templates.ExecuteTemplate(&buf, "amarach", v); err != nil {
-		slog.Error("amarach: render", "error", err)
+	if err := s.templates.ExecuteTemplate(&buf, name, data); err != nil {
+		slog.Error("amarach: render", "template", name, "error", err)
 		http.Error(w, "render failed", http.StatusInternalServerError)
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	cache := "public, max-age=300"
-	for _, src := range v.Sources {
+	if sources == nil && s.amarach != nil {
+		sources = s.sourceViews(time.Now())
+	}
+	for _, src := range sources {
 		if src.State == "waiting" {
-			cache = "no-store" // don't let a half-loaded page be cached after a deploy
+			cache = "no-store"
 		}
 	}
 	w.Header().Set("Cache-Control", cache)
@@ -234,6 +586,9 @@ func digestHTML(events []amarach.Event, link string) string {
 		when := e.Start.Format("Mon 2 Jan 15:04")
 		if e.AllDay {
 			when = e.Start.Format("Mon 2 Jan")
+		}
+		if !e.Until.IsZero() {
+			when += " – " + e.Until.Format("Mon 2 Jan")
 		}
 		title := template.HTMLEscapeString(e.Title)
 		if e.URL != "" {
@@ -304,7 +659,9 @@ func ago(d time.Duration) string {
 		return "just now"
 	case d < time.Hour:
 		return strconv.Itoa(int(d.Minutes())) + "m ago"
-	default:
+	case d < 48*time.Hour:
 		return strconv.Itoa(int(d.Hours())) + "h ago"
+	default:
+		return strconv.Itoa(int(d.Hours()/24)) + " days ago"
 	}
 }

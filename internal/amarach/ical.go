@@ -107,8 +107,9 @@ func NewShamrockRovers() *ShamrockRovers {
 }
 
 func (s *ShamrockRovers) Venue() Venue {
-	return Venue{Slug: "tallaght-stadium", Name: "Tallaght Stadium", District: "D24", Kind: "stadium",
-		URL: "https://www.shamrockrovers.ie/first-team-tickets/"}
+	v := dirVenue("tallaght-stadium")
+	v.URL = "https://www.shamrockrovers.ie/first-team-tickets/"
+	return v
 }
 
 func (s *ShamrockRovers) Fetch(ctx context.Context, client *http.Client, now time.Time) ([]Event, error) {

@@ -115,6 +115,16 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
 - Routes: `/amarach` (all, "New" badge = first seen in 7 days), `/amarach/new` (last 7
   days), `?since=day` (since start of yesterday), `?day=YYYY-MM-DD` (one day's issue),
   `/amarach/daily.xml` (Atom daily newsletter, complete days only, last 14).
+- Venues: `internal/amarach/directory.tsv` (embedded) lists every known venue with tier,
+  approximate lat/lng and notes; each Source's `Venue()` comes from it via `dirVenue(slug)`
+  (a test fails if a source has no row). It drives `/amarach/venues` (coverage + health:
+  last OK read, errors, added in last hour/day/week) and `/amarach/map` (Leaflet + OSM tiles).
+- Adding a venue: write `internal/amarach/<venue>.go` (Source), add it to `DefaultSources()`,
+  save a page snapshot in testdata and a test. Helpers: `dom.go` (tiny selectors over
+  x/net/html), `ParseDateRange`/`ParseClock` in `dates.go` for free-text dates, `Event.Until`
+  for multi-day runs. Don't add deps that raise go.mod's `go` line: the Dockerfile is Go 1.25.
+- Main page defaults to the next 2 weeks; filters `when` (today/weekend/2w/month/all),
+  `group` (music/stage/sport/faith/culture, from venue kind) and `venue`.
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
 - Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
   `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.

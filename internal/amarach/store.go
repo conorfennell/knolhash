@@ -48,6 +48,12 @@ func OpenStore(path string) (*Store, error) {
 		db.Close()
 		return nil, fmt.Errorf("amarach store schema: %w", err)
 	}
+	// Added after the first deploy: last day of a multi-day run (0 = single date).
+	if _, err := db.Exec(`ALTER TABLE events ADD COLUMN until_ts INTEGER NOT NULL DEFAULT 0`); err != nil &&
+		!strings.Contains(err.Error(), "duplicate column") {
+		db.Close()
+		return nil, fmt.Errorf("amarach store migration: %w", err)
+	}
 	return &Store{db: db}, nil
 }
 
@@ -78,9 +84,9 @@ func (s *Store) Record(venue string, events []Event, now time.Time) error {
 		baseline = 1 // first time this venue has answered
 	}
 
-	stmt, err := tx.Prepare(`INSERT INTO events(id, venue, start, data, first_seen, last_seen, baseline)
-		VALUES(?, ?, ?, ?, ?, ?, ?)
-		ON CONFLICT(id) DO UPDATE SET data = excluded.data, last_seen = excluded.last_seen`)
+	stmt, err := tx.Prepare(`INSERT INTO events(id, venue, start, data, first_seen, last_seen, baseline, until_ts)
+		VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(id) DO UPDATE SET data = excluded.data, last_seen = excluded.last_seen, until_ts = excluded.until_ts`)
 	if err != nil {
 		return err
 	}
@@ -90,7 +96,11 @@ func (s *Store) Record(venue string, events []Event, now time.Time) error {
 		if err != nil {
 			return err
 		}
-		if _, err := stmt.Exec(EventID(e), venue, e.Start.Unix(), string(data), now.Unix(), now.Unix(), baseline); err != nil {
+		var until int64
+		if !e.Until.IsZero() {
+			until = e.Until.Unix()
+		}
+		if _, err := stmt.Exec(EventID(e), venue, e.Start.Unix(), string(data), now.Unix(), now.Unix(), baseline, until); err != nil {
 			return err
 		}
 	}
@@ -124,8 +134,8 @@ func (s *Store) Latest() (map[string][]Event, error) {
 // notBefore, soonest first. Baseline events are never included.
 func (s *Store) Added(from, to, notBefore time.Time) ([]Event, error) {
 	rows, err := s.db.Query(`SELECT venue, data, first_seen, baseline FROM events
-		WHERE baseline = 0 AND first_seen >= ? AND first_seen < ? AND start >= ?
-		ORDER BY start, venue`, from.Unix(), to.Unix(), notBefore.Unix())
+		WHERE baseline = 0 AND first_seen >= ? AND first_seen < ? AND (start >= ? OR until_ts >= ?)
+		ORDER BY start, venue`, from.Unix(), to.Unix(), notBefore.Unix(), notBefore.Unix())
 	if err != nil {
 		return nil, err
 	}
@@ -160,4 +170,33 @@ func scanEvent(r scanner, venue *string) (Event, error) {
 		e.FirstSeen = time.Unix(firstSeen, 0).In(Dublin)
 	}
 	return e, nil
+}
+
+// AddedCounts says how many still-current events each venue added in the last
+// hour, day and week (baseline fetches excluded).
+type AddedCounts struct{ Hour, Day, Week int }
+
+func (s *Store) AddedCounts(now time.Time) (map[string]AddedCounts, error) {
+	today := StartOfDay(now).Unix()
+	rows, err := s.db.Query(`SELECT venue,
+			SUM(first_seen >= ?), SUM(first_seen >= ?), SUM(first_seen >= ?)
+		FROM events
+		WHERE baseline = 0 AND first_seen >= ? AND (start >= ? OR until_ts >= ?)
+		GROUP BY venue`,
+		now.Add(-time.Hour).Unix(), now.Add(-24*time.Hour).Unix(), now.Add(-7*24*time.Hour).Unix(),
+		now.Add(-7*24*time.Hour).Unix(), today, today)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]AddedCounts{}
+	for rows.Next() {
+		var venue string
+		var c AddedCounts
+		if err := rows.Scan(&venue, &c.Hour, &c.Day, &c.Week); err != nil {
+			return nil, err
+		}
+		out[venue] = c
+	}
+	return out, rows.Err()
 }

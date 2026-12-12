@@ -50,7 +50,7 @@ func get(t *testing.T, s *Server, path string) (int, string, string) {
 func TestAmarachPages(t *testing.T) {
 	s := newAmarachServer(t)
 
-	code, _, body := get(t, s, "/amarach")
+	code, _, body := get(t, s, "/amarach?when=all")
 	if code != 200 || !strings.Contains(body, "Old Favourite") || !strings.Contains(body, `class="chip new"`) {
 		t.Fatalf("/amarach: %d, want both events and a New badge", code)
 	}
@@ -104,5 +104,44 @@ func TestAmarachDailyFeed(t *testing.T) {
 	}
 	if !strings.Contains(e.Content, "Fresh &lt;Act&gt;") || !strings.Contains(e.Content, `href="https://tickets.example/fresh"`) {
 		t.Errorf("issue content missing the event or its link: %s", e.Content)
+	}
+}
+
+func TestAmarachDefaultWindowAndFilters(t *testing.T) {
+	s := newAmarachServer(t)
+	// Default is the next 2 weeks: the gig in 10 days shows, the one in 20 days is behind "more".
+	_, _, body := get(t, s, "/amarach")
+	if !strings.Contains(body, "Old Favourite") || strings.Contains(body, "Fresh &lt;Act&gt;") {
+		t.Error("default window should be the next 2 weeks")
+	}
+	if !strings.Contains(body, "1 more events later") {
+		t.Error("want a link to the events beyond the window")
+	}
+	// Venue filter, and a group with nothing in it.
+	if _, _, body := get(t, s, "/amarach?venue=hall&when=all"); !strings.Contains(body, "Fresh &lt;Act&gt;") || !strings.Contains(body, "only") {
+		t.Error("venue filter should show that venue's events and say so")
+	}
+	if _, _, body := get(t, s, "/amarach?group=sport&when=all"); strings.Contains(body, "Old Favourite") {
+		t.Error("group filter should hide music events")
+	}
+}
+
+func TestAmarachVenuesAndMap(t *testing.T) {
+	s := newAmarachServer(t)
+	code, _, body := get(t, s, "/amarach/venues")
+	if code != 200 {
+		t.Fatalf("/amarach/venues: HTTP %d", code)
+	}
+	for _, want := range []string{"Venues &amp; coverage", "Not covered yet", "Vicar Street", "Tier B"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("venues page missing %q", want)
+		}
+	}
+	code, _, body = get(t, s, "/amarach/map")
+	if code != 200 || !strings.Contains(body, "const pins = [") || !strings.Contains(body, `"slug":"vicar-street"`) {
+		t.Errorf("/amarach/map: HTTP %d, want the venue pins as JSON", code)
+	}
+	if strings.Contains(body, "&#34;slug") {
+		t.Error("pins JSON was HTML-escaped")
 	}
 }

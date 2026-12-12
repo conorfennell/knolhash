@@ -116,3 +116,21 @@ func TestCacheWarmStartAndFirstSeen(t *testing.T) {
 		t.Fatalf("warm start: got %d events, want 2", len(got))
 	}
 }
+
+func TestStoreAddedCounts(t *testing.T) {
+	st := openTestStore(t)
+	now := time.Date(2026, 12, 12, 12, 0, 0, 0, Dublin)
+	v := Venue{Slug: "v"}
+	ev := func(title string) Event { return Event{Venue: v, Title: title, Start: now.AddDate(0, 0, 3)} }
+	st.Record("v", []Event{ev("base")}, now.AddDate(0, 0, -10))
+	st.Record("v", []Event{ev("base"), ev("week")}, now.AddDate(0, 0, -3))
+	st.Record("v", []Event{ev("base"), ev("week"), ev("day")}, now.Add(-5*time.Hour))
+	st.Record("v", []Event{ev("base"), ev("week"), ev("day"), ev("hour")}, now.Add(-10*time.Minute))
+	got, err := st.AddedCounts(now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := (AddedCounts{Hour: 1, Day: 2, Week: 3}); got["v"] != want {
+		t.Errorf("counts = %+v, want %+v", got["v"], want)
+	}
+}

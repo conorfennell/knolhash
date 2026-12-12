@@ -2,3 +2,5 @@ knolhash.db
 repos
 /knolhash
 .DS_Storeconfig.yaml
+
+__pycache__

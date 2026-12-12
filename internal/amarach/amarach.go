@@ -1,0 +1,86 @@
+// Package amarach collects upcoming events from Dublin venues, one parser per
+// venue, for the /amarach page ("amárach" is Irish for "tomorrow").
+//
+// Each venue is a Source. Sources are ranked by how easy their events are to
+// read (see amarach/venues-ranked.tsv at the repo root); the ones here are the
+// tier-A venues that publish a structured feed.
+package amarach
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"net/http"
+	"time"
+)
+
+// UserAgent identifies us honestly to the venues' sites.
+const UserAgent = "knolhash-amarach/0.1 (+https://knolhash.com/amarach)"
+
+// Dublin is the time zone every event is shown in.
+var Dublin = mustLoad("Europe/Dublin")
+
+func mustLoad(name string) *time.Location {
+	loc, err := time.LoadLocation(name)
+	if err != nil {
+		panic(err)
+	}
+	return loc
+}
+
+// Venue is a place that hosts events.
+type Venue struct {
+	Slug     string
+	Name     string
+	District string // Dublin postal district, e.g. "D08"
+	Kind     string // music, church, stadium, ...
+	URL      string // the venue's own events page, for people to click through
+}
+
+// Event is one dated happening at a venue.
+type Event struct {
+	Venue    Venue
+	Title    string
+	Subtitle string    // support acts, competition, choir...
+	Start    time.Time // in Dublin time
+	AllDay   bool
+	Room     string // a room inside the venue ("The Academy 2"), if any
+	Category string // free text from the source: "Concert", "League of Ireland"...
+	Price    string
+	SoldOut  bool
+	URL      string // event or ticket page
+}
+
+// Source fetches upcoming events for one venue.
+type Source interface {
+	Venue() Venue
+	// Fetch returns the venue's events that start at or after now.
+	Fetch(ctx context.Context, client *http.Client, now time.Time) ([]Event, error)
+}
+
+// DefaultSources are the venues live on the page.
+func DefaultSources() []Source {
+	return []Source{
+		NewShamrockRovers(),
+		NewAcademy(),
+		NewChristChurch(),
+	}
+}
+
+// get fetches url and returns its body, failing on any non-200 status.
+func get(ctx context.Context, client *http.Client, url string) ([]byte, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", UserAgent)
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GET %s: HTTP %d", url, resp.StatusCode)
+	}
+	return io.ReadAll(io.LimitReader(resp.Body, 8<<20))
+}

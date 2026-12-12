@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/conorfennell/knolhash/internal/amarach"
 	"github.com/conorfennell/knolhash/internal/fpl"
 	"github.com/conorfennell/knolhash/internal/fsrs"
 	"github.com/conorfennell/knolhash/internal/storage"
@@ -41,6 +42,7 @@ type Server struct {
 	fplCache      *fpl.Cache
 	fplLive       *fpl.LiveCache
 	fplHistory    *fpl.HistoryCache
+	amarach       *amarach.Cache // nil until SetAmarach; /amarach answers 503 until then
 	commit        string
 	buildDate     string
 }
@@ -431,6 +433,9 @@ func (s *Server) routes() {
 
 	// FPL head-to-head league
 	s.router.HandleFunc("/fpl", s.handleGetFPL())
+
+	// Amárach: local events guide
+	s.router.HandleFunc("/amarach", s.handleGetAmarach())
 
 	// Secret
 	s.router.HandleFunc("/secret/fibonacci/", s.handleFibonacci())

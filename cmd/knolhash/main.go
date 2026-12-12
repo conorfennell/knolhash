@@ -9,6 +9,7 @@ import (
 	"time"
 	_ "time/tzdata" // embed timezone database so Docker containers don't need system tzdata
 
+	"github.com/conorfennell/knolhash/internal/amarach"
 	"github.com/conorfennell/knolhash/internal/fpl"
 	"github.com/conorfennell/knolhash/internal/grpc"
 	"github.com/conorfennell/knolhash/internal/storage"
@@ -132,7 +133,11 @@ func runWebServer(db *storage.DB, addr string, grpcAddr string, syncInterval tim
 		}
 	}()
 
+	ac := amarach.NewCache(amarach.DefaultSources())
+	ac.Start()
+
 	server := web.NewServer(db, wc, lc, fc, fl, fh, commit, buildDate)
+	server.SetAmarach(ac)
 	slog.Info("Starting web server", "addr", addr)
 	if err := http.ListenAndServe(addr, server); err != nil {
 		slog.Error("Failed to start web server", "error", err)

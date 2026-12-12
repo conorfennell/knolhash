@@ -1,0 +1,157 @@
+package amarach
+
+import (
+	"context"
+	"log/slog"
+	"net/http"
+	"sort"
+	"sync"
+	"time"
+)
+
+// RefreshInterval is how often every source is re-read. Venue listings change
+// a few times a week at most.
+const RefreshInterval = 6 * time.Hour
+
+// SourceStatus is the outcome of the last fetch of one source, shown on the
+// page so a broken parser is visible rather than silently empty.
+type SourceStatus struct {
+	Venue   Venue
+	Events  int
+	LastOK  time.Time // zero until the first success
+	LastTry time.Time
+	Err     string // last error, "" if the last fetch worked
+}
+
+// Cache holds the latest events from every source. On a failed fetch it keeps
+// that source's last good events.
+type Cache struct {
+	sources []Source
+	client  *http.Client
+
+	mu     sync.RWMutex
+	events map[string][]Event // by venue slug
+	status map[string]SourceStatus
+}
+
+func NewCache(sources []Source) *Cache {
+	return &Cache{
+		sources: sources,
+		client:  &http.Client{Timeout: 30 * time.Second},
+		events:  map[string][]Event{},
+		status:  map[string]SourceStatus{},
+	}
+}
+
+// Start fetches every source now (in the background, so startup isn't held
+// up by slow sites) and then every RefreshInterval.
+func (c *Cache) Start() {
+	go func() {
+		c.Refresh(context.Background())
+		t := time.NewTicker(RefreshInterval)
+		defer t.Stop()
+		for range t.C {
+			c.Refresh(context.Background())
+		}
+	}()
+	slog.Info("amarach: background refresh started", "interval", RefreshInterval, "sources", len(c.sources))
+}
+
+// Refresh fetches every source, one at a time.
+func (c *Cache) Refresh(ctx context.Context) {
+	for _, s := range c.sources {
+		v := s.Venue()
+		now := time.Now()
+		evs, err := s.Fetch(ctx, c.client, now)
+
+		c.mu.Lock()
+		st := c.status[v.Slug]
+		st.Venue, st.LastTry = v, now
+		if err != nil {
+			st.Err = err.Error()
+			slog.Warn("amarach: fetch failed", "venue", v.Slug, "error", err)
+		} else {
+			st.Err, st.LastOK, st.Events = "", now, len(evs)
+			c.events[v.Slug] = evs
+			slog.Info("amarach: fetched", "venue", v.Slug, "events", len(evs))
+		}
+		c.status[v.Slug] = st
+		c.mu.Unlock()
+	}
+}
+
+// Upcoming returns all events starting from the beginning of today (Dublin),
+// soonest first. Events from the last good fetch that have since started are
+// kept for the rest of their day.
+func (c *Cache) Upcoming(now time.Time) []Event {
+	n := now.In(Dublin)
+	today := time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, Dublin)
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	var out []Event
+	for _, evs := range c.events {
+		for _, e := range evs {
+			if !e.Start.Before(today) {
+				out = append(out, e)
+			}
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if !out[i].Start.Equal(out[j].Start) {
+			return out[i].Start.Before(out[j].Start)
+		}
+		return out[i].Venue.Name < out[j].Venue.Name
+	})
+	return out
+}
+
+// Status returns each source's last fetch outcome, in source order.
+func (c *Cache) Status() []SourceStatus {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	out := make([]SourceStatus, 0, len(c.sources))
+	for _, s := range c.sources {
+		st, ok := c.status[s.Venue().Slug]
+		if !ok {
+			st = SourceStatus{Venue: s.Venue()}
+		}
+		out = append(out, st)
+	}
+	return out
+}
+
+// Day is the events of one calendar day.
+type Day struct {
+	Date   time.Time
+	Label  string // "Today", "Amárach", or "Sat 19 Dec"
+	Events []Event
+}
+
+// GroupByDay splits time-sorted events into days, labelled relative to now.
+func GroupByDay(events []Event, now time.Time) []Day {
+	n := now.In(Dublin)
+	today := time.Date(n.Year(), n.Month(), n.Day(), 0, 0, 0, 0, Dublin)
+	var days []Day
+	for _, e := range events {
+		s := e.Start.In(Dublin)
+		d := time.Date(s.Year(), s.Month(), s.Day(), 0, 0, 0, 0, Dublin)
+		if len(days) == 0 || !days[len(days)-1].Date.Equal(d) {
+			days = append(days, Day{Date: d, Label: dayLabel(d, today)})
+		}
+		days[len(days)-1].Events = append(days[len(days)-1].Events, e)
+	}
+	return days
+}
+
+func dayLabel(d, today time.Time) string {
+	switch {
+	case d.Equal(today):
+		return "Today"
+	case d.Equal(today.AddDate(0, 0, 1)):
+		return "Amárach"
+	case d.Before(today.AddDate(0, 0, 7)):
+		return d.Format("Monday 2 Jan")
+	default:
+		return d.Format("Mon 2 Jan 2006")
+	}
+}

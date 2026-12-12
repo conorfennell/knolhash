@@ -1,0 +1,57 @@
+name	district	kind	size	url
+3Arena	D01	arena	big	https://3arena.ie
+Aviva Stadium	D04	stadium	big	https://www.avivastadium.ie
+Croke Park	D03	stadium	big	https://crokepark.ie
+RDS	D04	arena	big	https://www.rds.ie
+Convention Centre Dublin	D01	conference	big	https://www.theccd.ie
+National Stadium	D08	arena	big	https://www.thenationalstadium.ie
+Bord Gáis Energy Theatre	D02	theatre	big	https://www.bordgaisenergytheatre.ie
+3Olympia Theatre	D02	music	big	https://www.3olympia.ie
+Vicar Street	D08	music	big	https://www.vicarstreet.ie
+Gaiety Theatre	D02	theatre	big	https://www.gaietytheatre.ie
+National Concert Hall	D02	music	big	https://www.nch.ie
+Helix	D09	theatre	big	https://www.thehelix.ie
+Leopardstown Racecourse	D18	sport	big	https://www.leopardstown.com
+Abbey Theatre	D01	theatre	mid	https://www.abbeytheatre.ie
+Gate Theatre	D01	theatre	mid	https://www.gatetheatre.ie
+Whelan's	D02	music	mid	https://www.whelanslive.com
+The Academy	D01	music	mid	https://www.theacademydublin.com
+Button Factory	D02	music	mid	https://www.buttonfactory.ie
+The Workman's Club	D02	music	mid	https://theworkmansclub.com
+The Grand Social	D01	music	mid	https://www.thegrandsocial.ie
+The Sugar Club	D02	music	mid	https://thesugarclub.com
+Opium	D02	music	mid	https://www.opium.ie
+Laughter Lounge	D01	comedy	mid	https://www.laughterlounge.com
+Smock Alley Theatre	D08	theatre	mid	https://smockalley.com
+Project Arts Centre	D02	theatre	mid	https://projectartscentre.ie
+Draíocht	D15	theatre	mid	https://www.draiocht.ie
+Civic Theatre Tallaght	D24	theatre	mid	https://www.civictheatre.ie
+Mill Theatre Dundrum	D16	theatre	mid	https://www.milltheatre.ie
+axis Ballymun	D09	arts_centre	mid	https://axis-ballymun.ie
+Light House Cinema	D07	cinema	mid	https://www.lighthousecinema.ie
+Irish Film Institute	D02	cinema	mid	https://ifi.ie
+Bohemians (Dalymount Park)	D07	stadium	mid	https://www.bohemians.ie
+Shelbourne FC (Tolka Park)	D09	stadium	mid	https://shelbournefc.ie
+St Patrick's Athletic (Richmond Park)	D08	stadium	mid	https://stpatsfc.com
+Shamrock Rovers (Tallaght Stadium)	D24	stadium	mid	https://www.shamrockrovers.ie
+IMMA	D08	museum	mid	https://imma.ie
+National Gallery of Ireland	D02	museum	mid	https://www.nationalgallery.ie
+Chester Beatty	D02	museum	mid	https://chesterbeatty.ie
+Hugh Lane Gallery	D01	museum	mid	https://www.hughlane.ie
+MoLI	D02	museum	mid	https://moli.ie
+EPIC The Irish Emigration Museum	D01	museum	mid	https://epicchq.com
+Dublin Castle	D02	heritage	mid	https://www.dublincastle.ie
+Bello Bar	D08	music	small	https://www.bellobar.ie
+Fibber Magee's	D01	music	small	https://www.fibbermagees.ie
+Lost Lane	D02	music	small	https://www.lostlane.ie
+The Cobblestone	D07	music	small	https://www.cobblestonepub.ie
+The Ark	D02	theatre	small	https://ark.ie
+Bewley's Café Theatre	D02	theatre	small	https://bewleyscafetheatre.com
+The Complex	D07	arts_centre	small	https://thecomplex.ie
+Pepper Canister Church	D02	church	small	https://www.peppercanister.ie
+St Patrick's Cathedral	D08	church	small	https://www.stpatrickscathedral.ie
+Christ Church Cathedral	D08	church	small	https://christchurchcathedral.ie
+Transport Club Crumlin	D12	social_club	small	https://www.transportclubcrumlin.com
+St Agnes' Parish Crumlin	D12	church	small	https://www.crumlinparish.ie/home-page-tabs/mass-times/
+Islamic Foundation of Ireland	D08	mosque	small	https://islamicfoundation.ie
+Islamic Cultural Centre Clonskeagh	D14	mosque	small	https://www.iccireland.ie

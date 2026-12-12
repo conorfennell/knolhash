@@ -96,3 +96,21 @@ Uses Alpine + `Dockerfile`. The `_ "time/tzdata"` blank import in `main.go` embe
 - **Overall Winner** (champion's entry): €42.50
 - **Most Points** (worst): €5
 - **Most Goals**: €5
+
+## Amárach (`/amarach`) — Dublin events guide
+
+Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
+"Amárach" is Irish for "tomorrow".
+
+- `Source` interface per venue; `DefaultSources()` lists the live ones.
+- `Cache` refreshes every 6 h, keeps a source's last good events when a fetch fails,
+  and reports per-source status (shown in the page footer so broken parsers are visible).
+- Parsers: Shamrock Rovers fixtures iCal (home games only), The Academy via the
+  venueCloud API its site uses (`venueCloudId=21`; the page's `__NEXT_DATA__` is stale),
+  Christ Church Cathedral via the WordPress Events Calendar REST API (routine
+  Worship/Visit-only items dropped).
+- Tests use saved feed snapshots in `internal/amarach/testdata`.
+- Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
+  `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.
+- Fetch with one honest User-Agent (`amarach.UserAgent`); never rotate identities to
+  get past a site that refuses.

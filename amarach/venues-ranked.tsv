@@ -1,0 +1,57 @@
+rank	tier	method	name	district	kind	size	url	events_url	platform	dates_in_html	ticket_links	why
+1	A	structured feed (iCal / JSON API / embedded data)	Shamrock Rovers (Tallaght Stadium)	D24	stadium	mid	https://www.shamrockrovers.ie	webcal://www.shamrockrovers.ie/calendar/first-team.ics	shopify,wordpress	7		first-team fixtures iCal feed
+2	A	structured feed (iCal / JSON API / embedded data)	The Academy	D01	music	mid	https://www.theacademydublin.com		nextjs	0	ticketmaster:88,dice:1	Next.js page data (103 event dates) plus 88 Ticketmaster links
+3	A	structured feed (iCal / JSON API / embedded data)	Christ Church Cathedral	D08	church	small	https://christchurchcathedral.ie	https://christchurchcathedral.ie/wp-json/tribe/events/v1/events	wordpress	28	ticketsolve:1	WordPress The Events Calendar REST API + iCal
+4	B	server HTML parser	3Olympia Theatre	D02	music	big	https://www.3olympia.ie	https://www.3olympia.ie/whats-on		35	ticketmaster:1	35 dates in server HTML, 1 ticket links
+5	B	server HTML parser	Bord Gáis Energy Theatre	D02	theatre	big	https://www.bordgaisenergytheatre.ie	https://www.bordgaisenergytheatre.ie/shows-listing/	wordpress	52	ticketmaster:7	52 dates in server HTML, 7 ticket links
+6	B	server HTML parser	Gaiety Theatre	D02	theatre	big	https://www.gaietytheatre.ie	https://www.gaietytheatre.ie/events/	wordpress	70		70 dates in server HTML
+7	B	server HTML parser	Helix	D09	theatre	big	https://www.thehelix.ie	https://www.thehelix.ie/whats-on	wix	169		169 dates in server HTML
+8	B	server HTML parser	RDS	D04	arena	big	https://www.rds.ie	https://www.rds.ie/whats-on		401		401 dates in server HTML
+9	B	server HTML parser	Vicar Street	D08	music	big	https://www.vicarstreet.ie	https://www.vicarstreet.com/all-shows-at-vicar-street.html		143	ticketmaster:108	143 dates in server HTML, 108 ticket links
+10	B	server HTML parser	Aviva Stadium	D04	stadium	big	https://www.avivastadium.ie	https://www.avivastadium.ie/whats-on		16		16 dates in server HTML
+11	B	server HTML parser	National Concert Hall	D02	music	big	https://www.nch.ie	https://www.nch.ie/calendar/		15		15 dates in server HTML
+12	B	server HTML parser	Croke Park	D03	stadium	big	https://crokepark.ie	https://crokepark.ie/meetings-events		14		14 dates in server HTML
+13	B	server HTML parser	National Stadium	D08	arena	big	https://www.thenationalstadium.ie	https://www.thenationalstadium.ie	wix	5	ticketmaster:13	Ticketmaster links carry name + date (13 parse); others use /artist/ links. Ticketmaster venue id 198253
+14	B	server HTML parser	Button Factory	D02	music	mid	https://www.buttonfactory.ie	https://buttonfactory.ie/shows	squarespace	250	ticketmaster:1,eventbrite:1,universe:1	250 dates in server HTML, 3 ticket links
+15	B	server HTML parser	Light House Cinema	D07	cinema	mid	https://www.lighthousecinema.ie	https://www.lighthousecinema.ie/event-cinema		45		45 dates in server HTML
+16	B	server HTML parser	Mill Theatre Dundrum	D16	theatre	mid	https://www.milltheatre.ie	https://www.milltheatre.ie/whats-on/	wordpress	30	ticketsolve:1	30 dates in server HTML, 1 ticket links
+17	B	server HTML parser	The Grand Social	D01	music	mid	https://www.thegrandsocial.ie	https://www.thegrandsocial.ie/all-events	wix	50	ticketmaster:1,eventbrite:2	50 dates in server HTML, 3 ticket links
+18	B	server HTML parser	The Workman's Club	D02	music	mid	https://theworkmansclub.com	https://theworkmansclub.com/events/	wordpress	72	ticketmaster:8,eventbrite:2,universe:1,fatsoma:1	72 dates in server HTML, 12 ticket links
+19	B	server HTML parser	Laughter Lounge	D01	comedy	mid	https://www.laughterlounge.com	https://laughterlounge.com/collections/december-xmas-tickets	shopify	20		20 dates in server HTML
+20	B	server HTML parser	Draíocht	D15	theatre	mid	https://www.draiocht.ie	https://www.draiocht.ie/whats-on		16	ticketsolve:1	16 dates in server HTML, 1 ticket links
+21	B	server HTML parser	Abbey Theatre	D01	theatre	mid	https://www.abbeytheatre.ie	https://www.abbeytheatre.ie/whats-on/?filter=all	wordpress	15		15 dates in server HTML
+22	B	server HTML parser	Smock Alley Theatre	D08	theatre	mid	https://smockalley.com	https://smockalley.com/whats-on/	wordpress	14	ticketsolve:1	14 dates in server HTML, 1 ticket links
+23	B	server HTML parser	Gate Theatre	D01	theatre	mid	https://www.gatetheatre.ie	https://gatetheatre.ie/whats-on/	wordpress	13		13 dates in server HTML
+24	B	server HTML parser	IMMA	D08	museum	mid	https://imma.ie	https://imma.ie/whats-on/	wordpress	12		12 dates in server HTML
+25	B	server HTML parser	National Gallery of Ireland	D02	museum	mid	https://www.nationalgallery.ie	https://www.nationalgallery.ie/whats-on	drupal	12	ticketsolve:1	12 dates in server HTML, 1 ticket links
+26	B	server HTML parser	The Sugar Club	D02	music	mid	https://thesugarclub.com	https://thesugarclub.com/tickets/	wordpress	11		11 dates in server HTML
+27	B	server HTML parser	Irish Film Institute	D02	cinema	mid	https://ifi.ie	https://ifi.ie/whats-on		10		10 dates in server HTML
+28	B	server HTML parser	MoLI	D02	museum	mid	https://moli.ie	https://moli.ie/events		10		10 dates in server HTML
+29	B	server HTML parser	Project Arts Centre	D02	theatre	mid	https://projectartscentre.ie	https://projectartscentre.ie/events/	wordpress	10		10 dates in server HTML
+30	B	server HTML parser	St Patrick's Athletic (Richmond Park)	D08	stadium	mid	https://stpatsfc.com	https://stpatsfc.com/fixtures.php		10		10 dates in server HTML
+31	B	server HTML parser	Dublin Castle	D02	heritage	mid	https://www.dublincastle.ie	https://www.dublincastle.ie/events-calendar/	wordpress	8		8 dates in server HTML
+32	B	server HTML parser	Whelan's	D02	music	mid	https://www.whelanslive.com	https://www.whelanslive.com/events/	wordpress	8	eventbrite:1	8 dates in server HTML, 1 ticket links
+33	B	server HTML parser	St Patrick's Cathedral	D08	church	small	https://www.stpatrickscathedral.ie	https://www.stpatrickscathedral.ie/events	wordpress	15	tickets.ie:1	15 dates in server HTML, 1 ticket links
+34	B	server HTML parser	The Ark	D02	theatre	small	https://ark.ie	https://ark.ie/events		12	ticketsolve:1	12 dates in server HTML, 1 ticket links
+35	B	server HTML parser	Islamic Foundation of Ireland	D08	mosque	small	https://islamicfoundation.ie	https://islamicfoundation.ie/news/		7		seasonal 'Friday Prayers' news post, URL changes each season: find newest post, regex the times
+36	C	JS-rendered: find its API or use headless browser	Convention Centre Dublin	D01	conference	big	https://www.theccd.ie	https://www.theccd.ie/?s=Event+types	wordpress	0		no events page found automatically: mostly conferences, check by hand
+37	C	JS-rendered: find its API or use headless browser	3Arena	D01	arena	big	https://3arena.ie	https://3arena.ie/events?sort=upcoming&type=all		0		events loaded by JS: no dates in HTML; find its JSON endpoint
+38	C	JS-rendered: find its API or use headless browser	axis Ballymun	D09	arts_centre	mid	https://axis-ballymun.ie			0		near-empty HTML: JS app or redirect, check by hand
+39	C	JS-rendered: find its API or use headless browser	Chester Beatty	D02	museum	mid	https://chesterbeatty.ie	https://chesterbeatty.ie/whats-on/	wordpress	4	ticketsolve:1	only 4 dates in HTML: likely JS-loaded or prose
+40	C	JS-rendered: find its API or use headless browser	Opium	D02	music	mid	https://www.opium.ie	https://opium.ie/dublin-gigs-blog/	wordpress	2		only 2 dates in HTML: likely JS-loaded or prose
+41	C	JS-rendered: find its API or use headless browser	Bewley's Café Theatre	D02	theatre	small	https://bewleyscafetheatre.com		wix	3	ticketsolve:1	little server-rendered content: JS app, needs its API or a headless browser
+42	C	JS-rendered: find its API or use headless browser	Fibber Magee's	D01	music	small	https://www.fibbermagees.ie	https://www.fibbermagees.ie/events		5		little server-rendered content: JS app, needs its API or a headless browser
+43	C	JS-rendered: find its API or use headless browser	Lost Lane	D02	music	small	https://www.lostlane.ie		wordpress	0		little server-rendered content: JS app, needs its API or a headless browser
+44	C	JS-rendered: find its API or use headless browser	Pepper Canister Church	D02	church	small	https://www.peppercanister.ie			0		near-empty HTML: JS app or redirect, check by hand
+45	D	images or prose: LLM or hand-written schedule	Leopardstown Racecourse	D18	sport	big	https://www.leopardstown.com			1		no machine-readable events found: prose or images, needs LLM or manual
+46	D	images or prose: LLM or hand-written schedule	St Agnes' Parish Crumlin	D12	church	small	https://www.crumlinparish.ie/home-page-tabs/mass-times/	https://www.crumlinparish.ie/home-page-tabs/mass-times/	wordpress	3		mass times written as prose plus dated exceptions
+47	D	images or prose: LLM or hand-written schedule	The Cobblestone	D07	music	small	https://www.cobblestonepub.ie		squarespace	7		nightly trad sessions: a recurring schedule, little dated content
+48	D	images or prose: LLM or hand-written schedule	Transport Club Crumlin	D12	social_club	small	https://www.transportclubcrumlin.com	https://www.transportclubcrumlin.com	wix	0		dates only in poster images (still showing October); opening hours in text
+49	E	blocked / broken URL: check by hand	Bohemians (Dalymount Park)	D07	stadium	mid	https://www.bohemians.ie			0		rejected our fetch: check by hand
+50	E	blocked / broken URL: check by hand	Civic Theatre Tallaght	D24	theatre	mid	https://www.civictheatre.ie			0		rejected our fetch: check by hand
+51	E	blocked / broken URL: check by hand	EPIC The Irish Emigration Museum	D01	museum	mid	https://epicchq.com			0		rejected our fetch: check by hand
+52	E	blocked / broken URL: check by hand	Hugh Lane Gallery	D01	museum	mid	https://www.hughlane.ie		cloudflare-challenge	0		HTTP 403 bot protection
+53	E	blocked / broken URL: check by hand	Shelbourne FC (Tolka Park)	D09	stadium	mid	https://shelbournefc.ie			0		rejected our fetch: check by hand
+54	E	blocked / broken URL: check by hand	Bello Bar	D08	music	small	https://www.bellobar.ie			0		domain does not resolve: real URL needed
+55	E	blocked / broken URL: check by hand	Islamic Cultural Centre Clonskeagh	D14	mosque	small	https://www.iccireland.ie			0		timed out: check by hand
+56	E	blocked / broken URL: check by hand	The Complex	D07	arts_centre	small	https://thecomplex.ie		wix	0		404 at guessed URL: real URL needed

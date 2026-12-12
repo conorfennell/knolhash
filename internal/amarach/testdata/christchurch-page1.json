@@ -1,0 +1,706 @@
+{
+ "events": [
+  {
+   "title": "Carols for Christmas with New Dublin Voices at Christ Church Cathedral",
+   "url": "https://christchurchcathedral.ie/event/carols-for-christmas-with-new-dublin-voices-at-christ-church-cathedral-2/",
+   "start_date": "2026-12-12 20:00:00",
+   "utc_start_date": "2026-12-12 20:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Music"
+    },
+    {
+     "name": "Concert"
+    }
+   ]
+  },
+  {
+   "title": "The Cathedral Eucharist",
+   "url": "https://christchurchcathedral.ie/event/the-cathedral-eucharist-sunday/2026-12-13/",
+   "start_date": "2026-12-13 11:00:00",
+   "utc_start_date": "2026-12-13 11:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Choral Evensong (Sunday)",
+   "url": "https://christchurchcathedral.ie/event/choral-evensong-sunday/2026-12-13/",
+   "start_date": "2026-12-13 15:30:00",
+   "utc_start_date": "2026-12-13 15:30:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Aidlink Christmas Carol Concert",
+   "url": "https://christchurchcathedral.ie/event/aidlink-christmas-carol-concert/",
+   "start_date": "2026-12-13 20:00:00",
+   "utc_start_date": "2026-12-13 20:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Music"
+    },
+    {
+     "name": "Concert"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-14/",
+   "start_date": "2026-12-14 10:00:00",
+   "utc_start_date": "2026-12-14 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-14/",
+   "start_date": "2026-12-14 12:00:00",
+   "utc_start_date": "2026-12-14 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-14/",
+   "start_date": "2026-12-14 12:45:00",
+   "utc_start_date": "2026-12-14 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Evening Prayer",
+   "url": "https://christchurchcathedral.ie/event/evening-prayer-7/2026-12-14/",
+   "start_date": "2026-12-14 17:00:00",
+   "utc_start_date": "2026-12-14 17:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Choral Evensong sung by the Cathedral Girls&#8217; Choir",
+   "url": "https://christchurchcathedral.ie/event/choral-evensong-sung-by-the-cathedral-girls-choir-14/",
+   "start_date": "2026-12-14 18:00:00",
+   "utc_start_date": "2026-12-14 18:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-15/",
+   "start_date": "2026-12-15 10:00:00",
+   "utc_start_date": "2026-12-15 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-15/",
+   "start_date": "2026-12-15 12:00:00",
+   "utc_start_date": "2026-12-15 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-15/",
+   "start_date": "2026-12-15 12:45:00",
+   "utc_start_date": "2026-12-15 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Choral Evensong (Tuesday)",
+   "url": "https://christchurchcathedral.ie/event/choral-evensong-tuesday/2026-12-15/",
+   "start_date": "2026-12-15 18:00:00",
+   "utc_start_date": "2026-12-15 18:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-16/",
+   "start_date": "2026-12-16 10:00:00",
+   "utc_start_date": "2026-12-16 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-16/",
+   "start_date": "2026-12-16 12:00:00",
+   "utc_start_date": "2026-12-16 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-16/",
+   "start_date": "2026-12-16 12:45:00",
+   "utc_start_date": "2026-12-16 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "AIB Choir &#8211; Christmas Concert 2026",
+   "url": "https://christchurchcathedral.ie/event/aib-choir-christmas-concert-2026/",
+   "start_date": "2026-12-16 20:00:00",
+   "utc_start_date": "2026-12-16 20:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Music"
+    },
+    {
+     "name": "Concert"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-17/",
+   "start_date": "2026-12-17 10:00:00",
+   "utc_start_date": "2026-12-17 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-17/",
+   "start_date": "2026-12-17 12:00:00",
+   "utc_start_date": "2026-12-17 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "A Eucharistic Service of Wholeness and Healing",
+   "url": "https://christchurchcathedral.ie/event/a-eucharistic-service-of-wholeness-and-healing/2026-12-17/",
+   "start_date": "2026-12-17 12:45:00",
+   "utc_start_date": "2026-12-17 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Choral Evensong (Thursday)",
+   "url": "https://christchurchcathedral.ie/event/choral-evensong-thursday/2026-12-17/",
+   "start_date": "2026-12-17 18:00:00",
+   "utc_start_date": "2026-12-17 18:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Viennese Christmas Spectacular by Candlelight",
+   "url": "https://christchurchcathedral.ie/event/viennese-christmas-spectacular-by-candlelight/",
+   "start_date": "2026-12-17 20:00:00",
+   "utc_start_date": "2026-12-17 20:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Music"
+    },
+    {
+     "name": "Concert"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-18/",
+   "start_date": "2026-12-18 10:00:00",
+   "utc_start_date": "2026-12-18 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-18/",
+   "start_date": "2026-12-18 12:00:00",
+   "utc_start_date": "2026-12-18 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-18/",
+   "start_date": "2026-12-18 12:45:00",
+   "utc_start_date": "2026-12-18 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Evening Prayer",
+   "url": "https://christchurchcathedral.ie/event/evening-prayer-7/2026-12-18/",
+   "start_date": "2026-12-18 17:00:00",
+   "utc_start_date": "2026-12-18 17:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Dublin Youth Choir",
+   "url": "https://christchurchcathedral.ie/event/dublin-youth-choir/",
+   "start_date": "2026-12-18 20:00:00",
+   "utc_start_date": "2026-12-18 20:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Music"
+    },
+    {
+     "name": "Concert"
+    }
+   ]
+  },
+  {
+   "title": "Noël &#8211; Mornington Singers Christmas Concert 2026",
+   "url": "https://christchurchcathedral.ie/event/noel-mornington-singers-christmas-concert-2026/",
+   "start_date": "2026-12-19 20:00:00",
+   "utc_start_date": "2026-12-19 20:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Music"
+    },
+    {
+     "name": "Concert"
+    }
+   ]
+  },
+  {
+   "title": "The Cathedral Eucharist",
+   "url": "https://christchurchcathedral.ie/event/the-cathedral-eucharist-sunday/2026-12-20/",
+   "start_date": "2026-12-20 11:00:00",
+   "utc_start_date": "2026-12-20 11:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Choral Evensong (Sunday)",
+   "url": "https://christchurchcathedral.ie/event/choral-evensong-sunday/2026-12-20/",
+   "start_date": "2026-12-20 15:30:00",
+   "utc_start_date": "2026-12-20 15:30:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-21/",
+   "start_date": "2026-12-21 10:00:00",
+   "utc_start_date": "2026-12-21 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-21/",
+   "start_date": "2026-12-21 12:00:00",
+   "utc_start_date": "2026-12-21 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-21/",
+   "start_date": "2026-12-21 12:45:00",
+   "utc_start_date": "2026-12-21 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Nine Lessons &#038; Carols",
+   "url": "https://christchurchcathedral.ie/event/nine-lessons-carols/",
+   "start_date": "2026-12-21 18:00:00",
+   "utc_start_date": "2026-12-21 18:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Opening Hours for Visiting",
+   "url": "https://christchurchcathedral.ie/event/opening-hours-for-visiting-34/",
+   "start_date": "2026-12-22 00:00:00",
+   "utc_start_date": "2026-12-22 00:00:00",
+   "all_day": true,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Visit"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-22/",
+   "start_date": "2026-12-22 12:00:00",
+   "utc_start_date": "2026-12-22 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-22/",
+   "start_date": "2026-12-22 12:45:00",
+   "utc_start_date": "2026-12-22 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Choral Evensong (Tuesday)",
+   "url": "https://christchurchcathedral.ie/event/choral-evensong-tuesday/2026-12-22/",
+   "start_date": "2026-12-22 18:00:00",
+   "utc_start_date": "2026-12-22 18:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-23/",
+   "start_date": "2026-12-23 10:00:00",
+   "utc_start_date": "2026-12-23 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-23/",
+   "start_date": "2026-12-23 12:00:00",
+   "utc_start_date": "2026-12-23 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Midday Eucharist",
+   "url": "https://christchurchcathedral.ie/event/midday-eucharist-13-2-2/2026-12-23/",
+   "start_date": "2026-12-23 12:45:00",
+   "utc_start_date": "2026-12-23 12:45:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Opening hours for visiting",
+   "url": "https://christchurchcathedral.ie/event/opening-hours-for-visiting-29/",
+   "start_date": "2026-12-24 00:00:00",
+   "utc_start_date": "2026-12-24 00:00:00",
+   "all_day": true,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Visit"
+    }
+   ]
+  },
+  {
+   "title": "First Eucharist of the Nativity",
+   "url": "https://christchurchcathedral.ie/event/festal-eucharist-for-christmas-eve-4/",
+   "start_date": "2026-12-24 23:00:00",
+   "utc_start_date": "2026-12-24 23:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Closed for visiting",
+   "url": "https://christchurchcathedral.ie/event/closed-for-visiting-5/",
+   "start_date": "2026-12-25 00:00:00",
+   "utc_start_date": "2026-12-25 00:00:00",
+   "all_day": true,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Visit"
+    }
+   ]
+  },
+  {
+   "title": "Festal Eucharist for Christmas Day",
+   "url": "https://christchurchcathedral.ie/event/festal-eucharist-for-christmas-day/2026-12-25/",
+   "start_date": "2026-12-25 11:00:00",
+   "utc_start_date": "2026-12-25 11:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "Closed for worship &#038; visiting",
+   "url": "https://christchurchcathedral.ie/event/closed-for-worship-visiting/",
+   "start_date": "2026-12-26 00:00:00",
+   "utc_start_date": "2026-12-26 00:00:00",
+   "all_day": true,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Visit"
+    }
+   ]
+  },
+  {
+   "title": "Cathedral Choir Christmas break",
+   "url": "https://christchurchcathedral.ie/event/cathedral-choir-christmas-break/",
+   "start_date": "2026-12-26 00:00:00",
+   "utc_start_date": "2026-12-26 00:00:00",
+   "all_day": true,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    },
+    {
+     "name": "Music"
+    }
+   ]
+  },
+  {
+   "title": "The Cathedral Eucharist",
+   "url": "https://christchurchcathedral.ie/event/the-cathedral-eucharist-41/",
+   "start_date": "2026-12-27 11:00:00",
+   "utc_start_date": "2026-12-27 11:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Morning Prayer",
+   "url": "https://christchurchcathedral.ie/event/morning-prayer-16-2/2026-12-28/",
+   "start_date": "2026-12-28 10:00:00",
+   "utc_start_date": "2026-12-28 10:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  },
+  {
+   "title": "Peace Prayers",
+   "url": "https://christchurchcathedral.ie/event/peace-prayers-14-2/2026-12-28/",
+   "start_date": "2026-12-28 12:00:00",
+   "utc_start_date": "2026-12-28 12:00:00",
+   "all_day": false,
+   "cost": "",
+   "categories": [
+    {
+     "name": "Worship"
+    }
+   ]
+  }
+ ],
+ "next_rest_url": "https://christchurchcathedral.ie/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-12+00%3A00%3A00&end_date=2027-01-12+23%3A59%3A59&status=publish&page=2"
+}

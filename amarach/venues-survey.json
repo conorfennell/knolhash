@@ -1,0 +1,1510 @@
+[
+ {
+  "name": "Christ Church Cathedral",
+  "district": "D08",
+  "kind": "church",
+  "size": "small",
+  "url": "https://christchurchcathedral.ie",
+  "home_status": 200,
+  "final_url": "https://christchurchcathedral.ie/",
+  "events_url": "https://christchurchcathedral.ie/whats-on/?ical=1",
+  "events_status": 200,
+  "tribe_events": 5,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 28,
+   "text_chars": 36938,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 2
+  },
+  "tier": "A",
+  "score": 95,
+  "why": "WordPress The Events Calendar REST API"
+ },
+ {
+  "name": "Shamrock Rovers (Tallaght Stadium)",
+  "district": "D24",
+  "kind": "stadium",
+  "size": "mid",
+  "url": "https://www.shamrockrovers.ie",
+  "home_status": 200,
+  "final_url": "https://www.shamrockrovers.ie/",
+  "events_url": "https://www.shamrockrovers.ie/first-team-tickets/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 4,
+   "dates_in_text": 7,
+   "text_chars": 6219,
+   "tickets": {},
+   "platform": [
+    "shopify",
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "A",
+  "score": 90,
+  "why": "iCal feed"
+ },
+ {
+  "name": "The Academy",
+  "district": "D01",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://www.theacademydublin.com",
+  "home_status": 200,
+  "final_url": "https://www.theacademydublin.com/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 227,
+   "tickets": {
+    "ticketmaster": 88,
+    "dice": 1
+   },
+   "platform": [
+    "nextjs"
+   ],
+   "embedded_data_events": 103,
+   "img_posters": 0
+  },
+  "tier": "A",
+  "score": 85,
+  "why": "Next/Nuxt page data with 103 event dates"
+ },
+ {
+  "name": "3Olympia Theatre",
+  "district": "D02",
+  "kind": "music",
+  "size": "big",
+  "url": "https://www.3olympia.ie",
+  "home_status": 200,
+  "final_url": "https://www.3olympia.ie/",
+  "events_url": "https://www.3olympia.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 35,
+   "text_chars": 4027,
+   "tickets": {
+    "ticketmaster": 1
+   },
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 1
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "35 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "Bord Gáis Energy Theatre",
+  "district": "D02",
+  "kind": "theatre",
+  "size": "big",
+  "url": "https://www.bordgaisenergytheatre.ie",
+  "home_status": 200,
+  "final_url": "https://www.bordgaisenergytheatre.ie/",
+  "events_url": "https://www.bordgaisenergytheatre.ie/shows-listing/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 52,
+   "text_chars": 6575,
+   "tickets": {
+    "ticketmaster": 7
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 2
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "52 dates in server HTML, 7 ticket links"
+ },
+ {
+  "name": "Gaiety Theatre",
+  "district": "D02",
+  "kind": "theatre",
+  "size": "big",
+  "url": "https://www.gaietytheatre.ie",
+  "home_status": 200,
+  "final_url": "https://www.gaietytheatre.ie/",
+  "events_url": "https://www.gaietytheatre.ie/events/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 70,
+   "text_chars": 4440,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "70 dates in server HTML"
+ },
+ {
+  "name": "Helix",
+  "district": "D09",
+  "kind": "theatre",
+  "size": "big",
+  "url": "https://www.thehelix.ie",
+  "home_status": 200,
+  "final_url": "https://www.thehelix.ie/",
+  "events_url": "https://www.thehelix.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 169,
+   "text_chars": 12243,
+   "tickets": {},
+   "platform": [
+    "wix"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "169 dates in server HTML"
+ },
+ {
+  "name": "RDS",
+  "district": "D04",
+  "kind": "arena",
+  "size": "big",
+  "url": "https://www.rds.ie",
+  "home_status": 200,
+  "final_url": "https://www.rds.ie/",
+  "events_url": "https://www.rds.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 401,
+   "text_chars": 22480,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "401 dates in server HTML"
+ },
+ {
+  "name": "Vicar Street",
+  "district": "D08",
+  "kind": "music",
+  "size": "big",
+  "url": "https://www.vicarstreet.ie",
+  "home_status": 200,
+  "final_url": "https://www.vicarstreet.com/",
+  "events_url": "https://www.vicarstreet.com/all-shows-at-vicar-street.html",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 143,
+   "text_chars": 7869,
+   "tickets": {
+    "ticketmaster": 108
+   },
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 5
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "143 dates in server HTML, 108 ticket links"
+ },
+ {
+  "name": "Button Factory",
+  "district": "D02",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://www.buttonfactory.ie",
+  "home_status": 200,
+  "final_url": "https://buttonfactory.ie/",
+  "events_url": "https://buttonfactory.ie/shows",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 250,
+   "text_chars": 41126,
+   "tickets": {
+    "ticketmaster": 1,
+    "eventbrite": 1,
+    "universe": 1
+   },
+   "platform": [
+    "squarespace"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "250 dates in server HTML, 3 ticket links"
+ },
+ {
+  "name": "Light House Cinema",
+  "district": "D07",
+  "kind": "cinema",
+  "size": "mid",
+  "url": "https://www.lighthousecinema.ie",
+  "home_status": 200,
+  "final_url": "https://www.lighthousecinema.ie/",
+  "events_url": "https://www.lighthousecinema.ie/event-cinema",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 45,
+   "text_chars": 5164,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "45 dates in server HTML"
+ },
+ {
+  "name": "Mill Theatre Dundrum",
+  "district": "D16",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://www.milltheatre.ie",
+  "home_status": 200,
+  "final_url": "https://www.milltheatre.ie/",
+  "events_url": "https://www.milltheatre.ie/whats-on/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 30,
+   "text_chars": 5681,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "30 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "The Grand Social",
+  "district": "D01",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://www.thegrandsocial.ie",
+  "home_status": 200,
+  "final_url": "https://www.thegrandsocial.ie/",
+  "events_url": "https://www.thegrandsocial.ie/all-events",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 50,
+   "text_chars": 6566,
+   "tickets": {
+    "ticketmaster": 1,
+    "eventbrite": 2
+   },
+   "platform": [
+    "wix"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 2
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "50 dates in server HTML, 3 ticket links"
+ },
+ {
+  "name": "The Workman's Club",
+  "district": "D02",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://theworkmansclub.com",
+  "home_status": 200,
+  "final_url": "https://theworkmansclub.com/",
+  "events_url": "https://theworkmansclub.com/events/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 72,
+   "text_chars": 4185,
+   "tickets": {
+    "ticketmaster": 8,
+    "eventbrite": 2,
+    "universe": 1,
+    "fatsoma": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 1
+  },
+  "tier": "B",
+  "score": 90,
+  "why": "72 dates in server HTML, 12 ticket links"
+ },
+ {
+  "name": "Laughter Lounge",
+  "district": "D01",
+  "kind": "comedy",
+  "size": "mid",
+  "url": "https://www.laughterlounge.com",
+  "home_status": 200,
+  "final_url": "https://laughterlounge.com/",
+  "events_url": "https://laughterlounge.com/collections/december-xmas-tickets",
+  "events_status": 429,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 20,
+   "text_chars": 24598,
+   "tickets": {},
+   "platform": [
+    "shopify"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 80,
+  "why": "20 dates in server HTML"
+ },
+ {
+  "name": "Aviva Stadium",
+  "district": "D04",
+  "kind": "stadium",
+  "size": "big",
+  "url": "https://www.avivastadium.ie",
+  "home_status": 200,
+  "final_url": "https://www.avivastadium.ie/",
+  "events_url": "https://www.avivastadium.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 16,
+   "text_chars": 2089,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 76,
+  "why": "16 dates in server HTML"
+ },
+ {
+  "name": "Draíocht",
+  "district": "D15",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://www.draiocht.ie",
+  "home_status": 200,
+  "final_url": "https://www.draiocht.ie/",
+  "events_url": "https://www.draiocht.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 16,
+   "text_chars": 4501,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 76,
+  "why": "16 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "National Concert Hall",
+  "district": "D02",
+  "kind": "music",
+  "size": "big",
+  "url": "https://www.nch.ie",
+  "home_status": 200,
+  "final_url": "https://www.nch.ie/",
+  "events_url": "https://www.nch.ie/calendar/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 15,
+   "text_chars": 5427,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 1
+  },
+  "tier": "B",
+  "score": 75,
+  "why": "15 dates in server HTML"
+ },
+ {
+  "name": "Abbey Theatre",
+  "district": "D01",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://www.abbeytheatre.ie",
+  "home_status": 200,
+  "final_url": "https://www.abbeytheatre.ie/",
+  "events_url": "https://www.abbeytheatre.ie/whats-on/?filter=all",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 15,
+   "text_chars": 4152,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 75,
+  "why": "15 dates in server HTML"
+ },
+ {
+  "name": "St Patrick's Cathedral",
+  "district": "D08",
+  "kind": "church",
+  "size": "small",
+  "url": "https://www.stpatrickscathedral.ie",
+  "home_status": 200,
+  "final_url": "https://www.stpatrickscathedral.ie/",
+  "events_url": "https://www.stpatrickscathedral.ie/events",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 15,
+   "text_chars": 4169,
+   "tickets": {
+    "tickets.ie": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 75,
+  "why": "15 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "Croke Park",
+  "district": "D03",
+  "kind": "stadium",
+  "size": "big",
+  "url": "https://crokepark.ie",
+  "home_status": 200,
+  "final_url": "https://crokepark.ie/",
+  "events_url": "https://crokepark.ie/meetings-events",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 14,
+   "text_chars": 6644,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 74,
+  "why": "14 dates in server HTML"
+ },
+ {
+  "name": "Smock Alley Theatre",
+  "district": "D08",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://smockalley.com",
+  "home_status": 200,
+  "final_url": "https://smockalley.com/",
+  "events_url": "https://smockalley.com/whats-on/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 14,
+   "text_chars": 9060,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 74,
+  "why": "14 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "Gate Theatre",
+  "district": "D01",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://www.gatetheatre.ie",
+  "home_status": 200,
+  "final_url": "https://gatetheatre.ie/",
+  "events_url": "https://gatetheatre.ie/whats-on/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 13,
+   "text_chars": 3562,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 73,
+  "why": "13 dates in server HTML"
+ },
+ {
+  "name": "IMMA",
+  "district": "D08",
+  "kind": "museum",
+  "size": "mid",
+  "url": "https://imma.ie",
+  "home_status": 200,
+  "final_url": "https://imma.ie/",
+  "events_url": "https://imma.ie/whats-on/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 12,
+   "text_chars": 11206,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 72,
+  "why": "12 dates in server HTML"
+ },
+ {
+  "name": "National Gallery of Ireland",
+  "district": "D02",
+  "kind": "museum",
+  "size": "mid",
+  "url": "https://www.nationalgallery.ie",
+  "home_status": 200,
+  "final_url": "https://www.nationalgallery.ie/",
+  "events_url": "https://www.nationalgallery.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 12,
+   "text_chars": 4678,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [
+    "drupal"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 72,
+  "why": "12 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "The Ark",
+  "district": "D02",
+  "kind": "theatre",
+  "size": "small",
+  "url": "https://ark.ie",
+  "home_status": 200,
+  "final_url": "https://ark.ie/",
+  "events_url": "https://ark.ie/events",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 12,
+   "text_chars": 3580,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 2
+  },
+  "tier": "B",
+  "score": 72,
+  "why": "12 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "The Sugar Club",
+  "district": "D02",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://thesugarclub.com",
+  "home_status": 200,
+  "final_url": "https://thesugarclub.com/",
+  "events_url": "https://thesugarclub.com/tickets/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 11,
+   "text_chars": 5316,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 71,
+  "why": "11 dates in server HTML"
+ },
+ {
+  "name": "Irish Film Institute",
+  "district": "D02",
+  "kind": "cinema",
+  "size": "mid",
+  "url": "https://ifi.ie",
+  "home_status": 200,
+  "final_url": "https://ifi.ie/",
+  "events_url": "https://ifi.ie/whats-on",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 10,
+   "text_chars": 11379,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 70,
+  "why": "10 dates in server HTML"
+ },
+ {
+  "name": "MoLI",
+  "district": "D02",
+  "kind": "museum",
+  "size": "mid",
+  "url": "https://moli.ie",
+  "home_status": 200,
+  "final_url": "https://moli.ie/",
+  "events_url": "https://moli.ie/events",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 10,
+   "text_chars": 5591,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 70,
+  "why": "10 dates in server HTML"
+ },
+ {
+  "name": "Project Arts Centre",
+  "district": "D02",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://projectartscentre.ie",
+  "home_status": 200,
+  "final_url": "https://projectartscentre.ie/",
+  "events_url": "https://projectartscentre.ie/events/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 10,
+   "text_chars": 6074,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 6
+  },
+  "tier": "B",
+  "score": 70,
+  "why": "10 dates in server HTML"
+ },
+ {
+  "name": "St Patrick's Athletic (Richmond Park)",
+  "district": "D08",
+  "kind": "stadium",
+  "size": "mid",
+  "url": "https://stpatsfc.com",
+  "home_status": 200,
+  "final_url": "https://stpatsfc.com/",
+  "events_url": "https://stpatsfc.com/fixtures.php",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 10,
+   "text_chars": 5024,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 70,
+  "why": "10 dates in server HTML"
+ },
+ {
+  "name": "Dublin Castle",
+  "district": "D02",
+  "kind": "heritage",
+  "size": "mid",
+  "url": "https://www.dublincastle.ie",
+  "home_status": 200,
+  "final_url": "https://www.dublincastle.ie/",
+  "events_url": "https://www.dublincastle.ie/events-calendar/",
+  "events_status": 404,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 8,
+   "text_chars": 4327,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 68,
+  "why": "8 dates in server HTML"
+ },
+ {
+  "name": "Whelan's",
+  "district": "D02",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://www.whelanslive.com",
+  "home_status": 200,
+  "final_url": "https://www.whelanslive.com/",
+  "events_url": "https://www.whelanslive.com/events/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 8,
+   "text_chars": 9264,
+   "tickets": {
+    "eventbrite": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 5
+  },
+  "tier": "B",
+  "score": 68,
+  "why": "8 dates in server HTML, 1 ticket links"
+ },
+ {
+  "name": "National Stadium",
+  "district": "D08",
+  "kind": "arena",
+  "size": "big",
+  "url": "https://www.thenationalstadium.ie",
+  "home_status": 200,
+  "final_url": "https://www.thenationalstadium.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 5,
+   "text_chars": 814,
+   "tickets": {
+    "ticketmaster": 13
+   },
+   "platform": [
+    "wix"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "B",
+  "score": 65,
+  "why": "5 dates in server HTML, 13 ticket links"
+ },
+ {
+  "name": "Convention Centre Dublin",
+  "district": "D01",
+  "kind": "conference",
+  "size": "big",
+  "url": "https://www.theccd.ie",
+  "home_status": 200,
+  "final_url": "https://www.theccd.ie/",
+  "events_url": "https://www.theccd.ie/?s=Event+types",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 4927,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 40,
+  "why": "events page exists but its HTML has almost no dates: loaded by JS, needs its JSON API or a headless browser"
+ },
+ {
+  "name": "axis Ballymun",
+  "district": "D09",
+  "kind": "arts_centre",
+  "size": "mid",
+  "url": "https://axis-ballymun.ie",
+  "home_status": 200,
+  "final_url": "https://axis-ballymun.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 18,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 35,
+  "why": "little server-rendered content: JS app, needs its API or a headless browser"
+ },
+ {
+  "name": "Bewley's Café Theatre",
+  "district": "D02",
+  "kind": "theatre",
+  "size": "small",
+  "url": "https://bewleyscafetheatre.com",
+  "home_status": 200,
+  "final_url": "https://www.bewleyscafetheatre.com/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 3,
+   "text_chars": 1160,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [
+    "wix"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 35,
+  "why": "little server-rendered content: JS app, needs its API or a headless browser"
+ },
+ {
+  "name": "Fibber Magee's",
+  "district": "D01",
+  "kind": "music",
+  "size": "small",
+  "url": "https://www.fibbermagees.ie",
+  "home_status": 200,
+  "final_url": "https://www.fibbermagees.ie/",
+  "events_url": "https://www.fibbermagees.ie/events",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 5,
+   "text_chars": 1338,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 35,
+  "why": "little server-rendered content: JS app, needs its API or a headless browser"
+ },
+ {
+  "name": "Lost Lane",
+  "district": "D02",
+  "kind": "music",
+  "size": "small",
+  "url": "https://www.lostlane.ie",
+  "home_status": 200,
+  "final_url": "https://lostlane.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 1110,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 35,
+  "why": "little server-rendered content: JS app, needs its API or a headless browser"
+ },
+ {
+  "name": "Pepper Canister Church",
+  "district": "D02",
+  "kind": "church",
+  "size": "small",
+  "url": "https://www.peppercanister.ie",
+  "home_status": 200,
+  "final_url": "https://www.peppercanister.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 19,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 35,
+  "why": "little server-rendered content: JS app, needs its API or a headless browser"
+ },
+ {
+  "name": "Chester Beatty",
+  "district": "D02",
+  "kind": "museum",
+  "size": "mid",
+  "url": "https://chesterbeatty.ie",
+  "home_status": 200,
+  "final_url": "https://chesterbeatty.ie/",
+  "events_url": "https://chesterbeatty.ie/whats-on/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 4,
+   "text_chars": 5176,
+   "tickets": {
+    "ticketsolve": 1
+   },
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 30,
+  "why": "only 4 dates in HTML: likely JS-loaded or prose"
+ },
+ {
+  "name": "Opium",
+  "district": "D02",
+  "kind": "music",
+  "size": "mid",
+  "url": "https://www.opium.ie",
+  "home_status": 200,
+  "final_url": "https://opium.ie/",
+  "events_url": "https://opium.ie/dublin-gigs-blog/",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 2,
+   "text_chars": 4063,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 3
+  },
+  "tier": "C",
+  "score": 30,
+  "why": "only 2 dates in HTML: likely JS-loaded or prose"
+ },
+ {
+  "name": "Islamic Foundation of Ireland",
+  "district": "D08",
+  "kind": "mosque",
+  "size": "small",
+  "url": "https://islamicfoundation.ie",
+  "home_status": 200,
+  "final_url": "https://islamicfoundation.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 7,
+   "text_chars": 4199,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 30,
+  "why": "only 7 dates in HTML: likely JS-loaded or prose"
+ },
+ {
+  "name": "St Agnes' Parish Crumlin",
+  "district": "D12",
+  "kind": "church",
+  "size": "small",
+  "url": "https://www.crumlinparish.ie/home-page-tabs/mass-times/",
+  "home_status": 200,
+  "final_url": "https://www.crumlinparish.ie/home-page-tabs/mass-times/",
+  "events_url": "https://www.crumlinparish.ie/home-page-tabs/mass-times/",
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 3,
+   "text_chars": 3271,
+   "tickets": {},
+   "platform": [
+    "wordpress"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "C",
+  "score": 30,
+  "why": "only 3 dates in HTML: likely JS-loaded or prose"
+ },
+ {
+  "name": "The Cobblestone",
+  "district": "D07",
+  "kind": "music",
+  "size": "small",
+  "url": "https://www.cobblestonepub.ie",
+  "home_status": 200,
+  "final_url": "https://www.cobblestonepub.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 7,
+   "text_chars": 9485,
+   "tickets": {},
+   "platform": [
+    "squarespace"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 6
+  },
+  "tier": "C",
+  "score": 30,
+  "why": "only 7 dates in HTML: likely JS-loaded or prose"
+ },
+ {
+  "name": "3Arena",
+  "district": "D01",
+  "kind": "arena",
+  "size": "big",
+  "url": "https://3arena.ie",
+  "home_status": 200,
+  "final_url": "https://3arena.ie/",
+  "events_url": "https://3arena.ie/events?sort=upcoming&type=all",
+  "events_status": 200,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 2263,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 9
+  },
+  "tier": "D",
+  "score": 20,
+  "why": "event info in poster images"
+ },
+ {
+  "name": "Transport Club Crumlin",
+  "district": "D12",
+  "kind": "social_club",
+  "size": "small",
+  "url": "https://www.transportclubcrumlin.com",
+  "home_status": 200,
+  "final_url": "https://www.transportclubcrumlin.com/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 1713,
+   "tickets": {},
+   "platform": [
+    "wix"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 3
+  },
+  "tier": "D",
+  "score": 20,
+  "why": "event info in poster images"
+ },
+ {
+  "name": "Leopardstown Racecourse",
+  "district": "D18",
+  "kind": "sport",
+  "size": "big",
+  "url": "https://www.leopardstown.com",
+  "home_status": 200,
+  "final_url": "https://www.leopardstown.com/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 1,
+   "text_chars": 2774,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "D",
+  "score": 15,
+  "why": "no machine-readable events found: prose or images, needs LLM or manual"
+ },
+ {
+  "name": "Bohemians (Dalymount Park)",
+  "district": "D07",
+  "kind": "stadium",
+  "size": "mid",
+  "url": "https://www.bohemians.ie",
+  "home_status": 0,
+  "final_url": "https://www.bohemians.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 0,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 0)"
+ },
+ {
+  "name": "Civic Theatre Tallaght",
+  "district": "D24",
+  "kind": "theatre",
+  "size": "mid",
+  "url": "https://www.civictheatre.ie",
+  "home_status": 0,
+  "final_url": "https://www.civictheatre.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 0,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 0)"
+ },
+ {
+  "name": "EPIC The Irish Emigration Museum",
+  "district": "D01",
+  "kind": "museum",
+  "size": "mid",
+  "url": "https://epicchq.com",
+  "home_status": 0,
+  "final_url": "https://epicchq.com/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 0,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 0)"
+ },
+ {
+  "name": "Hugh Lane Gallery",
+  "district": "D01",
+  "kind": "museum",
+  "size": "mid",
+  "url": "https://www.hughlane.ie",
+  "home_status": 403,
+  "final_url": "https://www.hughlane.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 18,
+   "tickets": {},
+   "platform": [
+    "cloudflare-challenge"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 403)"
+ },
+ {
+  "name": "Shelbourne FC (Tolka Park)",
+  "district": "D09",
+  "kind": "stadium",
+  "size": "mid",
+  "url": "https://shelbournefc.ie",
+  "home_status": 0,
+  "final_url": "https://shelbournefc.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 0,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 0)"
+ },
+ {
+  "name": "Bello Bar",
+  "district": "D08",
+  "kind": "music",
+  "size": "small",
+  "url": "https://www.bellobar.ie",
+  "home_status": 0,
+  "final_url": "https://www.bellobar.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 0,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 0)"
+ },
+ {
+  "name": "Islamic Cultural Centre Clonskeagh",
+  "district": "D14",
+  "kind": "mosque",
+  "size": "small",
+  "url": "https://www.iccireland.ie",
+  "home_status": 0,
+  "final_url": "https://www.iccireland.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 0,
+   "tickets": {},
+   "platform": [],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 0)"
+ },
+ {
+  "name": "The Complex",
+  "district": "D07",
+  "kind": "arts_centre",
+  "size": "small",
+  "url": "https://thecomplex.ie",
+  "home_status": 404,
+  "final_url": "https://thecomplex.ie/",
+  "events_url": null,
+  "events_status": null,
+  "tribe_events": 0,
+  "signals": {
+   "jsonld_events": 0,
+   "ical": 0,
+   "dates_in_text": 0,
+   "text_chars": 35,
+   "tickets": {},
+   "platform": [
+    "wix"
+   ],
+   "embedded_data_events": 0,
+   "img_posters": 0
+  },
+  "tier": "E",
+  "score": 0,
+  "why": "home page fetch failed (HTTP 404)"
+ }
+]

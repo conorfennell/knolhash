@@ -121,6 +121,7 @@ func DefaultSources() []Source {
 		NewIndex(),
 		NewRHA(),
 		NewDouglasHyde(),
+		NewLeinster(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

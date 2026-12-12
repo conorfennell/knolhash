@@ -753,3 +753,32 @@ func TestDouglasHyde(t *testing.T) {
 		t.Errorf("want 2 exhibitions + 2 talks, got %d: %v", len(evs), got)
 	}
 }
+
+func TestLeinster(t *testing.T) {
+	s := NewLeinster()
+	fx, err := s.parseList(read(t, "leinster-fixtures.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(fx) != 9 {
+		t.Errorf("want 9 home fixtures, got %d", len(fx))
+	}
+	f := fx[0]
+	if f.ev.Title != "Leinster Rugby v Sale Sharks" || f.ev.Start.Format("2006-01-02 15:04") != "2026-12-12 17:30" || f.ev.Subtitle != "Champions Cup" {
+		t.Errorf("first: %+v", f.ev)
+	}
+	if fx[1].ev.Title != "Leinster Rugby v Glasgow Warriors" {
+		t.Errorf("second: %q", fx[1].ev.Title)
+	}
+	e, ok := s.placed(f.ev, read(t, "leinster-match.html"))
+	if !ok || e.Venue.Slug != "leinster-rugby" {
+		t.Errorf("Laya Arena game: %+v %v", e.Venue, ok)
+	}
+	e, ok = s.placed(f.ev, []byte(`venue_vocab":[{"entityId":"9","label":"Aviva Stadium"}]`))
+	if !ok || e.Venue.Slug != "aviva-stadium" {
+		t.Errorf("Aviva game: %+v %v", e.Venue, ok)
+	}
+	if _, ok := s.placed(f.ev, []byte(`venue_vocab":[{"entityId":"9","label":"Energia Park"}]`)); ok {
+		t.Error("Energia Park game kept")
+	}
+}

@@ -118,7 +118,12 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   from 2018). 3Arena: its `/search/events` JSON (`limit=200`), with show-type filters giving categories.
   NCH: server-rendered month calendar pages. Opium: admin-ajax month lists. Fibber Magee's: the events
   page's own search form, 5 days per request. Sound House: homepage links + each event page (its
-  events ajax answers 403). Laughter Lounge via `ShopifyShows` (`shopify.go`: Shopify's public
+  events ajax answers 403). Leinster Rugby (`leinster.go`): home fixtures from the men's list, ground from each
+  match page's `venue_vocab`; Laya Arena (RDS Arena) games stay under the `leinster-rugby` row, Aviva/
+  Croke games are filed under those venues (a source may emit events for other directory venues; the
+  web layer groups by `e.Venue.Slug`). 3Olympia categories come from its own filter endpoint
+  (`search/events/P0?announced=&category=N`). Vicar Street publishes no categories at all, so its
+  comedians fall into music: a known gap. Laughter Lounge via `ShopifyShows` (`shopify.go`: Shopify's public
   `/products.json`, one product per show date, date in the title; its HTML pages answer 429). IFI
   (`ifi.go`): one `/whats-on?date=` page per day, 7 days, each screening an event (repeats fold). The Helix via `WixRepeater` (`wix.go`: reads a Wix repeater from the page's
   `wix-warmup-data` JSON, finding fields by content, never by generated component ids;

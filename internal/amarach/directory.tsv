@@ -39,21 +39,21 @@ islamic-foundation	Islamic Foundation of Ireland	D08	mosque	small	B	53.33087	-6.
 convention-centre	Convention Centre Dublin	D01	conference	big	C	53.34790	-6.23960	https://www.theccd.ie/?s=Event+types	no events page found automatically: mostly conferences, check by hand
 3arena	3Arena	D01	arena	big	A	53.34750	-6.22861	https://3arena.ie/events?sort=upcoming&type=all	search/events JSON (limit=200); show-type filters give categories
 axis-ballymun	axis Ballymun	D09	arts_centre	mid	A	53.39582	-6.26294	https://axisballymun.ticketsolve.com/	Ticketsolve feed (axisballymun)
-chester-beatty	Chester Beatty	D02	museum	mid	C	53.34220	-6.26745	https://chesterbeatty.ie/whats-on/	only 4 dates in HTML: likely JS-loaded or prose
+chester-beatty	Chester Beatty	D02	museum	mid	D	53.34220	-6.26745	https://chesterbeatty.ie/whats-on/	closed to the public 15 Jun to end Dec 2026; recheck Jan 2027 (box office cbl.ticketsolve.com timed out)
 opium	Opium	D02	music	mid	A	53.33665	-6.26600	https://opium.ie/events/	admin-ajax opiumAjaxEventShortcode, one month per request
 bewleys-cafe-theatre	Bewley's Café Theatre	D02	theatre	small	A	53.34169	-6.26036	https://bewleyscafetheatre.com	Ticketsolve feed (bewleyscafetheatre)
 fibber-magees	Fibber Magee's	D01	music	small	B	53.35284	-6.26050	https://fibbermagees.ie/events	events page search form, 5 days per request; nightly Late Session skipped; pin checked on tiles (label beside the Gate Hotel)
-lost-lane	Lost Lane	D02	music	small	C	53.341	-6.2605	https://www.lostlane.ie	little server-rendered content: JS app, needs its API or a headless browser
-pepper-canister	Pepper Canister Church	D02	church	small	C	53.33683	-6.24376	https://www.peppercanister.ie	near-empty HTML: JS app or redirect, check by hand
-leopardstown	Leopardstown Racecourse	D18	sport	big	D	53.26583	-6.18917	https://www.leopardstown.com	no machine-readable events found: prose or images, needs LLM or manual
+lost-lane	Lost Lane	D02	music	small	E	53.341	-6.2605	https://www.lostlane.ie	site not updated since 2022; listings only on Eventbrite search (no keyless feed)
+pepper-canister	Pepper Canister Church	D02	church	small	E	53.33683	-6.24376	https://www.peppercanister.ie	site did not answer (Dec 2026)
+leopardstown	Leopardstown Racecourse	D18	sport	big	B	53.26583	-6.18917	https://www.leopardstown.com/upcoming-meetings	upcoming-meetings cards (festivals only; full fixture list is a PDF)
 st-agnes-crumlin	St Agnes' Parish Crumlin	D12	church	small	D	53.31883	-6.31587	https://www.crumlinparish.ie/home-page-tabs/mass-times/	mass times written as prose plus dated exceptions
 cobblestone	The Cobblestone	D07	music	small	D	53.34986	-6.27782	https://www.cobblestonepub.ie	nightly trad sessions: a recurring schedule, little dated content
 transport-club-crumlin	Transport Club Crumlin	D12	social_club	small	D	53.32589	-6.29040	https://www.transportclubcrumlin.com	dates only in poster images (still showing October); opening hours in text
-dalymount-park	Dalymount Park	D07	stadium	mid	E	53.36208	-6.27494	https://www.bohemians.ie	rejected our fetch: check by hand
+dalymount-park	Dalymount Park	D07	stadium	mid	D	53.36208	-6.27494	https://www.bohemians.ie	off-season (Dec 2026): 2027 fixtures not published yet; recheck Feb 2027 (Bohemians: /fixtures/ WordPress posts)
 civic-theatre	Civic Theatre Tallaght	D24	theatre	mid	A	53.28846	-6.37213	https://www.civictheatre.ie	Ticketsolve feed (civictheatre)
 epic	EPIC The Irish Emigration Museum	D01	museum	mid	E	53.34880	-6.24787	https://epicchq.com	rejected our fetch: check by hand
 hugh-lane	Hugh Lane Gallery	D01	museum	mid	E	53.35437	-6.26483	https://www.hughlane.ie	HTTP 403 bot protection
-tolka-park	Tolka Park	D09	stadium	mid	E	53.36750	-6.25194	https://shelbournefc.ie	rejected our fetch: check by hand
+tolka-park	Tolka Park	D09	stadium	mid	D	53.36750	-6.25194	https://shelbournefc.ie	off-season (Dec 2026): 2027 fixtures not published yet; recheck Feb 2027
 bello-bar	Bello Bar	D08	music	small	E	53.33070	-6.26555	https://www.bellobar.ie	domain does not resolve: real URL needed
 icc-clonskeagh	Islamic Cultural Centre Clonskeagh	D14	mosque	small	E	53.30455	-6.23372	https://www.iccireland.ie	timed out: check by hand
 the-complex	The Complex	D07	arts_centre	small	E	53.3492	-6.274	https://thecomplex.ie	404 at guessed URL: real URL needed

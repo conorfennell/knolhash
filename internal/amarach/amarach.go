@@ -114,6 +114,7 @@ func DefaultSources() []Source {
 		NewOpium(),
 		NewSoundHouse(),
 		NewFibbers(),
+		NewLeopardstown(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

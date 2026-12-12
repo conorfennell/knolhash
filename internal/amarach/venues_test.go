@@ -676,3 +676,17 @@ func TestFibbers(t *testing.T) {
 		t.Errorf("Dr Sketchy missing")
 	}
 }
+
+func TestLeopardstown(t *testing.T) {
+	evs, err := NewLeopardstown().(*cardSource).parseBody(read(t, "leopardstown.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) != 1 {
+		t.Fatalf("want only the Christmas Festival (the rest are past), got %+v", evs)
+	}
+	e := evs[0]
+	if e.Title != "Christmas Festival" || e.Start.Format("2006-01-02") != "2026-12-26" || e.Until.Format("2006-01-02") != "2026-12-29" || e.URL != "https://www.leopardstown.com/christmas-festival" {
+		t.Errorf("got %+v", e)
+	}
+}

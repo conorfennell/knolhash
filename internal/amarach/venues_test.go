@@ -733,3 +733,23 @@ func TestRHA(t *testing.T) {
 		t.Errorf("want the 5 exhibitions still running, got %d", len(evs))
 	}
 }
+
+func TestDouglasHyde(t *testing.T) {
+	evs, err := NewDouglasHyde().(*cardSource).parseBody(read(t, "douglashyde.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]Event{}
+	for _, e := range evs {
+		got[e.Title+" / "+e.Subtitle] = e
+	}
+	if e, ok := got["Edith Karlson / In Conversation with Georgina Jackson"]; !ok || e.Start.Format("2006-01-02 15:04") != "2027-02-04 18:30" || e.Category != "Talk" {
+		t.Errorf("talk: %+v %v", e, ok)
+	}
+	if e, ok := got["Edith Karlson / Well, well, well"]; !ok || e.Until.Format("2006-01-02") != "2027-02-14" || !e.AllDay {
+		t.Errorf("exhibition: %+v %v", e, ok)
+	}
+	if len(evs) != 4 {
+		t.Errorf("want 2 exhibitions + 2 talks, got %d: %v", len(evs), got)
+	}
+}

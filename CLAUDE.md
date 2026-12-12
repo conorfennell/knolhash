@@ -156,10 +156,13 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   Transport Club: opening hours and "coming soon" notes (its gigs are only in poster
   images, which need an LLM: not done).
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
-- Look: editorial "what's on" listings. Serif (system Iowan/Palatino/Georgia) for the wordmark,
-  day headings and titles; system sans for UI. Electric blue `--blue #2433ff` masthead with a
-  violet/pink glow, hot pink `--pop` only for "New". All colours are CSS variables in
-  `amarach_top` (map pins read `--g-*` too). Light only: the user does not want dark mode.
+- Look (researched against Barbican, Sydney Opera House, Luma, Shotgun): a flat electric-blue
+  top bar (`--blue #2433ff`) with the lowercase wordmark and sections; a big two-tone page
+  headline on white that says what you're looking at ("What's on in Dublin / this weekend")
+  plus a live line; Archivo (self-hosted variable font, `static/fonts/archivo.woff2`, OFL) for
+  display type, system sans for UI. Hot pink `--pop` only for "New" and the live dot. All
+  colours are CSS variables in `amarach_top` (map pins read `--g-*`). No gradients. Light
+  only: the user does not want dark mode.
 - Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
   `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.
 - Fetch with one honest User-Agent (`amarach.UserAgent`); never rotate identities to

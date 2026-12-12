@@ -9,14 +9,17 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232433ff'/><text x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' font-weight='700' fill='white'>á</text></svg>">
 <link rel="alternate" type="application/atom+xml" title="Amárach daily: new events" href="/amarach/daily.xml">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Archivo"; src: url(/static/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
   :root {
     --bg: #fbfbfe; --surface: #ffffff; --sunk: #f1f2fa; --ink: #0d0f2b; --ink-2: #363a5c; --muted: #6b6f8e;
     --line: #e6e8f2; --line-2: #cfd3e6;
-    --blue: #2433ff; --blue-soft: #eceeff; --mast: #2433ff; --mast-2: #6a3dff; --pop: #ff2e7e; --pop-soft: #ffe8f1;
+    --blue: #2433ff; --blue-soft: #eceeff; --pop: #ff2e7e; --pop-soft: #ffe8f1;
     --red: #c3262e; --red-soft: #fdeced; --green: #1a7f3c;
     --g-music: #e0561b; --g-stage: #c92a6a; --g-faith: #7048e8; --g-sport: #2b8a3e; --g-culture: #1c7ed6;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --display: "Archivo", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: var(--display); /* headings everywhere use the display face */
     --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     /* older names, still used by page-specific styles */
     --paper: var(--bg); --card: var(--surface); --accent: var(--blue);
@@ -31,28 +34,41 @@
   .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1.15rem; }
   .wrap.wide { max-width: 80rem; }
 
-  /* masthead */
-  header.mast { color: #fff; padding: 1.5rem 0 0; position: relative; overflow: hidden;
-    background:
-      radial-gradient(65% 130% at 95% 0%, rgba(255,46,126,0.75) 0%, rgba(255,46,126,0) 62%),
-      radial-gradient(70% 140% at 70% 100%, var(--mast-2) 0%, rgba(106,61,255,0) 65%),
-      linear-gradient(135deg, #1a1fd6 0%, var(--mast) 45%, #3a2bff 100%); }
-  header.mast::after { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: rgba(255,255,255,0.14); }
-  .mast-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .brand { font-family: var(--serif); font-size: clamp(2.3rem, 7vw, 3.1rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1;
-           text-decoration: none; color: #fff; }
-  .dateline { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
-  .dek { margin: 0.55rem 0 0; max-width: 34rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; color: rgba(255,255,255,0.86); }
-  nav.tabs { display: flex; gap: 1.4rem; margin-top: 1.15rem; overflow-x: auto; scrollbar-width: none; }
+  /* top bar: flat brand colour, logo + sections (Barbican / Sydney Opera House pattern) */
+  header.bar { background: var(--blue); color: #fff; position: relative; z-index: 5; }
+  header.bar .wrap { display: flex; align-items: center; gap: 0.5rem 2rem; min-height: 3.6rem; flex-wrap: wrap; }
+  .brand { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 1.5rem; letter-spacing: -0.035em; line-height: 1;
+           text-decoration: none; color: #fff; padding: 0.15rem 0; }
+  nav.tabs { display: flex; gap: 1.5rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; align-self: stretch; }
   nav.tabs::-webkit-scrollbar { display: none; }
-  nav.tabs a { position: relative; font-size: 0.86rem; font-weight: 600; text-decoration: none; padding: 0.15rem 0 0.8rem;
-               color: rgba(255,255,255,0.66); white-space: nowrap; transition: color 0.15s; }
-  nav.tabs a:hover { color: #fff; }
-  nav.tabs a.on { color: #fff; }
-  nav.tabs a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #fff; z-index: 1; }
+  nav.tabs a { position: relative; display: flex; align-items: center; font-size: 0.9rem; font-weight: 600; text-decoration: none;
+               color: rgba(255,255,255,0.78); white-space: nowrap; transition: color 0.15s; }
+  nav.tabs a:hover, nav.tabs a.on { color: #fff; }
+  nav.tabs a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #fff; }
+  @media (max-width: 40rem) {
+    header.bar .wrap { padding-top: 0.75rem; }
+    nav.tabs { margin-left: 0; width: 100%; gap: 1.3rem; }
+    nav.tabs a { padding: 0.55rem 0 0.8rem; }
+  }
+
+  /* page headline: says what you're looking at, plus a live fact (Luma / Shotgun pattern) */
+  .hero { padding: 2.2rem 0 0.2rem; }
+  .hero h1 { margin: 0; font-family: var(--display); font-stretch: 112%; font-weight: 850; font-size: clamp(2.3rem, 7.4vw, 4.3rem);
+             line-height: 0.95; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+  .hero h1 em { display: block; font-style: normal; color: var(--blue); }
+  .hero .live { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0; margin: 1rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+  .hero .live > span + span::before { content: "·"; margin: 0 0.5rem; color: var(--line-2); }
+  .hero .live b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .pulse { position: relative; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pop); margin-right: 0.55rem; flex: none; }
+  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--pop); animation: pulse 1.8s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(3); opacity: 0; } }
+  .hero .dek { margin: 0.9rem 0 0; max-width: 36rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 40rem) { .hero { padding-top: 1.6rem; } .hero h1 { font-size: 2.35rem; font-stretch: 105%; letter-spacing: -0.03em; } }
+  .hero.compact { padding-top: 1.5rem; }
+  .hero.compact h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
 
   /* filters */
-  .filters { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .filters { margin-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .chips { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding: 0.05rem 0.05rem 0.15rem; }
   .chips::-webkit-scrollbar { display: none; }
   .chips a { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 550; text-decoration: none; padding: 0.36rem 0.8rem;
@@ -102,7 +118,7 @@
              border-radius: 0.6rem; color: var(--ink); border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
   .strip a:hover { background: var(--surface); border-color: var(--line-2); }
   .strip a small { font-size: 0.62rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .strip a b { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: lining-nums; }
+  .strip a b { font-family: var(--display); font-stretch: 110%; font-size: 1.25rem; font-weight: 800; line-height: 1.05; font-variant-numeric: lining-nums; }
   .strip a span { font-size: 0.64rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .strip a.we small { color: var(--blue); }
   .strip a.now { background: var(--blue-soft); }
@@ -114,7 +130,7 @@
             background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
             border-bottom: 1.5px solid var(--ink); }
   .has-strip .day h2 { top: 4.15rem; }
-  .day h2 .dl { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+  .day h2 .dl { font-family: var(--display); font-stretch: 115%; font-size: 1.6rem; font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; }
   .day h2 .dd { font-size: 0.7rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
   .day h2 .dc { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .day.soon h2 .dl { color: var(--blue); }
@@ -127,12 +143,12 @@
 
   /* event rows */
   .ev { display: grid; grid-template-columns: 3.9rem 1fr; gap: 0.9rem; padding: 0.95rem 0 1rem; border-bottom: 1px solid var(--line); }
-  .ev time { font-size: 0.95rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; padding-top: 0.2rem; color: var(--ink); }
+  .ev time { font-family: var(--display); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; padding-top: 0.2rem; color: var(--ink); }
   .ev time.allday { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 0.38rem; }
-  .title { display: inline; font-family: var(--serif); font-weight: 700; font-size: 1.18rem; line-height: 1.25; letter-spacing: -0.005em;
+  .title { display: inline; font-family: var(--display); font-weight: 700; font-size: 1.14rem; line-height: 1.25; letter-spacing: -0.012em;
            text-decoration: none; color: var(--ink); text-wrap: pretty; }
   a.title:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; }
-  .sub { color: var(--ink-2); font-size: 0.9rem; margin-top: 0.2rem; font-family: var(--serif); font-style: italic; }
+  .sub { color: var(--ink-2); font-size: 0.9rem; margin-top: 0.2rem; }
   .run { font-size: 0.82rem; color: var(--blue); font-weight: 600; margin-top: 0.2rem; }
   .more-times { font-size: 0.84rem; margin-top: 0.25rem; color: var(--muted); }
   .more-times a { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -178,22 +194,18 @@
   .more a:hover { border-color: var(--blue); }
 
   footer { margin: 3rem 0 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
-  footer .sig { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--ink); display: block; margin-bottom: 0.3rem; }
+  footer .sig { font-family: var(--display); font-stretch: 125%; font-size: 1.15rem; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); display: block; margin-bottom: 0.3rem; }
   footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
   footer .commit { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; opacity: 0.7; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
   html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
-<header class="mast">
+<header class="bar">
   <div class="wrap{{if eq .Tab "map"}} wide{{end}}">
-    <div class="mast-top">
-      <a class="brand" href="/amarach">Amárach</a>
-      <span class="dateline">Dublin · {{(today).Format "Monday 2 January"}}</span>
-    </div>
-    <p class="dek">{{.Heading}}. {{.Intro}}</p>
+    <a class="brand" href="/amarach">amárach</a>
     <nav class="tabs" aria-label="Sections">
       <a href="/amarach" {{if eq .Tab "on"}}class="on" aria-current="page"{{end}}>What's on</a>
       {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on" aria-current="page"{{end}}>New</a>{{end}}
@@ -203,11 +215,23 @@
     </nav>
   </div>
 </header>
+<section class="hero{{if eq .Tab "map"}} compact{{end}}">
+  <div class="wrap{{if eq .Tab "map"}} wide{{end}}">
+  {{if eq .Tab "on"}}
+    <h1>{{if .Venue}}{{.VenueName}}{{else if .Query}}“{{.Query}}”{{else}}What's on in Dublin{{end}}
+      <em>{{if eq .When "today"}}today{{else if eq .When "weekend"}}this weekend{{else if eq .When "2w"}}the next two weeks{{else if eq .When "month"}}this month{{else}}from now on{{end}}</em></h1>
+    <p class="live"><i class="pulse" aria-hidden="true"></i><span>{{(today).Format "Monday 2 January"}}</span>{{range .WhenChips}}{{if eq .Label "Today"}}<span><b>{{.Count}}</b> on today</span>{{end}}{{end}}</p>
+  {{else}}
+    <h1>{{.Heading}}</h1>
+    <p class="dek">{{.Intro}}</p>
+  {{end}}
+  </div>
+</section>
 {{end}}
 
 {{define "amarach_bottom"}}
   <footer>
-    <span class="sig">Amárach</span>
+    <span class="sig">amárach</span>
     {{if .History}}<a href="/amarach/daily.xml">Daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours, straight from each venue's own site. Always check with the venue before you go.
     <br><a href="/amarach/venues">Venues &amp; coverage</a>{{if .Commit}} · <span class="commit">{{.Commit}}</span>{{end}}
   </footer>

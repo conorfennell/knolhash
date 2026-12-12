@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strconv"
 	"time"
 )
 
@@ -102,18 +103,45 @@ func DefaultSources() []Source {
 
 // get fetches url and returns its body, failing on any non-200 status.
 func get(ctx context.Context, client *http.Client, url string) ([]byte, error) {
+	b, wait, err := getOnce(ctx, client, url)
+	if wait > 0 {
+		// Throttled (429/503): wait as asked, once, and try again with the same
+		// identity. A site that keeps refusing is reported as failing.
+		select {
+		case <-ctx.Done():
+			return nil, err
+		case <-time.After(wait):
+		}
+		b, _, err = getOnce(ctx, client, url)
+	}
+	return b, err
+}
+
+// retryWait is how long to wait before the one retry of a throttled request.
+var retryWait = 15 * time.Second
+
+func getOnce(ctx context.Context, client *http.Client, url string) ([]byte, time.Duration, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	req.Header.Set("User-Agent", UserAgent)
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("GET %s: HTTP %d", url, resp.StatusCode)
+		err := fmt.Errorf("GET %s: HTTP %d", url, resp.StatusCode)
+		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
+			wait := retryWait
+			if n, perr := strconv.Atoi(resp.Header.Get("Retry-After")); perr == nil && n > 0 && n <= 60 {
+				wait = time.Duration(n) * time.Second
+			}
+			return nil, wait, err
+		}
+		return nil, 0, err
 	}
-	return io.ReadAll(io.LimitReader(resp.Body, 8<<20))
+	b, err := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
+	return b, 0, err
 }

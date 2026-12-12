@@ -13,6 +13,10 @@ import (
 // a few times a week at most.
 const RefreshInterval = 6 * time.Hour
 
+// RetryInterval is how often sources whose last fetch failed are tried again
+// between full refreshes.
+const RetryInterval = 30 * time.Minute
+
 // SourceStatus is the outcome of the last fetch of one source, shown on the
 // page so a broken parser is visible rather than silently empty.
 type SourceStatus struct {
@@ -69,14 +73,21 @@ func (c *Cache) WithStore(st *Store) *Cache {
 }
 
 // Start fetches every source now (in the background, so startup isn't held
-// up by slow sites) and then every RefreshInterval.
+// up by slow sites), then every RefreshInterval, retrying failed ones every
+// RetryInterval in between.
 func (c *Cache) Start() {
 	go func() {
 		c.Refresh(context.Background())
-		t := time.NewTicker(RefreshInterval)
+		last := time.Now()
+		t := time.NewTicker(RetryInterval)
 		defer t.Stop()
 		for range t.C {
-			c.Refresh(context.Background())
+			if time.Since(last) >= RefreshInterval-time.Minute {
+				c.Refresh(context.Background())
+				last = time.Now()
+			} else {
+				c.RetryFailed(context.Background())
+			}
 		}
 	}()
 	slog.Info("amarach: background refresh started", "interval", RefreshInterval, "sources", len(c.sources))
@@ -85,27 +96,43 @@ func (c *Cache) Start() {
 // Refresh fetches every source, one at a time.
 func (c *Cache) Refresh(ctx context.Context) {
 	for _, s := range c.sources {
-		v := s.Venue()
-		now := time.Now()
-		evs, err := s.Fetch(ctx, c.client, now)
-		if err == nil && c.store != nil {
-			evs = c.record(v.Slug, evs, now)
-		}
-
-		c.mu.Lock()
-		st := c.status[v.Slug]
-		st.Venue, st.LastTry = v, now
-		if err != nil {
-			st.Err = err.Error()
-			slog.Warn("amarach: fetch failed", "venue", v.Slug, "error", err)
-		} else {
-			st.Err, st.LastOK, st.Events = "", now, len(evs)
-			c.events[v.Slug] = evs
-			slog.Info("amarach: fetched", "venue", v.Slug, "events", len(evs))
-		}
-		c.status[v.Slug] = st
-		c.mu.Unlock()
+		c.fetch(ctx, s)
 	}
+}
+
+// RetryFailed fetches only the sources whose last fetch failed.
+func (c *Cache) RetryFailed(ctx context.Context) {
+	for _, s := range c.sources {
+		c.mu.Lock()
+		failed := c.status[s.Venue().Slug].Err != ""
+		c.mu.Unlock()
+		if failed {
+			c.fetch(ctx, s)
+		}
+	}
+}
+
+func (c *Cache) fetch(ctx context.Context, s Source) {
+	v := s.Venue()
+	now := time.Now()
+	evs, err := s.Fetch(ctx, c.client, now)
+	if err == nil && c.store != nil {
+		evs = c.record(v.Slug, evs, now)
+	}
+
+	c.mu.Lock()
+	st := c.status[v.Slug]
+	st.Venue, st.LastTry = v, now
+	if err != nil {
+		st.Err = err.Error()
+		slog.Warn("amarach: fetch failed", "venue", v.Slug, "error", err)
+	} else {
+		st.Err, st.LastOK, st.Events = "", now, len(evs)
+		c.events[v.Slug] = evs
+		slog.Info("amarach: fetched", "venue", v.Slug, "events", len(evs))
+	}
+	c.status[v.Slug] = st
+	c.mu.Unlock()
 }
 
 // record saves a fetch and returns the events with their first-seen times.

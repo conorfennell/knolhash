@@ -103,7 +103,8 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
 "Amárach" is Irish for "tomorrow".
 
 - `Source` interface per venue; `DefaultSources()` lists the live ones.
-- `Cache` refreshes every 6 h, keeps a source's last good events when a fetch fails,
+- `Cache` refreshes every 6 h (sources that failed are retried every 30 min; `get` retries a
+  429/503 once after `Retry-After` or 15 s, same User-Agent), keeps a source's last good events when a fetch fails,
   and reports per-source status (shown in the page footer so broken parsers are visible).
 - Live venues (see `DefaultSources()`): Tallaght Stadium, The Academy, Christ Church,
   Vicar Street, 3Olympia, Bord Gáis, Gaiety, National Stadium, Button Factory

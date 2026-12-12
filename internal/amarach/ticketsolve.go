@@ -152,6 +152,10 @@ func NewLittleMuseum() *Ticketsolve {
 		SkipVenues: []string{"walking tour"}, Skip: []string{"tour", "guided", "experience", "self-guided", "admission"}}
 }
 
+func NewAxis() *Ticketsolve {
+	return &Ticketsolve{Slug: "axis-ballymun", Box: "axisballymun", Listing: "https://axisballymun.ticketsolve.com/"}
+}
+
 func NewSmockAlley() *Ticketsolve {
 	return &Ticketsolve{Slug: "smock-alley", Box: "smockalley", Listing: "https://smockalley.com/whats-on/"}
 }

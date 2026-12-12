@@ -38,7 +38,7 @@ the-ark	The Ark	D02	theatre	small	B	53.34495	-6.26505	https://ark.ie/events	12 d
 islamic-foundation	Islamic Foundation of Ireland	D08	mosque	small	B	53.33087	-6.28190	https://islamicfoundation.ie/news/	seasonal 'Friday Prayers' news post, URL changes each season: find newest post, regex the times
 convention-centre	Convention Centre Dublin	D01	conference	big	C	53.34790	-6.23960	https://www.theccd.ie/?s=Event+types	no events page found automatically: mostly conferences, check by hand
 3arena	3Arena	D01	arena	big	A	53.34750	-6.22861	https://3arena.ie/events?sort=upcoming&type=all	search/events JSON (limit=200); show-type filters give categories
-axis-ballymun	axis Ballymun	D09	arts_centre	mid	C	53.39582	-6.26294	https://axis-ballymun.ie	near-empty HTML: JS app or redirect, check by hand
+axis-ballymun	axis Ballymun	D09	arts_centre	mid	A	53.39582	-6.26294	https://axisballymun.ticketsolve.com/	Ticketsolve feed (axisballymun)
 chester-beatty	Chester Beatty	D02	museum	mid	C	53.34220	-6.26745	https://chesterbeatty.ie/whats-on/	only 4 dates in HTML: likely JS-loaded or prose
 opium	Opium	D02	music	mid	C	53.33665	-6.26600	https://opium.ie/dublin-gigs-blog/	only 2 dates in HTML: likely JS-loaded or prose
 bewleys-cafe-theatre	Bewley's Café Theatre	D02	theatre	small	A	53.3418	-6.26	https://bewleyscafetheatre.com	Ticketsolve feed (bewleyscafetheatre)

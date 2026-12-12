@@ -110,6 +110,7 @@ func DefaultSources() []Source {
 		NewPavilionTheatre(),
 		NewBewleys(),
 		NewLittleMuseum(),
+		NewAxis(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

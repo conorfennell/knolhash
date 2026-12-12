@@ -73,6 +73,7 @@ type amarachView struct {
 	// Filters (main page only)
 	When, Group, Venue string
 	Query              string // search text
+	WhenParam          string // "when" as given in the URL ("" = the default), kept by the search form
 	WhenChips          []amarachChip
 	GroupChips         []amarachChip
 	VenueName          string
@@ -111,6 +112,10 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		v.NewSince = now.Add(-newWindow)
 		v.When, v.Group, v.Venue = q.Get("when"), q.Get("group"), q.Get("venue")
 		v.Query = strings.TrimSpace(q.Get("q"))
+		v.WhenParam = v.When
+		if v.Venue != "" {
+			v.Group = "" // a venue is more specific than a group, and its chips are hidden
+		}
 		if v.When == "" {
 			v.When = "2w"
 			if v.Query != "" {
@@ -190,11 +195,14 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Key: g.Key, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue, v.Query)})
 		}
 
+		// Venue menu: every venue, counted in the chosen window (and search), so
+		// its numbers match what picking it shows.
 		perVenue := map[string]int{}
 		names := map[string]string{}
 		for _, e := range all {
 			names[e.Venue.Slug] = e.Venue.Name
-			if !e.Regular {
+			matches := needle == "" || strings.Contains(strings.ToLower(e.Title+" "+e.Subtitle+" "+e.Venue.Name+" "+e.Room+" "+e.Category), needle)
+			if !e.Regular && matches && overlaps(e, from, to) {
 				perVenue[e.Venue.Slug]++
 			} else if _, ok := perVenue[e.Venue.Slug]; !ok {
 				perVenue[e.Venue.Slug] = 0
@@ -821,7 +829,7 @@ func (s *Server) handleGetAmarachRegulars() http.HandlerFunc {
 		now := time.Now().In(amarach.Dublin)
 		v := amarachRegularsView{amarachPage: s.amarachPageFor(now, "regulars")}
 		v.Heading = "Regulars"
-		v.Intro = "Masses, Friday prayers and opening hours: the things that happen every week."
+		v.Intro = "Masses, Friday prayers and opening hours: the things that happen every week, read from each place's own website. They also show as a short Regulars line under each day on What's on."
 		status := map[string]amarachSourceView{}
 		for _, st := range s.sourceViews(now) {
 			status[st.Venue.Slug] = st

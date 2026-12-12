@@ -114,7 +114,7 @@ func TestAmarachDefaultWindowAndFilters(t *testing.T) {
 	if !strings.Contains(body, "Old Favourite") || strings.Contains(body, "Fresh &lt;Act&gt;") {
 		t.Error("default window should be the next 2 weeks")
 	}
-	if !strings.Contains(body, "1 more events later") {
+	if !strings.Contains(body, "1 more event on other dates") {
 		t.Error("want a link to the events beyond the window")
 	}
 	// Venue filter, and a group with nothing in it.
@@ -123,6 +123,18 @@ func TestAmarachDefaultWindowAndFilters(t *testing.T) {
 	}
 	if _, _, body := get(t, s, "/amarach?group=sport&when=all"); strings.Contains(body, "Old Favourite") {
 		t.Error("group filter should hide music events")
+	}
+	// Picking a venue from the menu while a group is on: the venue wins
+	// (the group chips are hidden then, so a leftover group could not be undone).
+	if _, _, body := get(t, s, "/amarach?group=sport&venue=hall&when=all"); !strings.Contains(body, "Fresh &lt;Act&gt;") {
+		t.Error("a venue should override a leftover group filter")
+	}
+	// The search form keeps the chosen dates.
+	if _, _, body := get(t, s, "/amarach?when=weekend"); !strings.Contains(body, `name="when" value="weekend"`) {
+		t.Error("search form should carry the when filter")
+	}
+	if _, _, body := get(t, s, "/amarach"); strings.Contains(body, `name="when"`) {
+		t.Error("default window should not be pinned by the form")
 	}
 }
 

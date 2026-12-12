@@ -172,7 +172,9 @@
   .ev.past { opacity: 0.5; }
   .ev.soldout .title { color: var(--muted); }
   body.hide-sold .ev.soldout { display: none; }
-  .added { font-size: 0.72rem; color: var(--pop); font-weight: 600; margin: -0.55rem 0 0.6rem 4.8rem; }
+  /* "added …" belongs to the row above it: the divider moves below it */
+  .ev:has(+ .added) { border-bottom: 0; padding-bottom: 0.35rem; }
+  .added { font-size: 0.72rem; color: var(--pop); font-weight: 650; padding: 0 0 0.9rem 4.8rem; border-bottom: 1px solid var(--line); }
 
   details.running { margin-top: 0.2rem; }
   details.running summary { cursor: pointer; padding: 0.85rem 0; font-size: 0.86rem; font-weight: 650; color: var(--ink-2); list-style: none;
@@ -274,13 +276,14 @@
   {{end}}
   {{if eq .Tab "on"}}
   <div class="filters">
-    <form class="search" action="/amarach" method="get" role="search">
+    <form class="search" action="/amarach" method="get" role="search" onsubmit="const off = [...this.elements].filter(el => el.name && !el.value); off.forEach(el => el.disabled = true); setTimeout(() => off.forEach(el => el.disabled = false))">
       <div class="field">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
         <input type="search" name="q" value="{{.Query}}" placeholder="Search acts, shows, venues…" aria-label="Search events">
       </div>
       {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}
-      <select name="venue" aria-label="Venue" onchange="this.form.submit()">
+      {{if .WhenParam}}<input type="hidden" name="when" value="{{.WhenParam}}">{{end}}
+      <select name="venue" aria-label="Venue" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
         <option value="">All venues</option>
         {{range .VenueOptions}}<option value="{{.Href}}"{{if .On}} selected{{end}}>{{.Label}} ({{.Count}})</option>{{end}}
       </select>
@@ -290,13 +293,13 @@
     {{if not .Venue}}<div class="chips" role="group" aria-label="What">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{if .Key}}<span class="gdot g-{{.Key}}"></span>{{end}}{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
   </div>
   {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="{{amarachURL .When .Group "" .Query}}">all venues</a></div>{{end}}
-  {{if .Query}}<div class="scope">{{.Total}} result{{if ne .Total 1}}s{{end}} for <strong>“{{.Query}}”</strong> · <a href="{{amarachURL .When .Group .Venue}}">clear search</a></div>{{end}}
+  {{if .Query}}<div class="scope">{{.Total}} result{{if ne .Total 1}}s{{end}} for <strong>“{{.Query}}”</strong> · <a href="{{amarachURL .WhenParam .Group .Venue}}">clear search</a></div>{{end}}
   {{end}}
 
   {{if .Building}}
     <div class="empty"><strong>Just started up</strong>Reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">{{if eq .Tab "on"}}<strong>Nothing in this window</strong>{{if .Hidden}}<a href="{{amarachURL "all" .Group .Venue .Query}}">See all {{.Hidden}} later events</a>.{{else}}Try a wider date range or another venue.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else}}this week{{end}}.</strong>
+    <div class="empty">{{if eq .Tab "on"}}<strong>Nothing in this window</strong>{{if .Hidden}}<a href="{{amarachURL "all" .Group .Venue .Query}}">See {{.Hidden}} event{{if ne .Hidden 1}}s{{end}} on other dates →</a>{{else}}Try a wider date range or another venue.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else}}this week{{end}}.</strong>
       Amárach notes each listing the first time it sees it, so this fills up as venues announce shows.
       {{if not .NextCheck.IsZero}}Next check of the venues: {{.NextCheck.Format "15:04"}}.{{end}}
       <br><a href="/amarach?when=weekend">See what's on this weekend →</a>{{end}}</div>
@@ -351,7 +354,7 @@
   {{end}}
 
   {{if and (eq .Tab "on") .Hidden .Days}}
-    <div class="more"><a href="{{amarachURL "all" .Group .Venue .Query}}">{{.Hidden}} more events later →</a></div>
+    <div class="more"><a href="{{amarachURL "all" .Group .Venue .Query}}">{{.Hidden}} more event{{if ne .Hidden 1}}s{{end}} on other dates →</a></div>
   {{end}}
 {{template "amarach_bottom" .}}{{end}}
 
@@ -383,7 +386,8 @@
   .vr.broken { background: var(--red-soft); }
   .dotst { width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-top: 0.4rem; background: var(--muted); }
   .dotst.ok { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent); } .dotst.broken { background: var(--red); }
-  .vr-top { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+  .vr-top { display: flex; justify-content: space-between; gap: 0.8rem; align-items: baseline; }
+  .vr-top .vc-name { min-width: 0; }
   .vr-n { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
   .vr-n b { color: var(--ink); } .vr-n b.hot { color: var(--accent); }
   .vr-meta { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
@@ -400,7 +404,7 @@
   <div class="stats">
     <div class="stat"><b>{{len .Covered}}<small style="font-size:0.9rem;color:var(--muted)">/{{.Known}}</small></b><span>venues covered</span></div>
     <div class="stat"><b>{{.Upcoming}}</b><span>upcoming events</span></div>
-    <div class="stat"><b>{{.Added.Week}}</b><span>new this week{{if .Added.Day}} · {{.Added.Day}} today{{end}}</span></div>
+    <div class="stat"><b>{{.Added.Week}}{{if .Added.Day}}<small style="font-size:0.9rem;color:var(--pop);margin-left:0.35rem">+{{.Added.Day}} today</small>{{end}}</b><span>new this week</span></div>
     <div class="stat"><b {{if .Broken}}style="color:var(--red)"{{end}}>{{.Broken}}</b><span>need fixing</span></div>
   </div>
 
@@ -454,10 +458,8 @@
   .tt .meta { font-size: 0.76rem; color: var(--muted); margin-top: 0.6rem; }
   .tt .meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .tt .warn { font-size: 0.8rem; color: var(--red); font-weight: 700; margin-top: 0.5rem; }
-  .intro { font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
 </style>
 <main class="wrap">
-  <p class="intro">Times are read from each place's own website{{if .Timetables}} and checked every 6 hours{{end}}. They also appear as a short "Regulars" line under each day on <a href="/amarach" style="color:var(--accent);font-weight:600">What's on</a>.</p>
   {{range .Timetables}}
   <section class="tt" id="{{.Venue.Slug}}">
     <div class="tt-h">
@@ -475,7 +477,7 @@
     </div>
   </section>
   {{else}}
-  <div class="empty">Reading the timetables now. Refresh in a minute.</div>
+  <div class="empty"><strong>Reading the timetables</strong>Refresh in a minute.</div>
   {{end}}
 {{template "amarach_bottom" .}}{{end}}
 

@@ -296,3 +296,56 @@ func NewWorkmans() Source {
 		},
 	}
 }
+
+// NewAbbey reads the Abbey Theatre's What's On cards.
+func NewAbbey() Source {
+	return &cardSource{
+		slug: "abbey-theatre", pageURL: "https://www.abbeytheatre.ie/whats-on/?filter=all",
+		card: "div.whats-on-event-card",
+		parse: func(card *node, now time.Time) (Event, bool) {
+			e, ok := datedEvent(firstText(card, ".event-card-title"), firstText(card, ".event-card-date"), href(card, "/whats-on/"), now)
+			e.Category = "Theatre"
+			return e, ok
+		},
+	}
+}
+
+// NewGate reads the Gate Theatre's show grid.
+func NewGate() Source {
+	return &cardSource{
+		slug: "gate-theatre", pageURL: "https://gatetheatre.ie/whats-on/",
+		card: "article.show-card",
+		parse: func(card *node, now time.Time) (Event, bool) {
+			body := first(card, ".show-card-text")
+			if body == nil {
+				return Event{}, false
+			}
+			title := first(body, "h2")
+			e, ok := datedEvent(text(title), firstText(body, ".font-label"), href(title, "/shows/"), now)
+			e.Category = "Theatre"
+			return e, ok
+		},
+	}
+}
+
+// NewSugarClub reads The Sugar Club's Ticket Tailor listing.
+func NewSugarClub() Source {
+	return &cardSource{
+		slug: "sugar-club", pageURL: "https://thesugarclub.com/tickets/",
+		card: "div.tt-event-item",
+		parse: func(card *node, now time.Time) (Event, bool) {
+			when := firstText(card, ".tt-event-date") // "December 12, 2026 at 7:30 PM"
+			date, clock, _ := strings.Cut(when, " at ")
+			day, _, ok := ParseDateRange(date, now)
+			if !ok {
+				return Event{}, false
+			}
+			e := Event{Title: firstText(card, "h3.tt-event-title"), Start: day, AllDay: true, URL: href(card, "/event/")}
+			if h, m, ok := ParseClock(clock); ok {
+				e.Start, e.AllDay = At(day, h, m), false
+			}
+			e.SoldOut = strings.Contains(strings.ToLower(text(card)), "sold out")
+			return e, true
+		},
+	}
+}

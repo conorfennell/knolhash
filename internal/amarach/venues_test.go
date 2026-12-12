@@ -217,3 +217,75 @@ func TestWorkmans(t *testing.T) {
 		}
 	}
 }
+
+func TestTicketsolve(t *testing.T) {
+	evs, err := NewSmockAlley().parse(read(t, "ticketsolve-smockalley.xml"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 20 {
+		t.Fatalf("Smock Alley: got %d performances", len(evs))
+	}
+	var party int
+	for _, e := range evs {
+		if e.Title == "A Very Corporate Christmas Party!" {
+			party++
+			if e.Start.Format("15:04") != "20:15" || !strings.Contains(e.URL, "ticketsolve.com/shows/") {
+				t.Errorf("party performance %+v", e)
+			}
+		}
+	}
+	if party == 0 {
+		t.Error("A Very Corporate Christmas Party! missing")
+	}
+
+	ng, err := NewNationalGallery().parse(read(t, "ticketsolve-nationalgallery.xml"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var hilma int
+	for _, e := range ng {
+		if strings.Contains(strings.ToLower(e.Title), "group visit") || strings.Contains(strings.ToLower(e.Title), "private tour") {
+			t.Errorf("skipped show listed: %s", e.Title)
+		}
+		if e.Title == "Hilma af Klint: Artist and Visionary" {
+			hilma++
+			if e.Until.IsZero() || !e.AllDay {
+				t.Errorf("exhibition timeslots should collapse into one run: %+v", e)
+			}
+		}
+	}
+	if hilma != 1 {
+		t.Errorf("Hilma af Klint listed %d times, want once as a run", hilma)
+	}
+}
+
+func TestAbbeyGateSugar(t *testing.T) {
+	for _, c := range []struct {
+		src  Source
+		file string
+		min  int
+		want string
+	}{
+		{NewAbbey(), "abbey.html", 4, "Fathers and Sons"},
+		{NewGate(), "gate.html", 3, "It’s A Wonderful Life"},
+		{NewSugarClub(), "sugar-club.html", 10, "Oceanna"},
+	} {
+		evs, err := c.src.(*cardSource).parseBody(read(t, c.file), snapshotNow)
+		if err != nil {
+			t.Fatalf("%s: %v", c.file, err)
+		}
+		found := false
+		for _, e := range evs {
+			if e.Title == c.want {
+				found = true
+			}
+			if e.URL == "" {
+				t.Errorf("%s: %s has no link", c.file, e.Title)
+			}
+		}
+		if len(evs) < c.min || !found {
+			t.Errorf("%s: got %d events, %q found %v", c.file, len(evs), c.want, found)
+		}
+	}
+}

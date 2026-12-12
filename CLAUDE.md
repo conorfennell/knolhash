@@ -108,7 +108,13 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
 - Live venues (see `DefaultSources()`): Tallaght Stadium, The Academy, Christ Church,
   Vicar Street, 3Olympia, Bord Gáis, Gaiety, National Stadium, Button Factory
   (Squarespace JSON, reusable for any Squarespace site), Whelan's (3 month pages),
-  Workman's. Card-list sites use `cardSource` in `theatres.go`.
+  Workman's, Abbey, Gate, Sugar Club, Cobblestone (Squarespace), and via the
+  Ticketsolve XML feed: Smock Alley, Draíocht, The Ark, Mill Theatre, National
+  Gallery. Card-list sites use `cardSource` in `theatres.go`.
+- Before writing a scraper, check whether the box office is Ticketsolve
+  (`https://<box>.ticketsolve.com/shows.xml`) or the site is Squarespace
+  (`<collection>?format=json`): both give exact times with no HTML parsing.
+  Ticketsolve shows with more than 20 performances collapse into one run.
 - Parsers: Shamrock Rovers fixtures iCal (home games only), The Academy via the
   venueCloud API its site uses (`venueCloudId=21`; the page's `__NEXT_DATA__` is stale),
   Christ Church Cathedral via the WordPress Events Calendar REST API (routine

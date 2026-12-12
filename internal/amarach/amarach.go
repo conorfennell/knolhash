@@ -78,6 +78,15 @@ func DefaultSources() []Source {
 		NewButtonFactory(),
 		NewWhelans(),
 		NewWorkmans(),
+		NewSmockAlley(),
+		NewDraiocht(),
+		NewTheArk(),
+		NewMillTheatre(),
+		NewNationalGallery(),
+		NewAbbey(),
+		NewGate(),
+		NewSugarClub(),
+		NewCobblestone(),
 	}
 }
 

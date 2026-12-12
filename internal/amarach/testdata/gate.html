@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', functionality_storage:'denied', personalization_storage:'denied', security_storage:'granted', wait_for_update:500});
+gtag('set', 'ads_data_redaction', true);
+(function (ids) {
+	var done = {};
+	function add(src) {
+		var s = document.createElement('script');
+		s.async = true;
+		s.src = src;
+		document.head.appendChild(s);
+	}
+	function statistics() {
+		if (done.statistics) return;
+		done.statistics = true;
+		if (ids.ga4) {
+			add('https://www.googletagmanager.com/gtag/js?id=' + ids.ga4);
+			gtag('js', new Date());
+			gtag('config', ids.ga4);
+		}
+		if (ids.gtm) {
+			dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+			add('https://www.googletagmanager.com/gtm.js?id=' + ids.gtm);
+		}
+	}
+	function marketing() {
+		if (done.marketing) return;
+		done.marketing = true;
+		if (ids.meta.length) {
+			!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+			ids.meta.forEach(function (id) { fbq('init', id); });
+			fbq('track', 'PageView');
+		}
+		if (ids.tiktok) {
+			!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(ids.tiktok);ttq.page();}(window,document,'ttq');
+		}
+	}
+	function check() {
+		var c = window.Cookiebot && window.Cookiebot.consent;
+		if (!c) return;
+		if (c.statistics) statistics();
+		if (c.marketing) marketing();
+	}
+	window.addEventListener('CookiebotOnConsentReady', check);
+	window.addEventListener('CookiebotOnAccept', check);
+})({"ga4":"G-EHSFWTX6VZ","gtm":"","meta":["1167791443553774","659950882778715"],"tiktok":"D7U9LBBC77U3EDL3LLPG"});
+</script>
+		<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="ad015c31-5f4a-42e6-a512-cf3d5bb7a69d" type="text/javascript" async></script>
+
+		<script>document.documentElement.classList.add('has-js');</script>
+
+		
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+	<link rel="icon" type="image/png" sizes="32x32" href="https://gatetheatre.ie/wp-content/themes/gate/assets/images/favicon/favicon-32.png?v=1793727628" media="(prefers-color-scheme: light)">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://gatetheatre.ie/wp-content/themes/gate/assets/images/favicon/favicon-32-dark.png?v=1793727628" media="(prefers-color-scheme: dark)">
+	<link rel="icon" type="image/svg+xml" href="https://gatetheatre.ie/wp-content/themes/gate/assets/images/favicon/favicon.svg?v=1793727628">
+	<link rel="apple-touch-icon" href="https://gatetheatre.ie/wp-content/themes/gate/assets/images/favicon/apple-touch-icon.png?v=1793727098">
+	
+	<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>What’s On - Gate Theatre Dublin</title>
+	<link rel="canonical" href="https://gatetheatre.ie/whats-on/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="What’s On - Gate Theatre Dublin" />
+	<meta property="og:url" content="https://gatetheatre.ie/whats-on/" />
+	<meta property="og:site_name" content="Gate Theatre Dublin" />
+	<meta property="article:modified_time" content="2026-11-30T13:24:55+00:00" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="3 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/gatetheatre.ie\/whats-on\/","url":"https:\/\/gatetheatre.ie\/whats-on\/","name":"What’s On - Gate Theatre Dublin","isPartOf":{"@id":"https:\/\/gatetheatre.ie\/#website"},"datePublished":"2026-10-27T11:08:51+00:00","dateModified":"2026-11-30T13:24:55+00:00","breadcrumb":{"@id":"https:\/\/gatetheatre.ie\/whats-on\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/gatetheatre.ie\/whats-on\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/gatetheatre.ie\/whats-on\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/gatetheatre.ie\/"},{"@type":"ListItem","position":2,"name":"What’s On"}]},{"@type":"WebSite","@id":"https:\/\/gatetheatre.ie\/#website","url":"https:\/\/gatetheatre.ie\/","name":"Gate Theatre Dublin","description":"","potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/gatetheatre.ie\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//cdn.jsdelivr.net' />
+<link rel='dns-prefetch' href='//use.typekit.net' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://gatetheatre.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgatetheatre.ie%2Fwhats-on%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://gatetheatre.ie/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgatetheatre.ie%2Fwhats-on%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='bootstrap-css-css' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css?ver=5.3.3' media='all' />
+<link rel='stylesheet' id='gate-adobe-fonts-css' href='https://use.typekit.net/mjl4bgj.css' media='all' />
+<link rel='stylesheet' id='reset-css-css' href='https://gatetheatre.ie/wp-content/themes/gate/css/reset.css?ver=1793727621' media='all' />
+<link rel='stylesheet' id='gate-css-css' href='https://gatetheatre.ie/wp-content/themes/gate/css/gate.css?ver=1794564389' media='all' />
+<link rel='stylesheet' id='component-classes-css-css' href='https://gatetheatre.ie/wp-content/themes/gate/css/component-classes.css?ver=1795705462' media='all' />
+<link rel='stylesheet' id='splide-css-css' href='https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css?ver=4.1.4' media='all' />
+<link rel='stylesheet' id='gate-spektrix-iframes-css' href='https://gatetheatre.ie/wp-content/themes/gate/css/spektrix-iframes.css?ver=1795522075' media='all' />
+<script id="jquery-core-js" src="https://gatetheatre.ie/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://gatetheatre.ie/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<link rel="https://api.w.org/" href="https://gatetheatre.ie/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://gatetheatre.ie/wp-json/wp/v2/pages/421" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://gatetheatre.ie/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel='shortlink' href='https://gatetheatre.ie/?p=421' />
+</head>
+
+<body class="wp-singular page-template-default page page-id-421 wp-theme-gate opens-with-hero hero-year accent-blue ground-light">
+		<a class="skip-link" href="#main">Skip to content</a>
+		<header class="site-header">
+		<div class="site-header-blur" aria-hidden="true"></div>
+		<div class="container-fluid">
+			<div class="row align-items-center">
+				<div class="col-12 p-0">
+										<nav class="padding-inline-32 site-header-inner" aria-label="Primary">
+						<div class="site-header-start">
+							<div class="site-header-nav">
+								<ul class="menu"><li><a href="https://gatetheatre.ie/whats-on/">What’s On</a></li><li><a href="https://gatetheatre.ie/your-visit/">Your Visit</a></li><li><a href="https://gatetheatre.ie/get-involved/">Get Involved</a></li><li><a href="https://gatetheatre.ie/about-us/">About Us</a></li></ul>
+							</div>
+							<div class="site-header-mobile-icons">
+								
+	<a
+		class="site-header-icon"
+		href="https://gatetheatre.ie/my-account/"
+		aria-label="Account"
+	>
+		<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"/>
+		</svg>
+	</a>
+
+	<a
+		class="site-header-icon site-header-basket"
+		href="https://gatetheatre.ie/basket/"
+		aria-label="Basket"
+		data-gate-header-basket
+	>
+		<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="M239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM88,200a16,16,0,1,0,16,16A16,16,0,0,0,88,200Zm104,0a16,16,0,1,0,16,16A16,16,0,0,0,192,200Z"/>
+		</svg>
+
+	</a>
+
+								</div>
+						</div>
+						<a class="site-logo" href="https://gatetheatre.ie/" rel="home" aria-label="Gate Theatre Dublin"></a>
+						<div class="site-header-actions">
+							<ul class="menu site-header-nav"><li><a href="https://gatetheatre.ie/join-give/">Join &amp; Give</a></li><li><a href="https://gatetheatre.ie/news">News</a></li></ul>
+							
+	<a
+		class="site-header-icon"
+		href="https://gatetheatre.ie/my-account/"
+		aria-label="Account"
+	>
+		<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"/>
+		</svg>
+	</a>
+
+	<a
+		class="site-header-icon site-header-basket"
+		href="https://gatetheatre.ie/basket/"
+		aria-label="Basket"
+		data-gate-header-basket
+	>
+		<svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="M239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM88,200a16,16,0,1,0,16,16A16,16,0,0,0,88,200Zm104,0a16,16,0,1,0,16,16A16,16,0,0,0,192,200Z"/>
+		</svg>
+
+	</a>
+
+								<button class="tag tag-accent site-header-book" type="button" data-gate-quick-book>Quick book</button>
+							<button class="menu-toggle font-label" type="button" aria-expanded="false" aria-controls="mobile-menu">
+								<span class="menu-toggle-open">Menu</span>
+								<span class="menu-toggle-close" aria-hidden="true">Close</span>
+							</button>
+						</div>
+					</nav>
+				</div>
+			</div>
+		</div>
+				<div class="mobile-menu" id="mobile-menu" hidden>
+						<button class="tag tag-accent mobile-menu-book" type="button" data-gate-quick-book>Quick book</button>
+			<nav aria-label="Menu">
+				<ul class="mobile-menu-list">
+											<li><a href="https://gatetheatre.ie/whats-on/"><span>What’s On</span><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></a></li>
+											<li><a href="https://gatetheatre.ie/your-visit/"><span>Your Visit</span><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></a></li>
+											<li><a href="https://gatetheatre.ie/get-involved/"><span>Get Involved</span><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></a></li>
+											<li><a href="https://gatetheatre.ie/about-us/"><span>About Us</span><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></a></li>
+											<li><a href="https://gatetheatre.ie/join-give/"><span>Join &amp; Give</span><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></a></li>
+											<li><a href="https://gatetheatre.ie/news"><span>News</span><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></a></li>
+									</ul>
+			</nav>
+			<div class="mobile-menu-foot">
+									<div><span class="font-label">Box office:</span><br>+353 1 874 4045</div>
+													<nav aria-label="Social"><ul id="menu-social" class="menu mobile-menu-social"><li id="menu-item-344" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-344"><a href="https://www.instagram.com/gatetheatredublin/">Instagram</a></li>
+<li id="menu-item-346" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-346"><a href="https://www.facebook.com/gatetheatredublin/">Facebook</a></li>
+</ul></nav>
+							</div>
+		</div>
+	</header>
+		<main id="main" tabindex="-1">
+
+    
+                
+                    
+<section class="container-fluid page-hero page-hero-year">
+		<div class="row">
+		<div class="col-12 p-0">
+			<div class="padding-inline-32 page-hero-inner">
+									<nav class="page-hero-breadcrumb" aria-label="Breadcrumb">
+												<a href="https://gatetheatre.ie/">Home</a>
+												<span aria-hidden="true">/</span> <span aria-current="page">What’s On</span>
+					</nav>
+													<div class="page-hero-stack">
+										<div class="page-hero-season" aria-hidden="true" data-fill>2027</div>
+								<div class="page-hero-text" data-reveal-item>
+											<h1 class="page-hero-title text-reveal" style="--text-i: 0">What’s on<span class="visually-hidden"> 2027</span></h1>
+																			</div>
+									</div>
+							</div>
+		</div>
+	</div>
+</section>
+            
+<section class="container-fluid show-grid show-grid-manual" id="">
+	<div class="row">
+		<div class="col-12 p-0">
+			<div class="padding-inline-32 padding-bottom-96">
+								<div class="show-grid-grid " data-reveal-group>
+																			<article class="show-card hover-card show-card-wide" aria-labelledby="card-title-1" data-reveal-item>
+		<a class="show-card-media hover-card-media" href="https://gatetheatre.ie/shows/its-a-wonderful-life-2026/" tabindex="-1" aria-hidden="true">
+			<img width="1024" height="576" src="https://gatetheatre.ie/wp-content/uploads/2026/10/Its-A-Wonderful-Life_Show-Page-1-1024x576.webp" class="show-card-image shutter-reveal" alt="" decoding="async" srcset="https://gatetheatre.ie/wp-content/uploads/2026/10/Its-A-Wonderful-Life_Show-Page-1-1024x576.webp 1024w, https://gatetheatre.ie/wp-content/uploads/2026/10/Its-A-Wonderful-Life_Show-Page-1-300x169.webp 300w, https://gatetheatre.ie/wp-content/uploads/2026/10/Its-A-Wonderful-Life_Show-Page-1-768x432.webp 768w, https://gatetheatre.ie/wp-content/uploads/2026/10/Its-A-Wonderful-Life_Show-Page-1-1536x864.webp 1536w, https://gatetheatre.ie/wp-content/uploads/2026/10/Its-A-Wonderful-Life_Show-Page-1-2048x1152.webp 2048w" sizes="(max-width: 1024px) 100vw, 1024px" />							<span class="show-card-tags">
+											<span class="tag tag-accent">Low Ticket Warning</span>
+																<span class="tag tag-black">Now on</span>
+									</span>
+					</a>
+		<div class="show-card-text padding-top-16">
+							<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">21 November–10 January</div>
+						<h2 id="card-title-1" class="font-size-small text-reveal" style="--text-i: 1"><a href="https://gatetheatre.ie/shows/its-a-wonderful-life-2026/">It’s A Wonderful Life</a></h2>
+										<p class="visually-hidden">Low Ticket Warning. Now on</p>
+										<p class="font-size-intro-small font-serif text-reveal" style="--text-i: 2">Adapted by Mary Elliott Nelson. Directed by Claire O’Reilly.</p>
+					</div>
+	</article>
+															<article class="show-card hover-card " aria-labelledby="card-title-2" data-reveal-item>
+		<a class="show-card-media hover-card-media" href="https://gatetheatre.ie/shows/end-times-2027/" tabindex="-1" aria-hidden="true">
+			<span class="image-placeholder show-card-image shutter-reveal" aria-hidden="true"><span class="image-placeholder-inner"><span class="image-placeholder-label" style="--label-chars: 5">End Times</span></span></span>							<span class="show-card-tags">
+											<span class="tag tag-accent">Now on sale</span>
+														</span>
+					</a>
+		<div class="show-card-text padding-top-16">
+							<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">11 February–20 March</div>
+						<h2 id="card-title-2" class="font-size-small text-reveal" style="--text-i: 1"><a href="https://gatetheatre.ie/shows/end-times-2027/">End Times</a></h2>
+										<p class="visually-hidden">Now on sale</p>
+										<p class="font-size-intro-small font-serif text-reveal" style="--text-i: 2">By David Ireland. Directed by Katie Posner. A Gate Theatre and Paines Plough Co-Production.</p>
+					</div>
+	</article>
+															<article class="show-card hover-card " aria-labelledby="card-title-3" data-reveal-item>
+		<a class="show-card-media hover-card-media" href="https://gatetheatre.ie/shows/mrs-warrens-profession/" tabindex="-1" aria-hidden="true">
+			<span class="image-placeholder show-card-image shutter-reveal" aria-hidden="true"><span class="image-placeholder-inner"><span class="image-placeholder-label" style="--label-chars: 14">Mrs. Warren&#8217;s Profession</span></span></span>							<span class="show-card-tags">
+											<span class="tag tag-accent">Now on sale</span>
+														</span>
+					</a>
+		<div class="show-card-text padding-top-16">
+							<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">2 April–15 May</div>
+						<h2 id="card-title-3" class="font-size-small text-reveal" style="--text-i: 1"><a href="https://gatetheatre.ie/shows/mrs-warrens-profession/">Mrs. Warren&#8217;s Profession</a></h2>
+										<p class="visually-hidden">Now on sale</p>
+										<p class="font-size-intro-small font-serif text-reveal" style="--text-i: 2">By George Bernard Shaw. Directed by Sara Joyce.</p>
+					</div>
+	</article>
+															<article class="show-card hover-card show-card-wide" aria-labelledby="card-title-4" data-reveal-item>
+		<a class="show-card-media hover-card-media" href="https://gatetheatre.ie/shows/mary-jane-2027/" tabindex="-1" aria-hidden="true">
+			<span class="image-placeholder show-card-image shutter-reveal" aria-hidden="true"><span class="image-placeholder-inner"><span class="image-placeholder-label" style="--label-chars: 4">Mary Jane</span></span></span>							<span class="show-card-tags">
+											<span class="tag tag-accent">Now on sale</span>
+														</span>
+					</a>
+		<div class="show-card-text padding-top-16">
+							<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">27 May–26 June</div>
+						<h2 id="card-title-4" class="font-size-small text-reveal" style="--text-i: 1"><a href="https://gatetheatre.ie/shows/mary-jane-2027/">Mary Jane</a></h2>
+										<p class="visually-hidden">Now on sale</p>
+										<p class="font-size-intro-small font-serif text-reveal" style="--text-i: 2">By Amy Herzog. Directed by Caroline Byrne.</p>
+					</div>
+	</article>
+															<article class="show-card hover-card show-card-wide" aria-labelledby="card-title-5" data-reveal-item>
+		<a class="show-card-media hover-card-media" href="https://gatetheatre.ie/shows/philadelphia-here-i-come/" tabindex="-1" aria-hidden="true">
+			<span class="image-placeholder show-card-image shutter-reveal" aria-hidden="true"><span class="image-placeholder-inner"><span class="image-placeholder-label" style="--label-chars: 13">Philadelphia, Here I Come!</span></span></span>							<span class="show-card-tags">
+											<span class="tag tag-accent">Now on sale</span>
+														</span>
+					</a>
+		<div class="show-card-text padding-top-16">
+							<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">9 July–11 September</div>
+						<h2 id="card-title-5" class="font-size-small text-reveal" style="--text-i: 1"><a href="https://gatetheatre.ie/shows/philadelphia-here-i-come/">Philadelphia, Here I Come!</a></h2>
+										<p class="visually-hidden">Now on sale</p>
+										<p class="font-size-intro-small font-serif text-reveal" style="--text-i: 2">Written by Brian Friel. Directed by Róisín McBrinn.</p>
+					</div>
+	</article>
+															<article class="show-card hover-card " aria-labelledby="card-title-6" data-reveal-item>
+		<a class="show-card-media hover-card-media" href="https://gatetheatre.ie/shows/a-raisin-in-the-sun-2027/" tabindex="-1" aria-hidden="true">
+			<span class="image-placeholder show-card-image shutter-reveal" aria-hidden="true"><span class="image-placeholder-inner"><span class="image-placeholder-label" style="--label-chars: 6">A Raisin in the Sun</span></span></span>							<span class="show-card-tags">
+											<span class="tag tag-accent">Now on sale</span>
+														</span>
+					</a>
+		<div class="show-card-text padding-top-16">
+							<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">1 October–11 November</div>
+						<h2 id="card-title-6" class="font-size-small text-reveal" style="--text-i: 1"><a href="https://gatetheatre.ie/shows/a-raisin-in-the-sun-2027/">A Raisin in the Sun</a></h2>
+										<p class="visually-hidden">Now on sale</p>
+										<p class="font-size-intro-small font-serif text-reveal" style="--text-i: 2">By Lorraine Hansberry. Directed by Clint Dyer.</p>
+					</div>
+	</article>
+																							<a href="https://tickets.gatetheatre.ie/thegatedublin/website/GiftVouchers.aspx?resize=true" class="promo-card" data-reveal-item>
+							<div class="promo-card-inner">
+								<span class="font-display font-size-small">Gift Vouchers</span>
+																	<div class="promo-card-text rich-text"><p>Perfect for the theatre lover in your life! Purchase a gift voucher or Membership for your loved one this Christmas.</p>
+</div>
+																<span class="promo-card-arrow"><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></span>
+							</div>
+						</a>
+									</div>
+			</div>
+		</div>
+	</div>
+</section>
+            
+<section class="container-fluid content-cards" id="section-gatecrashes">
+	<div class="row">
+		<div class="col-12 p-0">
+			<div class="padding-inline-32 padding-bottom-96">
+					<div class="section-header" data-reveal-item>
+		<div class="section-header-row">
+							<h2 class="section-header-title text-reveal" style="--text-i: 0">Gatecrashes</h2>
+								</div>
+					<div class="section-header-caption font-size-intro-medium rich-text text-reveal" style="--text-i: 1"><p>GATECRASHES is a series of new artistic offers that will include exclusive events throughout the year featuring Ireland’s best talent. Showcasing a broad range of artists, Gatecrashes is a new way to experience live performance at the Gate Theatre.</p>
+</div>
+			</div>
+					<div class="content-cards-grid content-cards-four padding-top-32" data-reveal-group>
+																							<article class="content-card hover-card" aria-labelledby="card-title-7" data-reveal-item>
+							<a href="https://gatetheatre.ie/shows/the-soldiers-tale-2027/" tabindex="-1" aria-hidden="true" class="show-card-media hover-card-media">
+								<span class="image-placeholder content-card-image shutter-reveal" aria-hidden="true"><span class="image-placeholder-inner"><span class="image-placeholder-label" style="--label-chars: 9">The Soldier&#039;s Tale</span></span></span>																	<span class="show-card-tags"><span class="tag tag-accent">Now on sale</span></span>
+															</a>
+							<div class="show-card-text padding-top-16">
+																	<div class="font-label font-size-subheading text-reveal" style="--text-i: 0">28-30 January</div>
+																									<h3 id="card-title-7" class="font-display font-size-small text-reveal" style="--text-i: 1">
+																					<a href="https://gatetheatre.ie/shows/the-soldiers-tale-2027/">The Soldier&#039;s Tale</a>
+																			</h3>
+																																	<p class="visually-hidden">Now on sale</p>
+																									<div class="font-serif font-size-intro-small card-text rich-text text-reveal" style="--text-i: 2"><p><span class="TextRun MacChromeBold SCXW232323531 BCX0" data-contrast="none" lang="EN-US" xml:lang="EN-US"><span class="NormalTextRun SCXW232323531 BCX0" data-ccp-parastyle="No Spacing">From the </span><span class="NormalTextRun SpellingErrorV2Themed SCXW232323531 BCX0" data-ccp-parastyle="No Spacing">Fews</span> <span class="NormalTextRun SCXW232323531 BCX0" data-ccp-parastyle="No Spacing">Ensemble </span><span class="NormalTextRun SCXW232323531 BCX0" data-ccp-parastyle="No Spacing">with </span><span class="NormalTextRun SCXW232323531 BCX0" data-ccp-parastyle="No Spacing">Ciarán </span><span class="NormalTextRun SCXW232323531 BCX0" data-ccp-parastyle="No Spacing">Hinds</span></span><span class="EOP Selected SCXW232323531 BCX0" data-ccp-props="{&quot;134233118&quot;:true,&quot;201341983&quot;:0,&quot;335551550&quot;:2,&quot;335551620&quot;:2,&quot;335559739&quot;:0,&quot;335559740&quot;:240}"> </span></p>
+</div>
+															</div>
+						</article>
+														</div>
+			</div>
+		</div>
+	</div>
+</section>
+            
+<section class="container-fluid link-cards link-cards-black">
+	<div class="row">
+		<div class="col-12 p-0">
+			<div class="padding-inline-32 padding-bottom-96">
+													<div class="link-cards-grid" data-reveal-group>
+																											<a href="https://gatetheatre.ie/your-visit/" class="link-card" data-reveal-item>
+								<div class="link-card-inner">
+																	<span class="link-card-kicker">What to expect</span>
+																<span class="link-card-title font-display font-size-small">First time at the Gate?</span>
+																	<div class="link-card-text rich-text"><p>Everything you need to know before your visit!</p>
+</div>
+																<span class="link-card-arrow"><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></span>
+								</div>
+							</a>
+																											<a href="https://gatetheatre.ie/memberships-online/" class="link-card" data-reveal-item>
+								<div class="link-card-inner">
+																<span class="link-card-title font-display font-size-small">Membership</span>
+																	<div class="link-card-text rich-text"><p>As a registered charity, we are inviting our loyal audience to help us realise our vision of an Open Gate where every person has access to great theatre.</p>
+<p>Avail of reduced ticket prices, priority booking, exclusive behind-the-scenes access and more!</p>
+</div>
+																<span class="link-card-arrow"><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></span>
+								</div>
+							</a>
+											</div>
+							</div>
+		</div>
+	</div>
+</section>
+            
+<section class="container-fluid link-cards link-cards-accent">
+	<div class="row">
+		<div class="col-12 p-0">
+			<div class="padding-inline-32 padding-bottom-96">
+									<h2 class="link-cards-title padding-bottom-32 padding-top-32">Explore more</h2>
+													<div class="link-cards-grid" data-reveal-group>
+																											<a href="https://gatetheatre.ie/get-involved/" class="link-card" data-reveal-item>
+								<div class="link-card-inner">
+																<span class="link-card-title font-display font-size-small">Gateways</span>
+																	<div class="link-card-text rich-text"><p>Learn more about the community engaement programme at the Gate Theatre.</p>
+</div>
+																<span class="link-card-arrow"><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></span>
+								</div>
+							</a>
+																											<a href="https://gatetheatre.ie/news/" class="link-card" data-reveal-item>
+								<div class="link-card-inner">
+																<span class="link-card-title font-display font-size-small">News</span>
+																	<div class="link-card-text rich-text"><p>Keep up to date with Gate Theatre news, conversations with the artists and exclusive behind-the-scene content from in and around the building.</p>
+</div>
+																<span class="link-card-arrow"><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></span>
+								</div>
+							</a>
+																											<a href="https://gatetheatre.ie/about-us/" class="link-card" data-reveal-item>
+								<div class="link-card-inner">
+																<span class="link-card-title font-display font-size-small">Work with us</span>
+																	<div class="link-card-text rich-text"><p>See any current vacancies at the Gate Theatre</p>
+</div>
+																<span class="link-card-arrow"><svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></span>
+								</div>
+							</a>
+											</div>
+							</div>
+		</div>
+	</div>
+</section>
+    
+    
+</main>
+
+
+
+<footer class="site-footer">
+				<div class="container-fluid site-footer-newsletter">
+			<div class="row">
+				<div class="col-12 p-0">
+					<div class="padding-32 padding-bottom-64">
+						<div class="row g-0 site-footer-newsletter-inner padding-top-16">
+							<div class="col-lg-6 col-12 p-0">
+																	<h2 class="font-size-small">Stay in touch</h2>
+															</div>
+							<div class="col-lg-5 offset-lg-1 col-12 p-0">
+																	<div class="font-size-body-large site-footer-newsletter-text"><p>Be the first to find out about exclusive production information and ticket releases!</p>
+</div>
+																								<div class="site-footer-signup padding-top-32" id="stay-in-touch">
+																													<form class="gate-signup" action="https://system.spektrix.com/thegatedublin/website/secure/signup.aspx" method="post">
+											<input type="hidden" name="ReturnUrl" value="https://gatetheatre.ie/whats-on/?signup=true#stay-in-touch">
+											<div class="gate-signup-fields">
+												<label class="gate-signup-field"><span class="visually-hidden">First name</span><input name="FirstName" type="text" autocomplete="given-name" placeholder="First name" required></label>
+												<label class="gate-signup-field"><span class="visually-hidden">Last name</span><input name="LastName" type="text" autocomplete="family-name" placeholder="Last name" required></label>
+												<label class="gate-signup-field gate-signup-email"><span class="visually-hidden">Email address</span><input name="Email" type="email" autocomplete="email" placeholder="Your email address" spellcheck="false" required></label>
+											</div>
+											<button type="submit" class="tag tag-black">Subscribe</button>
+										</form>
+																	</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	
+	<div class="container-fluid site-footer-main">
+				<div class="site-footer-upper">
+		<span class="site-footer-wordmark" aria-hidden="true"></span>
+		<div class="row site-footer-top">
+			<div class="col-lg-10 col-12 p-0">
+				<div class="padding-inline-32 padding-top-64">
+											<nav aria-label="Footer">
+							<ul id="menu-footer" class="menu site-footer-menu"><li id="menu-item-337" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item menu-item-337"><a href="https://gatetheatre.ie/whats-on/" aria-current="page">What’s On</a></li>
+<li id="menu-item-338" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-338"><a href="https://gatetheatre.ie/get-involved/">Get Involved</a></li>
+<li id="menu-item-339" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-339"><a href="https://gatetheatre.ie/your-visit/">Visit Us</a></li>
+<li id="menu-item-340" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-340"><a href="https://gatetheatre.ie/stories/">News</a></li>
+<li id="menu-item-341" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-341"><a href="https://gatetheatre.ie/join-give/">Join &#038; Give</a></li>
+<li id="menu-item-342" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-342"><a href="https://gatetheatre.ie/about-us/">About Us</a></li>
+<li id="menu-item-343" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-343"><a href="https://gatetheatre.ie/about-us/#section-work-with-us">Jobs</a></li>
+<li id="menu-item-1673" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1673"><a href="https://gatetheatre.ie/governance/">Governance</a></li>
+</ul>						</nav>
+									</div>
+			</div>
+			<div class="col-lg-2 col-12 p-0">
+				<div class="padding-inline-32 padding-top-64">
+											<nav aria-label="Social">
+						<ul id="menu-social-1" class="menu site-footer-social"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-344"><a href="https://www.instagram.com/gatetheatredublin/">Instagram</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-346"><a href="https://www.facebook.com/gatetheatredublin/">Facebook</a></li>
+</ul>						</nav>
+									</div>
+			</div>
+		</div>
+
+					<div class="row site-footer-contact">
+				<div class="col-lg-3 col-md-4 col-12 p-0">
+					<div class="padding-inline-32 site-footer-contact-inner">
+													<div class="site-footer-office">
+																	<div class="site-footer-office-title">Location</div>
+																																		<div class="site-footer-office-details padding-top-16"><p>Cavendish Row, Parnell Square East, Rotunda, Dublin 1, D01 WY26</p>
+</div>
+															</div>
+													<div class="site-footer-office">
+																	<div class="site-footer-office-title">Box office</div>
+																																		<div class="site-footer-office-details padding-top-16"><p>+353 1 874 4045<br>
+<a href="mailto:boxoffice@gate-theatre.ie">boxoffice@gate-theatre.ie</a></p>
+<p>Monday: 10am &#8211; 6pm<br>
+Tuesday–Friday: 10am &#8211; 6pm<br>
+Saturday: 11am &#8211; 6pm<br>
+Sunday: 11am &#8211; 3pm</p>
+</div>
+															</div>
+											</div>
+				</div>
+			</div>
+				</div>
+
+		<div class="row site-footer-bottom">
+			<div class="col-12 p-0">
+				<div class="padding-32">
+					<div class="site-footer-bottom-inner">
+						<div class="site-footer-small">
+							<div class="site-footer-small-row">
+								<span>&copy; Copyright 2026 Gate Theatre Dublin</span>
+								<span>Site by <a href="https://unthink.ie" target="_blank" rel="noopener">Unthink</a></span>
+							</div>
+															<nav aria-label="Legal">
+								<ul id="menu-legal" class="menu site-footer-legal"><li id="menu-item-347" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-347"><a href="https://gatetheatre.ie/terms-and-conditions/">Terms &#038; Conditions</a></li>
+<li id="menu-item-348" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-348"><a href="https://gatetheatre.ie/cookie-policy/">Cookies Policy</a></li>
+<li id="menu-item-349" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-349"><a href="https://gatetheatre.ie/privacy-statement/">Privacy Statement</a></li>
+<li id="menu-item-957" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-957"><a href="https://gatetheatre.ie/accessibility-statement/">Accessibility Statement</a></li>
+</ul>								</nav>
+													</div>
+																		<div class="site-footer-partners">
+															<img src="https://gatetheatre.ie/wp-content/themes/gate/assets/images/logos/partner-logo-1.webp" alt="The Arts Council - Funding Theatre" width="468" height="180" loading="lazy" decoding="async">
+															<img src="https://gatetheatre.ie/wp-content/themes/gate/assets/images/logos/partner-logo-2.webp" alt="Project Ireland 2040" width="468" height="180" loading="lazy" decoding="async">
+															<img src="https://gatetheatre.ie/wp-content/themes/gate/assets/images/logos/partner-logo-3.webp" alt="Department of Culture, Communications and Sport" width="566" height="180" loading="lazy" decoding="async">
+													</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>
+
+
+<div class="quick-book" data-production="0" hidden>
+<button class="quick-book__toggle" type="button" aria-expanded="false" aria-controls="quick-book-panel">Quick book</button>
+<section class="quick-book__panel" id="quick-book-panel" aria-label="Quick book" hidden>
+  <p class="quick-book__title" aria-hidden="true">Quick book</p>
+<details class="quick-book__section" data-shows open><summary>Show <span class="quick-book__selection" data-show-label></span></summary><div class="quick-book__options" data-show-options role="group" aria-label="Choose a show"></div></details>
+<details class="quick-book__section" data-dates><summary>Date <span class="quick-book__selection" data-date-label></span></summary><div class="quick-book__options" data-date-options role="group" aria-label="Choose a performance"><p>Choose a show first.</p></div></details>
+<p class="quick-book__status" role="status" aria-live="polite" style="height: 0px !important;"></p>
+<p class="quick-book__message" data-message hidden></p>
+
+<button class="quick-book__book" type="button" disabled>Book now<svg viewBox="26 -745 894 756" aria-hidden="true" focusable="false"><path transform="scale(1,-1)" fill="currentColor" d="M26 265H433L579 267L424 112L547 -11L920 362V372L547 745L424 622L579 467L433 469H26Z"/></svg></button>
+<small class="quick-book__note" aria-hidden="true" style="height: 0px !important; opacity: 0 !important;">Dublin time. Availability is confirmed when selecting seats.</small>
+</section>
+<script type="application/json" data-quick-book-data>{"shows":[{"id":360,"title":"A Raisin in the Sun"},{"id":581,"title":"End Times"},{"id":1723,"title":"Gatecrashes: The Soldier\u2019s Tale"},{"id":434,"title":"It\u2019s A Wonderful Life"},{"id":356,"title":"Mary Jane"},{"id":354,"title":"Mrs. Warren\u2019s Profession"},{"id":358,"title":"Philadelphia, Here I Come!"}],"dates":{"360":[{"timestamp":1822415400,"date":"Fri 1 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132001"},{"timestamp":1822501800,"date":"Sat 2 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132002"},{"timestamp":1822674600,"date":"Mon 4 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132003"},{"timestamp":1822761000,"date":"Tue 5 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132004"},{"timestamp":1822847400,"date":"Wed 6 October 2027 \u00b7 7:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1822933800,"date":"Thu 7 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132401"},{"timestamp":1823020200,"date":"Fri 8 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132402"},{"timestamp":1823086800,"date":"Sat 9 October 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132801"},{"timestamp":1823106600,"date":"Sat 9 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132403"},{"timestamp":1823279400,"date":"Mon 11 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132601"},{"timestamp":1823365800,"date":"Tue 12 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132602"},{"timestamp":1823452200,"date":"Wed 13 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132603"},{"timestamp":1823538600,"date":"Thu 14 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132404"},{"timestamp":1823625000,"date":"Fri 15 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132405"},{"timestamp":1823691600,"date":"Sat 16 October 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132802"},{"timestamp":1823711400,"date":"Sat 16 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132406"},{"timestamp":1823884200,"date":"Mon 18 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133001"},{"timestamp":1823970600,"date":"Tue 19 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133002"},{"timestamp":1824057000,"date":"Wed 20 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133003"},{"timestamp":1824143400,"date":"Thu 21 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133201"},{"timestamp":1824229800,"date":"Fri 22 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133202"},{"timestamp":1824296400,"date":"Sat 23 October 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132604"},{"timestamp":1824316200,"date":"Sat 23 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133203"},{"timestamp":1824489000,"date":"Mon 25 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133004"},{"timestamp":1824575400,"date":"Tue 26 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133005"},{"timestamp":1824661800,"date":"Wed 27 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133006"},{"timestamp":1824748200,"date":"Thu 28 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133204"},{"timestamp":1824834600,"date":"Fri 29 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133205"},{"timestamp":1824901200,"date":"Sat 30 October 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132605"},{"timestamp":1824921000,"date":"Sat 30 October 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133206"},{"timestamp":1825097400,"date":"Mon 1 November 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133007"},{"timestamp":1825183800,"date":"Tue 2 November 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133008"},{"timestamp":1825270200,"date":"Wed 3 November 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133009"},{"timestamp":1825356600,"date":"Thu 4 November 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133207"},{"timestamp":1825443000,"date":"Fri 5 November 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133208"},{"timestamp":1825509600,"date":"Sat 6 November 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=132606"},{"timestamp":1825529400,"date":"Sat 6 November 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=360\u0026performance=133209"}],"581":[{"timestamp":1802374200,"date":"Thu 11 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128201"},{"timestamp":1802460600,"date":"Fri 12 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128202"},{"timestamp":1802547000,"date":"Sat 13 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128203"},{"timestamp":1802719800,"date":"Mon 15 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128204"},{"timestamp":1802806200,"date":"Tue 16 February 2027 \u00b7 7:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1802892600,"date":"Wed 17 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128601"},{"timestamp":1802979000,"date":"Thu 18 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128801"},{"timestamp":1803065400,"date":"Fri 19 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128802"},{"timestamp":1803132000,"date":"Sat 20 February 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=129001"},{"timestamp":1803151800,"date":"Sat 20 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128803"},{"timestamp":1803324600,"date":"Mon 22 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128602"},{"timestamp":1803411000,"date":"Tue 23 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128603"},{"timestamp":1803497400,"date":"Wed 24 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128604"},{"timestamp":1803583800,"date":"Thu 25 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128804"},{"timestamp":1803670200,"date":"Fri 26 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128805"},{"timestamp":1803736800,"date":"Sat 27 February 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=129002"},{"timestamp":1803756600,"date":"Sat 27 February 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128806"},{"timestamp":1803929400,"date":"Mon 1 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128605"},{"timestamp":1804015800,"date":"Tue 2 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128606"},{"timestamp":1804102200,"date":"Wed 3 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128607"},{"timestamp":1804188600,"date":"Thu 4 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128807"},{"timestamp":1804275000,"date":"Fri 5 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128808"},{"timestamp":1804341600,"date":"Sat 6 March 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=129003"},{"timestamp":1804361400,"date":"Sat 6 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128809"},{"timestamp":1804534200,"date":"Mon 8 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128608"},{"timestamp":1804620600,"date":"Tue 9 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128609"},{"timestamp":1804707000,"date":"Wed 10 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128610"},{"timestamp":1804793400,"date":"Thu 11 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128810"},{"timestamp":1804879800,"date":"Fri 12 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128811"},{"timestamp":1804946400,"date":"Sat 13 March 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=129004"},{"timestamp":1804966200,"date":"Sat 13 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128812"},{"timestamp":1805139000,"date":"Mon 15 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128611"},{"timestamp":1805225400,"date":"Tue 16 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128612"},{"timestamp":1805311800,"date":"Wed 17 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128613"},{"timestamp":1805398200,"date":"Thu 18 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128813"},{"timestamp":1805484600,"date":"Fri 19 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128814"},{"timestamp":1805551200,"date":"Sat 20 March 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=129005"},{"timestamp":1805571000,"date":"Sat 20 March 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=581\u0026performance=128815"}],"1723":[{"timestamp":1801164600,"date":"Thu 28 January 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=1723\u0026performance=133401"},{"timestamp":1801251000,"date":"Fri 29 January 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=1723\u0026performance=133402"},{"timestamp":1801317600,"date":"Sat 30 January 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=1723\u0026performance=133601"},{"timestamp":1801337400,"date":"Sat 30 January 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=1723\u0026performance=133403"}],"434":[{"timestamp":1797080400,"date":"Sat 12 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797100200,"date":"Sat 12 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797166800,"date":"Sun 13 December 2026 \u00b7 1:00pm","label":"Limited availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=434\u0026performance=122206"},{"timestamp":1797359400,"date":"Tue 15 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797426000,"date":"Wed 16 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797445800,"date":"Wed 16 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797532200,"date":"Thu 17 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797618600,"date":"Fri 18 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797685200,"date":"Sat 19 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797705000,"date":"Sat 19 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797771600,"date":"Sun 20 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797944400,"date":"Tue 22 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1797964200,"date":"Tue 22 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798050600,"date":"Wed 23 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798117200,"date":"Thu 24 December 2026 \u00b7 1:00pm","label":"Limited availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=434\u0026performance=121004"},{"timestamp":1798376400,"date":"Sun 27 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798396200,"date":"Sun 27 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798549200,"date":"Tue 29 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798569000,"date":"Tue 29 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798655400,"date":"Wed 30 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798722000,"date":"Thu 31 December 2026 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798741800,"date":"Thu 31 December 2026 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798894800,"date":"Sat 2 January 2027 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798914600,"date":"Sat 2 January 2027 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1798981200,"date":"Sun 3 January 2027 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799173800,"date":"Tue 5 January 2027 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799240400,"date":"Wed 6 January 2027 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799260200,"date":"Wed 6 January 2027 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799346600,"date":"Thu 7 January 2027 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799433000,"date":"Fri 8 January 2027 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799499600,"date":"Sat 9 January 2027 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799519400,"date":"Sat 9 January 2027 \u00b7 6:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1799586000,"date":"Sun 10 January 2027 \u00b7 1:00pm","label":"Sold out","bookable":false,"url":""}],"356":[{"timestamp":1811442600,"date":"Thu 27 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130401"},{"timestamp":1811529000,"date":"Fri 28 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130402"},{"timestamp":1811615400,"date":"Sat 29 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130403"},{"timestamp":1811788200,"date":"Mon 31 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130404"},{"timestamp":1811874600,"date":"Tue 1 June 2027 \u00b7 7:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1811961000,"date":"Wed 2 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130202"},{"timestamp":1812047400,"date":"Thu 3 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130801"},{"timestamp":1812133800,"date":"Fri 4 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130802"},{"timestamp":1812200400,"date":"Sat 5 June 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=131001"},{"timestamp":1812220200,"date":"Sat 5 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130803"},{"timestamp":1812393000,"date":"Mon 7 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130203"},{"timestamp":1812479400,"date":"Tue 8 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130204"},{"timestamp":1812565800,"date":"Wed 9 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130205"},{"timestamp":1812652200,"date":"Thu 10 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130804"},{"timestamp":1812738600,"date":"Fri 11 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130805"},{"timestamp":1812805200,"date":"Sat 12 June 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=131002"},{"timestamp":1812825000,"date":"Sat 12 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130806"},{"timestamp":1812997800,"date":"Mon 14 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130206"},{"timestamp":1813084200,"date":"Tue 15 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130207"},{"timestamp":1813170600,"date":"Wed 16 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130208"},{"timestamp":1813257000,"date":"Thu 17 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130807"},{"timestamp":1813343400,"date":"Fri 18 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130808"},{"timestamp":1813410000,"date":"Sat 19 June 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=131003"},{"timestamp":1813429800,"date":"Sat 19 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130809"},{"timestamp":1813602600,"date":"Mon 21 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130209"},{"timestamp":1813689000,"date":"Tue 22 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130210"},{"timestamp":1813775400,"date":"Wed 23 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130211"},{"timestamp":1813861800,"date":"Thu 24 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130810"},{"timestamp":1813948200,"date":"Fri 25 June 2027 \u00b7 7:30pm","label":"Not currently on sale","bookable":false,"url":""},{"timestamp":1814014800,"date":"Sat 26 June 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=131004"},{"timestamp":1814034600,"date":"Sat 26 June 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=356\u0026performance=130812"}],"354":[{"timestamp":1806690600,"date":"Fri 2 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129201"},{"timestamp":1806777000,"date":"Sat 3 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129202"},{"timestamp":1806949800,"date":"Mon 5 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129203"},{"timestamp":1807036200,"date":"Tue 6 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129204"},{"timestamp":1807122600,"date":"Wed 7 April 2027 \u00b7 7:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1807209000,"date":"Thu 8 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129601"},{"timestamp":1807295400,"date":"Fri 9 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130001"},{"timestamp":1807362000,"date":"Sat 10 April 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129416"},{"timestamp":1807381800,"date":"Sat 10 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130002"},{"timestamp":1807554600,"date":"Mon 12 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129401"},{"timestamp":1807641000,"date":"Tue 13 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129402"},{"timestamp":1807707600,"date":"Wed 14 April 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130201"},{"timestamp":1807727400,"date":"Wed 14 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129403"},{"timestamp":1807813800,"date":"Thu 15 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130003"},{"timestamp":1807900200,"date":"Fri 16 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130004"},{"timestamp":1807966800,"date":"Sat 17 April 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129417"},{"timestamp":1807986600,"date":"Sat 17 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130005"},{"timestamp":1808159400,"date":"Mon 19 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129404"},{"timestamp":1808245800,"date":"Tue 20 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129405"},{"timestamp":1808312400,"date":"Wed 21 April 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129801"},{"timestamp":1808332200,"date":"Wed 21 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129406"},{"timestamp":1808418600,"date":"Thu 22 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130006"},{"timestamp":1808505000,"date":"Fri 23 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130007"},{"timestamp":1808571600,"date":"Sat 24 April 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129418"},{"timestamp":1808591400,"date":"Sat 24 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130008"},{"timestamp":1808764200,"date":"Mon 26 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129407"},{"timestamp":1808850600,"date":"Tue 27 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129408"},{"timestamp":1808917200,"date":"Wed 28 April 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129802"},{"timestamp":1808937000,"date":"Wed 28 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129409"},{"timestamp":1809023400,"date":"Thu 29 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130009"},{"timestamp":1809109800,"date":"Fri 30 April 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130010"},{"timestamp":1809176400,"date":"Sat 1 May 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129419"},{"timestamp":1809196200,"date":"Sat 1 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130011"},{"timestamp":1809369000,"date":"Mon 3 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129410"},{"timestamp":1809455400,"date":"Tue 4 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129411"},{"timestamp":1809522000,"date":"Wed 5 May 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129803"},{"timestamp":1809541800,"date":"Wed 5 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129412"},{"timestamp":1809628200,"date":"Thu 6 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130012"},{"timestamp":1809714600,"date":"Fri 7 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130013"},{"timestamp":1809781200,"date":"Sat 8 May 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129420"},{"timestamp":1809801000,"date":"Sat 8 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130014"},{"timestamp":1809973800,"date":"Mon 10 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129413"},{"timestamp":1810060200,"date":"Tue 11 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129414"},{"timestamp":1810126800,"date":"Wed 12 May 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129804"},{"timestamp":1810146600,"date":"Wed 12 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=129415"},{"timestamp":1810233000,"date":"Thu 13 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=130015"},{"timestamp":1810319400,"date":"Fri 14 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=133210"},{"timestamp":1810386000,"date":"Sat 15 May 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=133801"},{"timestamp":1810405800,"date":"Sat 15 May 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=354\u0026performance=133211"}],"358":[{"timestamp":1815157800,"date":"Fri 9 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130602"},{"timestamp":1815244200,"date":"Sat 10 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130603"},{"timestamp":1815417000,"date":"Mon 12 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130604"},{"timestamp":1815503400,"date":"Tue 13 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130605"},{"timestamp":1815589800,"date":"Wed 14 July 2027 \u00b7 7:30pm","label":"Sold out","bookable":false,"url":""},{"timestamp":1815676200,"date":"Thu 15 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130405"},{"timestamp":1815762600,"date":"Fri 16 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130406"},{"timestamp":1815829200,"date":"Sat 17 July 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131801"},{"timestamp":1815849000,"date":"Sat 17 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130407"},{"timestamp":1816021800,"date":"Mon 19 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131401"},{"timestamp":1816108200,"date":"Tue 20 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131402"},{"timestamp":1816174800,"date":"Wed 21 July 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131601"},{"timestamp":1816194600,"date":"Wed 21 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131403"},{"timestamp":1816281000,"date":"Thu 22 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130408"},{"timestamp":1816367400,"date":"Fri 23 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130409"},{"timestamp":1816434000,"date":"Sat 24 July 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131802"},{"timestamp":1816453800,"date":"Sat 24 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130410"},{"timestamp":1816626600,"date":"Mon 26 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131404"},{"timestamp":1816713000,"date":"Tue 27 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131405"},{"timestamp":1816779600,"date":"Wed 28 July 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131602"},{"timestamp":1816799400,"date":"Wed 28 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131406"},{"timestamp":1816885800,"date":"Thu 29 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130411"},{"timestamp":1816972200,"date":"Fri 30 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130412"},{"timestamp":1817038800,"date":"Sat 31 July 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131803"},{"timestamp":1817058600,"date":"Sat 31 July 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130413"},{"timestamp":1817231400,"date":"Mon 2 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131407"},{"timestamp":1817317800,"date":"Tue 3 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131408"},{"timestamp":1817384400,"date":"Wed 4 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131603"},{"timestamp":1817404200,"date":"Wed 4 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131409"},{"timestamp":1817490600,"date":"Thu 5 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130414"},{"timestamp":1817577000,"date":"Fri 6 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130415"},{"timestamp":1817643600,"date":"Sat 7 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131804"},{"timestamp":1817663400,"date":"Sat 7 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130416"},{"timestamp":1817836200,"date":"Mon 9 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131410"},{"timestamp":1817922600,"date":"Tue 10 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131411"},{"timestamp":1817989200,"date":"Wed 11 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131604"},{"timestamp":1818009000,"date":"Wed 11 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131412"},{"timestamp":1818095400,"date":"Thu 12 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130417"},{"timestamp":1818181800,"date":"Fri 13 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130418"},{"timestamp":1818248400,"date":"Sat 14 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131805"},{"timestamp":1818268200,"date":"Sat 14 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130419"},{"timestamp":1818441000,"date":"Mon 16 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131413"},{"timestamp":1818527400,"date":"Tue 17 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131414"},{"timestamp":1818594000,"date":"Wed 18 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131605"},{"timestamp":1818613800,"date":"Wed 18 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131415"},{"timestamp":1818700200,"date":"Thu 19 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130420"},{"timestamp":1818786600,"date":"Fri 20 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130421"},{"timestamp":1818853200,"date":"Sat 21 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131806"},{"timestamp":1818873000,"date":"Sat 21 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130422"},{"timestamp":1819045800,"date":"Mon 23 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131416"},{"timestamp":1819132200,"date":"Tue 24 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131417"},{"timestamp":1819198800,"date":"Wed 25 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131606"},{"timestamp":1819218600,"date":"Wed 25 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131418"},{"timestamp":1819305000,"date":"Thu 26 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130423"},{"timestamp":1819391400,"date":"Fri 27 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130424"},{"timestamp":1819458000,"date":"Sat 28 August 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131807"},{"timestamp":1819477800,"date":"Sat 28 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130425"},{"timestamp":1819650600,"date":"Mon 30 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131419"},{"timestamp":1819737000,"date":"Tue 31 August 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131420"},{"timestamp":1819803600,"date":"Wed 1 September 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131607"},{"timestamp":1819823400,"date":"Wed 1 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131421"},{"timestamp":1819909800,"date":"Thu 2 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130426"},{"timestamp":1819996200,"date":"Fri 3 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130427"},{"timestamp":1820062800,"date":"Sat 4 September 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131808"},{"timestamp":1820082600,"date":"Sat 4 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130428"},{"timestamp":1820255400,"date":"Mon 6 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131422"},{"timestamp":1820341800,"date":"Tue 7 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131423"},{"timestamp":1820408400,"date":"Wed 8 September 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131608"},{"timestamp":1820428200,"date":"Wed 8 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131424"},{"timestamp":1820514600,"date":"Thu 9 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130429"},{"timestamp":1820601000,"date":"Fri 10 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130430"},{"timestamp":1820667600,"date":"Sat 11 September 2027 \u00b7 2:00pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=131809"},{"timestamp":1820687400,"date":"Sat 11 September 2027 \u00b7 7:30pm","label":"Good availability","bookable":true,"url":"https:\/\/gatetheatre.ie\/book\/?production=358\u0026performance=130431"}]},"error":""}</script>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.querySelector('.quick-book');
+  if (!root) return;
+  const find = selector => root.querySelector(selector);
+  const toggle = find('.quick-book__toggle'), panel = find('.quick-book__panel');
+  const shows = find('[data-show-options]'), dates = find('[data-date-options]');
+  const status = find('.quick-book__status'), book = find('.quick-book__book'), message = find('[data-message]');
+  // Shown on screen as well as announced: failures and "nothing to book".
+  const notice = text => { message.textContent = text; message.hidden = !text; };
+  const payload = JSON.parse(find('[data-quick-book-data]').textContent);
+  let loaded = false, selectedShow = null, selectedURL = '';
+  const safeURL = value => { try { const url = new URL(value, location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
+  function resetBooking() { selectedURL = ''; book.disabled = true; find('[data-date-label]').textContent = ''; }
+  async function request(production) {
+    if (payload.error) throw new Error(payload.error);
+    if (!production) return { shows: payload.shows };
+    const rows = payload.dates[production];
+    if (!Array.isArray(rows)) throw new Error('Dates are temporarily unavailable for this show. Please refresh the page to try again.');
+    return { dates: rows };
+  }
+  function option(text, callback, disabled = false) {
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = 'quick-book__option'; button.textContent = text;
+    button.disabled = disabled; button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', callback); return button;
+  }
+  function failure(error) {
+    status.textContent = error.name === 'AbortError' ? 'Loading interrupted. Please try again.' : error.message;
+    notice(status.textContent);
+
+  }
+  async function loadDates(show) {
+    selectedShow = show; resetBooking();
+    find('[data-show-label]').textContent = show.title;
+    shows.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.id === String(show.id))));
+    find('[data-shows]').open = false; find('[data-dates]').open = true;
+    dates.replaceChildren(); status.textContent = 'Loading dates…'; notice('');
+    panel.setAttribute('aria-busy', 'true');
+    try {
+      const data = await request(show.id); if (!data) return;
+      for (const date of data.dates) {
+        const url = safeURL(date.url);
+        const button = option(`${date.date}${date.label ? ' — ' + date.label : ''}`, () => {
+          dates.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+          selectedURL = url; book.disabled = false;
+          find('[data-date-label]').textContent = date.date;
+          find('[data-dates]').open = false; status.textContent = 'Ready to book.';
+          book.focus();
+        }, !date.bookable || !url);
+        dates.append(button);
+      }
+      status.textContent = data.dates.length ? 'Choose an available performance.' : 'No upcoming dates are listed for this show.';
+      if (!data.dates.length) notice(status.textContent);
+    } catch (error) { failure(error); }
+    finally { panel.removeAttribute('aria-busy'); }
+  }
+  async function loadShows() {
+    status.textContent = 'Loading shows…';
+    try {
+      const data = await request(); if (!data) return;
+      shows.replaceChildren(); loaded = true;
+      for (const show of data.shows) {
+        const button = option(show.title, () => { loadDates(show); find('[data-dates] summary').focus(); });
+        button.dataset.id = show.id; shows.append(button);
+      }
+      status.textContent = data.shows.length ? 'Choose a show.' : 'No productions are listed yet.';
+      if (!data.shows.length) notice(status.textContent);
+      const current = data.shows.find(show => String(show.id) === root.dataset.production);
+      if (current) await loadDates(current);
+    } catch (error) { failure(error); }
+  }
+  // The header's Quick book opens the panel and becomes its tab: the panel
+  // hangs from the visible trigger's bottom right corner.
+  const triggers = [...document.querySelectorAll('[data-gate-quick-book]')];
+  function place() {
+    // In the phone menu it sits in the menu's flow - nothing to place.
+    if (root.classList.contains('is-in-menu')) { root.classList.remove('is-docked'); return; }
+    const trigger = triggers.find(t => t.offsetWidth);
+    // No trigger on screen (a phone, opened from the menu's Quick book,
+    // which closes the menu): the panel spans the page under the header.
+    const header = document.querySelector('.site-header');
+    root.classList.toggle('is-docked', !trigger);
+    if (!trigger) {
+      if (header) root.style.setProperty('--qb-top', `${header.getBoundingClientRect().bottom}px`);
+      root.style.removeProperty('--qb-right');
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    root.style.setProperty('--qb-top', `${rect.bottom}px`);
+    root.style.setProperty('--qb-right', `${document.documentElement.clientWidth - rect.right}px`);
+  }
+  function sync(open) {
+    // Every trigger keeps its own label (the header's Quick book, the
+    // phone menu's Quick book, the dashboard's Book again); aria-expanded
+    // says whether the panel is open.
+    triggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(open)));
+    if (open) place();
+  }
+  window.addEventListener('resize', () => { if (!panel.hidden) place(); });
+  // On the home page the header flies back down into the hero as you scroll
+  // up (js/script.js, .is-travelling): the panel closes then rather than
+  // being left hanging over the hero.
+  window.addEventListener('scroll', () => {
+    if (panel.hidden) return;
+    const header = document.querySelector('.site-header');
+    if (header && header.classList.contains('is-travelling') && !root.classList.contains('is-in-menu')) { close(); return; }
+    requestAnimationFrame(place);
+  }, { passive: true });
+  triggers.forEach(trigger => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', 'quick-book-panel');
+    trigger.addEventListener('click', event => {
+      event.stopPropagation();
+      // From the phone menu: the panel opens inside the menu, under its
+      // Quick book button, and the menu stays open (see .is-in-menu).
+      const menu = trigger.closest('.mobile-menu');
+      if (menu && panel.hidden) {
+        menu.insertBefore(root, trigger.nextSibling);
+        root.classList.add('is-in-menu');
+        root.inert = false;
+        // Lay it out shut first, so it grows open rather than appearing.
+        void root.offsetHeight;
+      }
+      toggle.click();
+    });
+  });
+  // Shown or hidden, with the classes the in-menu CSS reads (it folds the
+  // panel open and shut itself).
+  // Shutting, the menu's spare space stays below the panel until the fold
+  // has finished - moved back above it at once, it pushed the folding
+  // panel to the foot of the menu, so it seemed to vanish.
+  let unfold = null;
+  function show(open) {
+    panel.hidden = !open;
+    root.classList.toggle('is-open', open);
+    const menu = root.closest('.mobile-menu');
+    clearTimeout(unfold);
+    if (!menu) return;
+    if (open) { menu.classList.add('has-quick-book-open'); return; }
+    unfold = setTimeout(() => { if (panel.hidden) menu.classList.remove('has-quick-book-open'); }, 480);
+  }
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    show(open);
+    sync(open);
+    if (open && !loaded) loadShows();
+    // The panel is at the end of the page, after the footer, so focus is
+    // taken to it - otherwise a keyboard user would tab through the whole
+    // page to reach it (and from the phone menu, focus would be lost).
+    // preventScroll: while it folds open the panel is still short, and a
+    // plain focus() would scroll its contents up to reach the summary.
+    if (open) find('[data-shows] summary').focus({ preventScroll: true });
+  });
+  book.addEventListener('click', () => { if (selectedURL && !book.disabled) location.assign(selectedURL); });
+  function close() {
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    show(false); toggle.setAttribute('aria-expanded', 'false'); sync(false);
+  }
+  document.addEventListener('click', event => { if (!root.contains(event.target)) close(); });
+  // Escape closes it from anywhere while it is open, not only from inside it
+  // - and only it: in the phone menu, the menu stays open.
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || panel.hidden) return;
+    if (root.classList.contains('is-in-menu')) event.stopImmediatePropagation();
+    close(); (triggers.find(t => t.offsetWidth) || toggle).focus();
+  });
+  // When the phone menu closes, the panel closes with it and goes back to
+  // its place at the end of the page.
+  const home = document.createComment('quick-book');
+  root.parentNode.insertBefore(home, root);
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileMenu) new MutationObserver(() => {
+    if (!mobileMenu.hidden || !root.classList.contains('is-in-menu')) return;
+    close(); root.classList.remove('is-in-menu'); home.parentNode.insertBefore(root, home);
+  }).observe(mobileMenu, { attributes: true, attributeFilter: ['hidden'] });
+  // Tabbing out of the panel closes it, so it never sits over whatever
+  // takes focus next - unless focus goes back to the button that opened it.
+  root.addEventListener('focusout', event => {
+    const next = event.relatedTarget;
+    if (!panel.hidden && next && !root.contains(next) && !triggers.includes(next)) close();
+  });
+  root.hidden = false;
+})();
+
+</script>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/gate/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="bootstrap-js-js" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js?ver=5.3.3"></script>
+<script id="splide-js-js" src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js?ver=4.1.4"></script>
+<script id="gate-script-js" src="https://gatetheatre.ie/wp-content/themes/gate/js/script.js?ver=1794325231"></script>
+<script id="gate-spektrix-iframes-js" src="https://gatetheatre.ie/wp-content/themes/gate/js/spektrix-iframes.js?ver=1793625487"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://gatetheatre.ie/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=https://gatetheatre.ie/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+
+</html>

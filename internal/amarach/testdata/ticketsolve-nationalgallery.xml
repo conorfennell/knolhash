@@ -1,0 +1,3418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<venues>
+  <venue id="126562312">
+    <name>
+      <![CDATA[Clare Street groups entrance]]>
+    </name>
+    <shows>
+      <show id="873572570">
+        <name>
+          <![CDATA[Self Guided Group Visits Clare Street]]>
+        </name>
+        <description></description>
+        <event_category>Tours</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873572570/events</url>
+        <version>56852</version>
+        <tags>
+          <tag>clare_street</tag>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+          <tag>tour</tag>
+          <tag>visitor_experience</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/03fjpxxmw36r9np18dbeu8493orl/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/03fjpxxmw36r9np18dbeu8493orl/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/03fjpxxmw36r9np18dbeu8493orl/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128666379">
+            <name>
+              <![CDATA[12 Dec 2026 - 10:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:00:00+00:00</opening_time_iso>
+            <event_number>128666379</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666379</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666379.xml</url>
+            </feed>
+          </event><event id="128666424">
+            <name>
+              <![CDATA[12 Dec 2026 - 11:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:00:00+00:00</opening_time_iso>
+            <event_number>128666424</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666424</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666424.xml</url>
+            </feed>
+          </event><event id="128666477">
+            <name>
+              <![CDATA[12 Dec 2026 - 12:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:00:00+00:00</opening_time_iso>
+            <event_number>128666477</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666477</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666477.xml</url>
+            </feed>
+          </event><event id="128666530">
+            <name>
+              <![CDATA[12 Dec 2026 - 13:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:00:00+00:00</opening_time_iso>
+            <event_number>128666530</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666530</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666530.xml</url>
+            </feed>
+          </event><event id="128666585">
+            <name>
+              <![CDATA[12 Dec 2026 - 14:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:00:00+00:00</opening_time_iso>
+            <event_number>128666585</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666585</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666585.xml</url>
+            </feed>
+          </event><event id="128666639">
+            <name>
+              <![CDATA[12 Dec 2026 - 15:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:00:00+00:00</opening_time_iso>
+            <event_number>128666639</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666639</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666639.xml</url>
+            </feed>
+          </event><event id="128666692">
+            <name>
+              <![CDATA[12 Dec 2026 - 16:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T16:00:00+00:00</opening_time_iso>
+            <event_number>128666692</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666692</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666692.xml</url>
+            </feed>
+          </event><event id="128666420">
+            <name>
+              <![CDATA[13 Dec 2026 - 11:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:00:00+00:00</opening_time_iso>
+            <event_number>128666420</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666420</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666420.xml</url>
+            </feed>
+          </event><event id="128666474">
+            <name>
+              <![CDATA[13 Dec 2026 - 12:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:00:00+00:00</opening_time_iso>
+            <event_number>128666474</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666474</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666474.xml</url>
+            </feed>
+          </event><event id="128666526">
+            <name>
+              <![CDATA[13 Dec 2026 - 13:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:00:00+00:00</opening_time_iso>
+            <event_number>128666526</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666526</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666526.xml</url>
+            </feed>
+          </event><event id="128666581">
+            <name>
+              <![CDATA[13 Dec 2026 - 14:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T14:00:00+00:00</opening_time_iso>
+            <event_number>128666581</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666581</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666581.xml</url>
+            </feed>
+          </event><event id="128666634">
+            <name>
+              <![CDATA[13 Dec 2026 - 15:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T15:00:00+00:00</opening_time_iso>
+            <event_number>128666634</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666634</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666634.xml</url>
+            </feed>
+          </event><event id="128666689">
+            <name>
+              <![CDATA[13 Dec 2026 - 16:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T16:00:00+00:00</opening_time_iso>
+            <event_number>128666689</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666689</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666689.xml</url>
+            </feed>
+          </event><event id="128666447">
+            <name>
+              <![CDATA[14 Dec 2026 - 11:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T11:00:00+00:00</opening_time_iso>
+            <event_number>128666447</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666447</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666447.xml</url>
+            </feed>
+          </event><event id="128666496">
+            <name>
+              <![CDATA[14 Dec 2026 - 12:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T12:00:00+00:00</opening_time_iso>
+            <event_number>128666496</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666496</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666496.xml</url>
+            </feed>
+          </event><event id="128666544">
+            <name>
+              <![CDATA[14 Dec 2026 - 13:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T13:00:00+00:00</opening_time_iso>
+            <event_number>128666544</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666544</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666544.xml</url>
+            </feed>
+          </event><event id="128666605">
+            <name>
+              <![CDATA[14 Dec 2026 - 14:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T14:00:00+00:00</opening_time_iso>
+            <event_number>128666605</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666605</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666605.xml</url>
+            </feed>
+          </event><event id="128666650">
+            <name>
+              <![CDATA[14 Dec 2026 - 15:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T15:00:00+00:00</opening_time_iso>
+            <event_number>128666650</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666650</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666650.xml</url>
+            </feed>
+          </event><event id="128666704">
+            <name>
+              <![CDATA[14 Dec 2026 - 16:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T16:00:00+00:00</opening_time_iso>
+            <event_number>128666704</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666704</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666704.xml</url>
+            </feed>
+          </event><event id="128666393">
+            <name>
+              <![CDATA[15 Dec 2026 - 10:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T10:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T10:00:00+00:00</opening_time_iso>
+            <event_number>128666393</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666393</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666393.xml</url>
+            </feed>
+          </event><event id="128666442">
+            <name>
+              <![CDATA[15 Dec 2026 - 11:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T11:00:00+00:00</opening_time_iso>
+            <event_number>128666442</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666442</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666442.xml</url>
+            </feed>
+          </event><event id="128666494">
+            <name>
+              <![CDATA[15 Dec 2026 - 12:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T12:00:00+00:00</opening_time_iso>
+            <event_number>128666494</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666494</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666494.xml</url>
+            </feed>
+          </event><event id="128666549">
+            <name>
+              <![CDATA[15 Dec 2026 - 13:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T13:00:00+00:00</opening_time_iso>
+            <event_number>128666549</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666549</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666549.xml</url>
+            </feed>
+          </event><event id="128666610">
+            <name>
+              <![CDATA[15 Dec 2026 - 14:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T14:00:00+00:00</opening_time_iso>
+            <event_number>128666610</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666610</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666610.xml</url>
+            </feed>
+          </event><event id="128666654">
+            <name>
+              <![CDATA[15 Dec 2026 - 15:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T15:00:00+00:00</opening_time_iso>
+            <event_number>128666654</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666654</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666654.xml</url>
+            </feed>
+          </event><event id="128666712">
+            <name>
+              <![CDATA[15 Dec 2026 - 16:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T16:00:00+00:00</opening_time_iso>
+            <event_number>128666712</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666712</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666712.xml</url>
+            </feed>
+          </event><event id="128666390">
+            <name>
+              <![CDATA[16 Dec 2026 - 10:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T10:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T10:00:00+00:00</opening_time_iso>
+            <event_number>128666390</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666390</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666390.xml</url>
+            </feed>
+          </event><event id="128666438">
+            <name>
+              <![CDATA[16 Dec 2026 - 11:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T11:00:00+00:00</opening_time_iso>
+            <event_number>128666438</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666438</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666438.xml</url>
+            </feed>
+          </event><event id="128666490">
+            <name>
+              <![CDATA[16 Dec 2026 - 12:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T12:00:00+00:00</opening_time_iso>
+            <event_number>128666490</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666490</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666490.xml</url>
+            </feed>
+          </event><event id="128666550">
+            <name>
+              <![CDATA[16 Dec 2026 - 13:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T13:00:00+00:00</opening_time_iso>
+            <event_number>128666550</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666550</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666550.xml</url>
+            </feed>
+          </event><event id="128666600">
+            <name>
+              <![CDATA[16 Dec 2026 - 14:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T14:00:00+00:00</opening_time_iso>
+            <event_number>128666600</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666600</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666600.xml</url>
+            </feed>
+          </event><event id="128666663">
+            <name>
+              <![CDATA[16 Dec 2026 - 15:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T15:00:00+00:00</opening_time_iso>
+            <event_number>128666663</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666663</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666663.xml</url>
+            </feed>
+          </event><event id="128666715">
+            <name>
+              <![CDATA[16 Dec 2026 - 16:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T16:00:00+00:00</opening_time_iso>
+            <event_number>128666715</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666715</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666715.xml</url>
+            </feed>
+          </event><event id="128666386">
+            <name>
+              <![CDATA[17 Dec 2026 - 10:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T10:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T10:00:00+00:00</opening_time_iso>
+            <event_number>128666386</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666386</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666386.xml</url>
+            </feed>
+          </event><event id="128666433">
+            <name>
+              <![CDATA[17 Dec 2026 - 11:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T11:00:00+00:00</opening_time_iso>
+            <event_number>128666433</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666433</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666433.xml</url>
+            </feed>
+          </event><event id="128666486">
+            <name>
+              <![CDATA[17 Dec 2026 - 12:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T12:00:00+00:00</opening_time_iso>
+            <event_number>128666486</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666486</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666486.xml</url>
+            </feed>
+          </event><event id="128666555">
+            <name>
+              <![CDATA[17 Dec 2026 - 13:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T13:00:00+00:00</opening_time_iso>
+            <event_number>128666555</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666555</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666555.xml</url>
+            </feed>
+          </event><event id="128666594">
+            <name>
+              <![CDATA[17 Dec 2026 - 14:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T14:00:00+00:00</opening_time_iso>
+            <event_number>128666594</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666594</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666594.xml</url>
+            </feed>
+          </event><event id="128666664">
+            <name>
+              <![CDATA[17 Dec 2026 - 15:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T15:00:00+00:00</opening_time_iso>
+            <event_number>128666664</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666664</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666664.xml</url>
+            </feed>
+          </event><event id="128666716">
+            <name>
+              <![CDATA[17 Dec 2026 - 16:00 @ Clare Street groups entrance Self Guided Group Visits Clare Street]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T16:00:00+00:00</opening_time_iso>
+            <event_number>128666716</event_number>
+            <venue_layout>Group Size</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666716</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572570/events/128666716.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126562668">
+    <name>
+      <![CDATA[Courtyard]]>
+    </name>
+    <shows>
+      <show id="873670027">
+        <name>
+          <![CDATA[January 2026 - Baby Sensory Workshop]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873670027/events</url>
+        <version>11</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/yyhmqnr4we2a5en2b4vhwqjq4jcu/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/yyhmqnr4we2a5en2b4vhwqjq4jcu/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/yyhmqnr4we2a5en2b4vhwqjq4jcu/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128679996">
+            <name>
+              <![CDATA[18 Jan 2027 - 12:00 @ Courtyard January 2026 - Baby Sensory Workshop]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-18T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-18T12:00:00+00:00</opening_time_iso>
+            <event_number>128679996</event_number>
+            <venue_layout>Courtyard</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873670027/events/128679996</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873670027/events/128679996.xml</url>
+            </feed>
+          </event><event id="128679998">
+            <name>
+              <![CDATA[18 Jan 2027 - 14:00 @ Courtyard January 2026 - Baby Sensory Workshop]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-18T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-18T14:00:00+00:00</opening_time_iso>
+            <event_number>128679998</event_number>
+            <venue_layout>Courtyard</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873670027/events/128679998</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873670027/events/128679998.xml</url>
+            </feed>
+          </event></events>
+        <status>sold out</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126562181">
+    <name>
+      <![CDATA[Education Workshops]]>
+    </name>
+    <shows>
+      <show id="873669215">
+        <name>
+          <![CDATA[December 2026 - Baby Sensory Workshop]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669215/events</url>
+        <version>52</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/qzpn6mnw1xchc82sqnjlvh4oa02d/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/qzpn6mnw1xchc82sqnjlvh4oa02d/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/qzpn6mnw1xchc82sqnjlvh4oa02d/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128676054">
+            <name>
+              <![CDATA[14 Dec 2026 - 12:00 @ Education Workshops - (opening time 12:00) December 2026 - Baby Sensory Workshop]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T12:00:00+00:00</opening_time_iso>
+            <event_number>128676054</event_number>
+            <venue_layout>Education Workshop</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669215/events/128676054</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669215/events/128676054.xml</url>
+            </feed>
+          </event><event id="128676055">
+            <name>
+              <![CDATA[14 Dec 2026 - 14:00 @ Education Workshops - (opening time 14:00) December 2026 - Baby Sensory Workshop]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T14:00:00+00:00</opening_time_iso>
+            <event_number>128676055</event_number>
+            <venue_layout>Education Workshop</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669215/events/128676055</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669215/events/128676055.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126563285">
+    <name>
+      <![CDATA[Hugh Lane Room (Room 31)]]>
+    </name>
+    <shows>
+      <show id="873668901">
+        <name>
+          <![CDATA[In Conversation: Jan Steen and the key themes from our current exhibition]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873668901/events</url>
+        <version>61</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/8euh37yr1c2ft5ho8g7kcsxbebbq/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/8euh37yr1c2ft5ho8g7kcsxbebbq/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/8euh37yr1c2ft5ho8g7kcsxbebbq/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128668273">
+            <name>
+              <![CDATA[16 Mar 2027 - 11:00 @ Hugh Lane Room (Room 31) - (opening time 11:00) In Conversation: Jan Steen and the key themes from our current exhibition]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-16T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-16T11:00:00+00:00</opening_time_iso>
+            <event_number>128668273</event_number>
+            <venue_layout>Unreserved</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873668901/events/128668273</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873668901/events/128668273.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126562287">
+    <name>
+      <![CDATA[Merrion Square groups entrance]]>
+    </name>
+    <shows>
+      <show id="873572487">
+        <name>
+          <![CDATA[Self Guided Group Visits Merrion Square]]>
+        </name>
+        <description></description>
+        <event_category>Tours</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873572487/events</url>
+        <version>94180</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>merrionsq</tag>
+          <tag>nationalgallery</tag>
+          <tag>tour</tag>
+          <tag>visitor_experience</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/bp6ngaboziy8p3cam7e0yw2q0rbm/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/bp6ngaboziy8p3cam7e0yw2q0rbm/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/bp6ngaboziy8p3cam7e0yw2q0rbm/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128666745">
+            <name>
+              <![CDATA[12 Dec 2026 - 09:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:30:00+00:00</opening_time_iso>
+            <event_number>128666745</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666745</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666745.xml</url>
+            </feed>
+          </event><event id="128666788">
+            <name>
+              <![CDATA[12 Dec 2026 - 10:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:30:00+00:00</opening_time_iso>
+            <event_number>128666788</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666788</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666788.xml</url>
+            </feed>
+          </event><event id="128666837">
+            <name>
+              <![CDATA[12 Dec 2026 - 11:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:30:00+00:00</opening_time_iso>
+            <event_number>128666837</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666837</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666837.xml</url>
+            </feed>
+          </event><event id="128666891">
+            <name>
+              <![CDATA[12 Dec 2026 - 12:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:30:00+00:00</opening_time_iso>
+            <event_number>128666891</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666891</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666891.xml</url>
+            </feed>
+          </event><event id="128667013">
+            <name>
+              <![CDATA[12 Dec 2026 - 13:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:30:00+00:00</opening_time_iso>
+            <event_number>128667013</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667013</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667013.xml</url>
+            </feed>
+          </event><event id="128667064">
+            <name>
+              <![CDATA[12 Dec 2026 - 14:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:30:00+00:00</opening_time_iso>
+            <event_number>128667064</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667064</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667064.xml</url>
+            </feed>
+          </event><event id="128666961">
+            <name>
+              <![CDATA[12 Dec 2026 - 15:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:30:00+00:00</opening_time_iso>
+            <event_number>128666961</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666961</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666961.xml</url>
+            </feed>
+          </event><event id="128666833">
+            <name>
+              <![CDATA[13 Dec 2026 - 11:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:30:00+00:00</opening_time_iso>
+            <event_number>128666833</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666833</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666833.xml</url>
+            </feed>
+          </event><event id="128666886">
+            <name>
+              <![CDATA[13 Dec 2026 - 12:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:30:00+00:00</opening_time_iso>
+            <event_number>128666886</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666886</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666886.xml</url>
+            </feed>
+          </event><event id="128667009">
+            <name>
+              <![CDATA[13 Dec 2026 - 13:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:30:00+00:00</opening_time_iso>
+            <event_number>128667009</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667009</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667009.xml</url>
+            </feed>
+          </event><event id="128667059">
+            <name>
+              <![CDATA[13 Dec 2026 - 14:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T14:30:00+00:00</opening_time_iso>
+            <event_number>128667059</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667059</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667059.xml</url>
+            </feed>
+          </event><event id="128666956">
+            <name>
+              <![CDATA[13 Dec 2026 - 15:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T15:30:00+00:00</opening_time_iso>
+            <event_number>128666956</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666956</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666956.xml</url>
+            </feed>
+          </event><event id="128666852">
+            <name>
+              <![CDATA[14 Dec 2026 - 11:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T11:30:00+00:00</opening_time_iso>
+            <event_number>128666852</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666852</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666852.xml</url>
+            </feed>
+          </event><event id="128666911">
+            <name>
+              <![CDATA[14 Dec 2026 - 12:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T12:30:00+00:00</opening_time_iso>
+            <event_number>128666911</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666911</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666911.xml</url>
+            </feed>
+          </event><event id="128667028">
+            <name>
+              <![CDATA[14 Dec 2026 - 13:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T13:30:00+00:00</opening_time_iso>
+            <event_number>128667028</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667028</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667028.xml</url>
+            </feed>
+          </event><event id="128667078">
+            <name>
+              <![CDATA[14 Dec 2026 - 14:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T14:30:00+00:00</opening_time_iso>
+            <event_number>128667078</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667078</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667078.xml</url>
+            </feed>
+          </event><event id="128666984">
+            <name>
+              <![CDATA[14 Dec 2026 - 15:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-14T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-14T15:30:00+00:00</opening_time_iso>
+            <event_number>128666984</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666984</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666984.xml</url>
+            </feed>
+          </event><event id="128666769">
+            <name>
+              <![CDATA[15 Dec 2026 - 09:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T09:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T09:30:00+00:00</opening_time_iso>
+            <event_number>128666769</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666769</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666769.xml</url>
+            </feed>
+          </event><event id="128666801">
+            <name>
+              <![CDATA[15 Dec 2026 - 10:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T10:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T10:30:00+00:00</opening_time_iso>
+            <event_number>128666801</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666801</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666801.xml</url>
+            </feed>
+          </event><event id="128666857">
+            <name>
+              <![CDATA[15 Dec 2026 - 11:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T11:30:00+00:00</opening_time_iso>
+            <event_number>128666857</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666857</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666857.xml</url>
+            </feed>
+          </event><event id="128666903">
+            <name>
+              <![CDATA[15 Dec 2026 - 12:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T12:30:00+00:00</opening_time_iso>
+            <event_number>128666903</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666903</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666903.xml</url>
+            </feed>
+          </event><event id="128667023">
+            <name>
+              <![CDATA[15 Dec 2026 - 13:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T13:30:00+00:00</opening_time_iso>
+            <event_number>128667023</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667023</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667023.xml</url>
+            </feed>
+          </event><event id="128667073">
+            <name>
+              <![CDATA[15 Dec 2026 - 14:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T14:30:00+00:00</opening_time_iso>
+            <event_number>128667073</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667073</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667073.xml</url>
+            </feed>
+          </event><event id="128666981">
+            <name>
+              <![CDATA[15 Dec 2026 - 15:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T15:30:00+00:00</opening_time_iso>
+            <event_number>128666981</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666981</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666981.xml</url>
+            </feed>
+          </event><event id="128666766">
+            <name>
+              <![CDATA[16 Dec 2026 - 09:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T09:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T09:30:00+00:00</opening_time_iso>
+            <event_number>128666766</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666766</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666766.xml</url>
+            </feed>
+          </event><event id="128666802">
+            <name>
+              <![CDATA[16 Dec 2026 - 10:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T10:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T10:30:00+00:00</opening_time_iso>
+            <event_number>128666802</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666802</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666802.xml</url>
+            </feed>
+          </event><event id="128666862">
+            <name>
+              <![CDATA[16 Dec 2026 - 11:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T11:30:00+00:00</opening_time_iso>
+            <event_number>128666862</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666862</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666862.xml</url>
+            </feed>
+          </event><event id="128666901">
+            <name>
+              <![CDATA[16 Dec 2026 - 12:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T12:30:00+00:00</opening_time_iso>
+            <event_number>128666901</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666901</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666901.xml</url>
+            </feed>
+          </event><event id="128667022">
+            <name>
+              <![CDATA[16 Dec 2026 - 13:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T13:30:00+00:00</opening_time_iso>
+            <event_number>128667022</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667022</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667022.xml</url>
+            </feed>
+          </event><event id="128667079">
+            <name>
+              <![CDATA[16 Dec 2026 - 14:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T14:30:00+00:00</opening_time_iso>
+            <event_number>128667079</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667079</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667079.xml</url>
+            </feed>
+          </event><event id="128666978">
+            <name>
+              <![CDATA[16 Dec 2026 - 15:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T15:30:00+00:00</opening_time_iso>
+            <event_number>128666978</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666978</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666978.xml</url>
+            </feed>
+          </event><event id="128666765">
+            <name>
+              <![CDATA[17 Dec 2026 - 09:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T09:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T09:30:00+00:00</opening_time_iso>
+            <event_number>128666765</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666765</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666765.xml</url>
+            </feed>
+          </event><event id="128666803">
+            <name>
+              <![CDATA[17 Dec 2026 - 10:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T10:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T10:30:00+00:00</opening_time_iso>
+            <event_number>128666803</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666803</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666803.xml</url>
+            </feed>
+          </event><event id="128666846">
+            <name>
+              <![CDATA[17 Dec 2026 - 11:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T11:30:00+00:00</opening_time_iso>
+            <event_number>128666846</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666846</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666846.xml</url>
+            </feed>
+          </event><event id="128666896">
+            <name>
+              <![CDATA[17 Dec 2026 - 12:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T12:30:00+00:00</opening_time_iso>
+            <event_number>128666896</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666896</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666896.xml</url>
+            </feed>
+          </event><event id="128667018">
+            <name>
+              <![CDATA[17 Dec 2026 - 13:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T13:30:00+00:00</opening_time_iso>
+            <event_number>128667018</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667018</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667018.xml</url>
+            </feed>
+          </event><event id="128667070">
+            <name>
+              <![CDATA[17 Dec 2026 - 14:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T14:30:00+00:00</opening_time_iso>
+            <event_number>128667070</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667070</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667070.xml</url>
+            </feed>
+          </event><event id="128666975">
+            <name>
+              <![CDATA[17 Dec 2026 - 15:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T15:30:00+00:00</opening_time_iso>
+            <event_number>128666975</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666975</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128666975.xml</url>
+            </feed>
+          </event><event id="128667091">
+            <name>
+              <![CDATA[17 Dec 2026 - 16:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T16:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T16:30:00+00:00</opening_time_iso>
+            <event_number>128667091</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667091</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667091.xml</url>
+            </feed>
+          </event><event id="128667097">
+            <name>
+              <![CDATA[17 Dec 2026 - 17:30 @ Merrion Square groups entrance Self Guided Group Visits Merrion Square]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T17:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T17:30:00+00:00</opening_time_iso>
+            <event_number>128667097</event_number>
+            <venue_layout>Group size</venue_layout>
+            <comment>
+              <![CDATA[Max 10-15 people plus 1 leader per group. Max 3 groups per timeslot at each entrance.]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667097</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873572487/events/128667097.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126562985">
+    <name>
+      <![CDATA[Millennium Wing Studio]]>
+    </name>
+    <shows>
+      <show id="873667606">
+        <name>
+          <![CDATA[Weekend Course: Primordial Chaos]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name></production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873667606/events</url>
+        <version>94</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/yaajsdzux2t0iwo2nyjpykrwqt9s/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/yaajsdzux2t0iwo2nyjpykrwqt9s/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/yaajsdzux2t0iwo2nyjpykrwqt9s/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128665084">
+            <name>
+              <![CDATA[23 Jan 2027 - 11:00 @ Millennium Wing Studio - (opening time 11:00) Weekend Course: Primordial Chaos]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-23T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-23T11:00:00+00:00</opening_time_iso>
+            <event_number>128665084</event_number>
+            <venue_layout>Unreserved</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873667606/events/128665084</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873667606/events/128665084.xml</url>
+            </feed>
+          </event></events>
+        <status>sold out</status>
+      </show>
+      <show id="873669957">
+        <name>
+          <![CDATA[Weekend Course: The Art of Portraiture with artist Michelle Boyle]]>
+        </name>
+        <description></description>
+        <event_category></event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669957/events</url>
+        <version>15</version>
+        <tags>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128679031">
+            <name>
+              <![CDATA[13 Mar 2027 - 11:00 @ Millennium Wing Studio - (opening time 11:00) Weekend Course: The Art of Portraiture with artist Michelle Boyle]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-13T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-13T11:00:00+00:00</opening_time_iso>
+            <event_number>128679031</event_number>
+            <venue_layout>Unreserved</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669957/events/128679031</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669957/events/128679031.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126563656">
+    <name>
+      <![CDATA[Rooms 6-10]]>
+    </name>
+    <shows>
+      <show id="873665621">
+        <name>
+          <![CDATA[Hilma af Klint: Artist and Visionary]]>
+        </name>
+        <description></description>
+        <event_category></event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873665621/events</url>
+        <version>27318</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/c6z37j52l2kksqqfhbfyqchq7hpa/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/c6z37j52l2kksqqfhbfyqchq7hpa/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/c6z37j52l2kksqqfhbfyqchq7hpa/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128658222">
+            <name>
+              <![CDATA[12 Dec 2026 - 09:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:15:00+00:00</opening_time_iso>
+            <event_number>128658222</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658222</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658222.xml</url>
+            </feed>
+          </event><event id="128658352">
+            <name>
+              <![CDATA[12 Dec 2026 - 09:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:30:00+00:00</opening_time_iso>
+            <event_number>128658352</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658352</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658352.xml</url>
+            </feed>
+          </event><event id="128658434">
+            <name>
+              <![CDATA[12 Dec 2026 - 09:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T09:45:00+00:00</opening_time_iso>
+            <event_number>128658434</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658434</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658434.xml</url>
+            </feed>
+          </event><event id="128657021">
+            <name>
+              <![CDATA[12 Dec 2026 - 10:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:00:00+00:00</opening_time_iso>
+            <event_number>128657021</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657021</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657021.xml</url>
+            </feed>
+          </event><event id="128657208">
+            <name>
+              <![CDATA[12 Dec 2026 - 10:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:15:00+00:00</opening_time_iso>
+            <event_number>128657208</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657208</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657208.xml</url>
+            </feed>
+          </event><event id="128657320">
+            <name>
+              <![CDATA[12 Dec 2026 - 10:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:30:00+00:00</opening_time_iso>
+            <event_number>128657320</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657320</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657320.xml</url>
+            </feed>
+          </event><event id="128660070">
+            <name>
+              <![CDATA[12 Dec 2026 - 10:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T10:45:00+00:00</opening_time_iso>
+            <event_number>128660070</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128660070</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128660070.xml</url>
+            </feed>
+          </event><event id="128657704">
+            <name>
+              <![CDATA[12 Dec 2026 - 11:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:00:00+00:00</opening_time_iso>
+            <event_number>128657704</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657704</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657704.xml</url>
+            </feed>
+          </event><event id="128657836">
+            <name>
+              <![CDATA[12 Dec 2026 - 11:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:15:00+00:00</opening_time_iso>
+            <event_number>128657836</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657836</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657836.xml</url>
+            </feed>
+          </event><event id="128657940">
+            <name>
+              <![CDATA[12 Dec 2026 - 11:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:30:00+00:00</opening_time_iso>
+            <event_number>128657940</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657940</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657940.xml</url>
+            </feed>
+          </event><event id="128655972">
+            <name>
+              <![CDATA[12 Dec 2026 - 11:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T11:45:00+00:00</opening_time_iso>
+            <event_number>128655972</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128655972</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128655972.xml</url>
+            </feed>
+          </event><event id="128656090">
+            <name>
+              <![CDATA[12 Dec 2026 - 12:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:00:00+00:00</opening_time_iso>
+            <event_number>128656090</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656090</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656090.xml</url>
+            </feed>
+          </event><event id="128656761">
+            <name>
+              <![CDATA[12 Dec 2026 - 12:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:15:00+00:00</opening_time_iso>
+            <event_number>128656761</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656761</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656761.xml</url>
+            </feed>
+          </event><event id="128656892">
+            <name>
+              <![CDATA[12 Dec 2026 - 12:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:30:00+00:00</opening_time_iso>
+            <event_number>128656892</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656892</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656892.xml</url>
+            </feed>
+          </event><event id="128656433">
+            <name>
+              <![CDATA[12 Dec 2026 - 12:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T12:45:00+00:00</opening_time_iso>
+            <event_number>128656433</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656433</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656433.xml</url>
+            </feed>
+          </event><event id="128656547">
+            <name>
+              <![CDATA[12 Dec 2026 - 13:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:00:00+00:00</opening_time_iso>
+            <event_number>128656547</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656547</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656547.xml</url>
+            </feed>
+          </event><event id="128656650">
+            <name>
+              <![CDATA[12 Dec 2026 - 13:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:15:00+00:00</opening_time_iso>
+            <event_number>128656650</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656650</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656650.xml</url>
+            </feed>
+          </event><event id="128657564">
+            <name>
+              <![CDATA[12 Dec 2026 - 13:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:30:00+00:00</opening_time_iso>
+            <event_number>128657564</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657564</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657564.xml</url>
+            </feed>
+          </event><event id="128658497">
+            <name>
+              <![CDATA[12 Dec 2026 - 13:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T13:45:00+00:00</opening_time_iso>
+            <event_number>128658497</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658497</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658497.xml</url>
+            </feed>
+          </event><event id="128658618">
+            <name>
+              <![CDATA[12 Dec 2026 - 14:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:00:00+00:00</opening_time_iso>
+            <event_number>128658618</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658618</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658618.xml</url>
+            </feed>
+          </event><event id="128658729">
+            <name>
+              <![CDATA[12 Dec 2026 - 14:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:15:00+00:00</opening_time_iso>
+            <event_number>128658729</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658729</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658729.xml</url>
+            </feed>
+          </event><event id="128658859">
+            <name>
+              <![CDATA[12 Dec 2026 - 14:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:30:00+00:00</opening_time_iso>
+            <event_number>128658859</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658859</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658859.xml</url>
+            </feed>
+          </event><event id="128658972">
+            <name>
+              <![CDATA[12 Dec 2026 - 14:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T14:45:00+00:00</opening_time_iso>
+            <event_number>128658972</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658972</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128658972.xml</url>
+            </feed>
+          </event><event id="128659088">
+            <name>
+              <![CDATA[12 Dec 2026 - 15:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:00:00+00:00</opening_time_iso>
+            <event_number>128659088</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659088</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659088.xml</url>
+            </feed>
+          </event><event id="128659265">
+            <name>
+              <![CDATA[12 Dec 2026 - 15:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:15:00+00:00</opening_time_iso>
+            <event_number>128659265</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659265</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659265.xml</url>
+            </feed>
+          </event><event id="128659389">
+            <name>
+              <![CDATA[12 Dec 2026 - 15:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:30:00+00:00</opening_time_iso>
+            <event_number>128659389</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659389</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659389.xml</url>
+            </feed>
+          </event><event id="128659616">
+            <name>
+              <![CDATA[12 Dec 2026 - 15:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T15:45:00+00:00</opening_time_iso>
+            <event_number>128659616</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659616</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659616.xml</url>
+            </feed>
+          </event><event id="128659501">
+            <name>
+              <![CDATA[12 Dec 2026 - 16:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T16:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T16:00:00+00:00</opening_time_iso>
+            <event_number>128659501</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659501</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659501.xml</url>
+            </feed>
+          </event><event id="128659729">
+            <name>
+              <![CDATA[12 Dec 2026 - 16:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-12T16:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-12T16:15:00+00:00</opening_time_iso>
+            <event_number>128659729</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659729</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128659729.xml</url>
+            </feed>
+          </event><event id="128657707">
+            <name>
+              <![CDATA[13 Dec 2026 - 11:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:00:00+00:00</opening_time_iso>
+            <event_number>128657707</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657707</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657707.xml</url>
+            </feed>
+          </event><event id="128657832">
+            <name>
+              <![CDATA[13 Dec 2026 - 11:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:15:00+00:00</opening_time_iso>
+            <event_number>128657832</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657832</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657832.xml</url>
+            </feed>
+          </event><event id="128657937">
+            <name>
+              <![CDATA[13 Dec 2026 - 11:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:30:00+00:00</opening_time_iso>
+            <event_number>128657937</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657937</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657937.xml</url>
+            </feed>
+          </event><event id="128655961">
+            <name>
+              <![CDATA[13 Dec 2026 - 11:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T11:45:00+00:00</opening_time_iso>
+            <event_number>128655961</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128655961</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128655961.xml</url>
+            </feed>
+          </event><event id="128656074">
+            <name>
+              <![CDATA[13 Dec 2026 - 12:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:00:00+00:00</opening_time_iso>
+            <event_number>128656074</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656074</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656074.xml</url>
+            </feed>
+          </event><event id="128656758">
+            <name>
+              <![CDATA[13 Dec 2026 - 12:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:15:00+00:00</opening_time_iso>
+            <event_number>128656758</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656758</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656758.xml</url>
+            </feed>
+          </event><event id="128656895">
+            <name>
+              <![CDATA[13 Dec 2026 - 12:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:30:00+00:00</opening_time_iso>
+            <event_number>128656895</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656895</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656895.xml</url>
+            </feed>
+          </event><event id="128656430">
+            <name>
+              <![CDATA[13 Dec 2026 - 12:45 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T12:45:00+00:00</opening_time_iso>
+            <event_number>128656430</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656430</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656430.xml</url>
+            </feed>
+          </event><event id="128656548">
+            <name>
+              <![CDATA[13 Dec 2026 - 13:00 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:00:00+00:00</opening_time_iso>
+            <event_number>128656548</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656548</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656548.xml</url>
+            </feed>
+          </event><event id="128656651">
+            <name>
+              <![CDATA[13 Dec 2026 - 13:15 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:15:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:15:00+00:00</opening_time_iso>
+            <event_number>128656651</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656651</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128656651.xml</url>
+            </feed>
+          </event><event id="128657565">
+            <name>
+              <![CDATA[13 Dec 2026 - 13:30 @ Rooms 6-10 Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:30:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T13:30:00+00:00</opening_time_iso>
+            <event_number>128657565</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657565</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873665621/events/128657565.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873666929">
+        <name>
+          <![CDATA[Private Tours: Hilma af Klint: Artist and Visionary]]>
+        </name>
+        <description></description>
+        <event_category></event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873666929/events</url>
+        <version>396</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/eludkpyj1zc86v0cpvhmp1ttfk27/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/eludkpyj1zc86v0cpvhmp1ttfk27/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/eludkpyj1zc86v0cpvhmp1ttfk27/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128662023">
+            <name>
+              <![CDATA[15 Dec 2026 - 13:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-15T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-15T13:00:00+00:00</opening_time_iso>
+            <event_number>128662023</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662023</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662023.xml</url>
+            </feed>
+          </event><event id="128662024">
+            <name>
+              <![CDATA[16 Dec 2026 - 13:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-16T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-16T13:00:00+00:00</opening_time_iso>
+            <event_number>128662024</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662024</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662024.xml</url>
+            </feed>
+          </event><event id="128662042">
+            <name>
+              <![CDATA[17 Dec 2026 - 18:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T18:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T18:00:00+00:00</opening_time_iso>
+            <event_number>128662042</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662042</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662042.xml</url>
+            </feed>
+          </event><event id="128662025">
+            <name>
+              <![CDATA[05 Jan 2027 - 13:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-05T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-05T13:00:00+00:00</opening_time_iso>
+            <event_number>128662025</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662025</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662025.xml</url>
+            </feed>
+          </event><event id="128662026">
+            <name>
+              <![CDATA[06 Jan 2027 - 13:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-06T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-06T13:00:00+00:00</opening_time_iso>
+            <event_number>128662026</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662026</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662026.xml</url>
+            </feed>
+          </event><event id="128662043">
+            <name>
+              <![CDATA[07 Jan 2027 - 18:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-07T18:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-07T18:00:00+00:00</opening_time_iso>
+            <event_number>128662043</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662043</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662043.xml</url>
+            </feed>
+          </event><event id="128662027">
+            <name>
+              <![CDATA[12 Jan 2027 - 13:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-12T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-12T13:00:00+00:00</opening_time_iso>
+            <event_number>128662027</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662027</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662027.xml</url>
+            </feed>
+          </event><event id="128662028">
+            <name>
+              <![CDATA[13 Jan 2027 - 13:00 @ Rooms 6-10 Private Tours: Hilma af Klint: Artist and Visionary]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-13T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-13T13:00:00+00:00</opening_time_iso>
+            <event_number>128662028</event_number>
+            <venue_layout>Beit Wing Rooms 6-10</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662028</url>
+            <status>sold out</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873666929/events/128662028.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126561369">
+    <name>
+      <![CDATA[WinterGarden]]>
+    </name>
+    <shows>
+      <show id="873669496">
+        <name>
+          <![CDATA[Tipple with Art -  January 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669496/events</url>
+        <version>39</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/cxtackml92qayrdw2xmn26wa4m1u/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/cxtackml92qayrdw2xmn26wa4m1u/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/cxtackml92qayrdw2xmn26wa4m1u/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677846">
+            <name>
+              <![CDATA[14 Jan 2027 - 17:45 @ WinterGarden Tipple with Art -  January 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-14T17:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-14T17:45:00+00:00</opening_time_iso>
+            <event_number>128677846</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669496/events/128677846</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669496/events/128677846.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669517">
+        <name>
+          <![CDATA[Tipple with Art - August 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669517/events</url>
+        <version>35</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/evw8vz8loeqh7varocsf31sjec48/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/evw8vz8loeqh7varocsf31sjec48/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/evw8vz8loeqh7varocsf31sjec48/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677874">
+            <name>
+              <![CDATA[19 Aug 2027 - 17:45 @ WinterGarden Tipple with Art - August 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-08-19T17:45:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-08-19T17:45:00+01:00</opening_time_iso>
+            <event_number>128677874</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669517/events/128677874</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669517/events/128677874.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669515">
+        <name>
+          <![CDATA[Tipple with Art - July 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669515/events</url>
+        <version>33</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/ohrruz3yxtvn5azcf189bszudl1j/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/ohrruz3yxtvn5azcf189bszudl1j/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/ohrruz3yxtvn5azcf189bszudl1j/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677870">
+            <name>
+              <![CDATA[15 Jul 2027 - 17:45 @ WinterGarden Tipple with Art - July 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-07-15T17:45:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-07-15T17:45:00+01:00</opening_time_iso>
+            <event_number>128677870</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669515/events/128677870</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669515/events/128677870.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669502">
+        <name>
+          <![CDATA[Tipple with Art - March 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669502/events</url>
+        <version>35</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/3ozfatolltq986lz79xxw2ksc5g1/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/3ozfatolltq986lz79xxw2ksc5g1/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/3ozfatolltq986lz79xxw2ksc5g1/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677850">
+            <name>
+              <![CDATA[11 Mar 2027 - 17:45 @ WinterGarden Tipple with Art - March 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-03-11T17:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-03-11T17:45:00+00:00</opening_time_iso>
+            <event_number>128677850</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669502/events/128677850</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669502/events/128677850.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669504">
+        <name>
+          <![CDATA[Tipple with Art - May 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669504/events</url>
+        <version>35</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/mxpoozs0sizw9uexojk1sr2r9atx/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/mxpoozs0sizw9uexojk1sr2r9atx/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/mxpoozs0sizw9uexojk1sr2r9atx/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677855">
+            <name>
+              <![CDATA[13 May 2027 - 17:45 @ WinterGarden Tipple with Art - May 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-05-13T17:45:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-05-13T17:45:00+01:00</opening_time_iso>
+            <event_number>128677855</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669504/events/128677855</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669504/events/128677855.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669521">
+        <name>
+          <![CDATA[Tipple with Art - November 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669521/events</url>
+        <version>39</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/bylyb6oxvdd3plezdm3h9261eizg/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/bylyb6oxvdd3plezdm3h9261eizg/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/bylyb6oxvdd3plezdm3h9261eizg/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677882">
+            <name>
+              <![CDATA[25 Nov 2027 - 17:45 @ WinterGarden Tipple with Art - November 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-11-25T17:45:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-11-25T17:45:00+00:00</opening_time_iso>
+            <event_number>128677882</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669521/events/128677882</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669521/events/128677882.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669519">
+        <name>
+          <![CDATA[Tipple with Art - October 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669519/events</url>
+        <version>37</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/p5rudiusiydnfurbf58s21cn7dgr/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/p5rudiusiydnfurbf58s21cn7dgr/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/p5rudiusiydnfurbf58s21cn7dgr/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677881">
+            <name>
+              <![CDATA[28 Oct 2027 - 17:45 @ WinterGarden Tipple with Art - October 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-10-28T17:45:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-10-28T17:45:00+01:00</opening_time_iso>
+            <event_number>128677881</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669519/events/128677881</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669519/events/128677881.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669518">
+        <name>
+          <![CDATA[Tipple with Art - September 2027]]>
+        </name>
+        <description></description>
+        <event_category>Events Dept Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669518/events</url>
+        <version>33</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/85tf6w1u4f7wwjesht3uy82p8zin/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/85tf6w1u4f7wwjesht3uy82p8zin/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/85tf6w1u4f7wwjesht3uy82p8zin/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677876">
+            <name>
+              <![CDATA[23 Sep 2027 - 17:45 @ WinterGarden Tipple with Art - September 2027]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-09-23T17:45:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-09-23T17:45:00+01:00</opening_time_iso>
+            <event_number>128677876</event_number>
+            <venue_layout>cafe Layout</venue_layout>
+            <comment>
+              <![CDATA[Ticket Options:
+€55 Standard Ticket includes
+-	2-hr session with artist-facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+
+€59.50 Tote Ticket includes
+-	National Gallery of Ireland tote bag
+-	2-hr session with facilitator
+-	A glass of prosecco or soft drink
+-	Canvas
+-	Paints
+-	Brushes
+-	Easel
+-	Apron
+]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669518/events/128677876</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669518/events/128677876.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+  <venue id="126564336">
+    <name>
+      <![CDATA[Zoom Event (Online)]]>
+    </name>
+    <shows>
+      <show id="873668610">
+        <name>
+          <![CDATA[Advance Curator's Introductory Talk: The Vaughan Bequest - Turner's Watercolours]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873668610/events</url>
+        <version>63</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/1o215eggn82anr4db42c3d71yr8t/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/1o215eggn82anr4db42c3d71yr8t/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/1o215eggn82anr4db42c3d71yr8t/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128668083">
+            <name>
+              <![CDATA[17 Dec 2026 - 12:00 @ Zoom Event (Online) - (opening time 12:00) Advance Curator's Introductory Talk: The Vaughan Bequest - Turner's Watercolours]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-17T12:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-17T12:00:00+00:00</opening_time_iso>
+            <event_number>128668083</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873668610/events/128668083</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873668610/events/128668083.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873668368">
+        <name>
+          <![CDATA[Autumn 2027 Online Art Appreciation Course: War and Rebellion – Conflict in Art]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873668368/events</url>
+        <version>73</version>
+        <tags>
+          <tag>bundle</tag>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/1l3q72kf6bb8spvl5psh42ld68z1/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/1l3q72kf6bb8spvl5psh42ld68z1/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/1l3q72kf6bb8spvl5psh42ld68z1/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128667694">
+            <name>
+              <![CDATA[05 Oct 2027 - 18:00 @ Zoom Event (Online) - (opening time 18:00) Autumn 2027 Online Art Appreciation Course: War and Rebellion – Conflict in Art]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-10-05T18:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-10-05T18:00:00+01:00</opening_time_iso>
+            <event_number>128667694</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873668368/events/128667694</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873668368/events/128667694.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669930">
+        <name>
+          <![CDATA[Comhrá trí Ghaeige: Cad a spreagann ealaíontóirí óga?]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name></production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669930/events</url>
+        <version>22</version>
+        <tags>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/554ij158ipojpbi14i4n4whxhhka/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/554ij158ipojpbi14i4n4whxhhka/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/554ij158ipojpbi14i4n4whxhhka/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128678984">
+            <name>
+              <![CDATA[18 Feb 2027 - 13:00 @ Zoom Event (Online) - (opening time 13:00) Comhrá trí Ghaeige: Cad a spreagann ealaíontóirí óga?]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-02-18T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-02-18T13:00:00+00:00</opening_time_iso>
+            <event_number>128678984</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669930/events/128678984</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669930/events/128678984.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873669348">
+        <name>
+          <![CDATA[Comhrá trí Ghaeilge: Henry Vaughan agus a bhronntanas iontach]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873669348/events</url>
+        <version>39</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/vsoh3q0lpkdi41l2df7irnf869yf/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/vsoh3q0lpkdi41l2df7irnf869yf/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/vsoh3q0lpkdi41l2df7irnf869yf/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128677318">
+            <name>
+              <![CDATA[21 Jan 2027 - 13:00 @ Zoom Event (Online) - (opening time 13:00) Comhrá trí Ghaeilge: Henry Vaughan agus a bhronntanas iontach]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-21T13:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-21T13:00:00+00:00</opening_time_iso>
+            <event_number>128677318</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873669348/events/128677318</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873669348/events/128677318.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873658702">
+        <name>
+          <![CDATA[Let's Get Creative - Paper Portraits]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873658702/events</url>
+        <version>124</version>
+        <tags>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/kxuccdy6mcv8vbxn5hj92kk3o4fa/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/kxuccdy6mcv8vbxn5hj92kk3o4fa/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/kxuccdy6mcv8vbxn5hj92kk3o4fa/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128623614">
+            <name>
+              <![CDATA[13 Dec 2026 - 10:00 @ Zoom Event (Online) - (opening time 10:00) Let's Get Creative - Paper Portraits]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2026-12-13T10:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2026-12-13T10:00:00+00:00</opening_time_iso>
+            <event_number>128623614</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873658702/events/128623614</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873658702/events/128623614.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873668367">
+        <name>
+          <![CDATA[Spring 2027 Online Art Appreciation Course: Into the West: Artists inspired by the West of Ireland]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873668367/events</url>
+        <version>79</version>
+        <tags>
+          <tag>bundle</tag>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/l9zw2s0hhohv70fi1ceeo9sikoce/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/l9zw2s0hhohv70fi1ceeo9sikoce/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/l9zw2s0hhohv70fi1ceeo9sikoce/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128667692">
+            <name>
+              <![CDATA[06 Apr 2027 - 18:00 @ Zoom Event (Online) - (opening time 18:00) Spring 2027 Online Art Appreciation Course: Into the West: Artists inspired by the West of Ireland]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="IST">2027-04-06T18:00:00+01:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="IST">2027-04-06T18:00:00+01:00</opening_time_iso>
+            <event_number>128667692</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873668367/events/128667692</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873668367/events/128667692.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+      <show id="873668366">
+        <name>
+          <![CDATA[Winter 2027 Online Art Appreciation Course - On the Palette: The (Art) History of Colour]]>
+        </name>
+        <description></description>
+        <event_category>Education Events</event_category>
+        <production_company_name>National Gallery of Ireland</production_company_name>
+        <priority>0</priority>
+        <url>https://nationalgallery.ticketsolve.com/shows/873668366/events</url>
+        <version>84</version>
+        <tags>
+          <tag>bundle</tag>
+          <tag>members_subdomain</tag>
+          <tag>nationalgallery</tag>
+        </tags>
+        <images>
+          <image priority="0">
+            <url size="large">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/xlo9xl8u67n72y1nsm17tj0it403/a6206d8b8848d1f5f779dd436f25589e3a792fee204effd13dccee565e881abd</url>
+            <url size="medium">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/xlo9xl8u67n72y1nsm17tj0it403/6428308680a2820b32ca9af5ca523d295e68c5119095c3d9f4a769458f8227e4</url>
+            <url size="thumb">https://dc40ra2rfm3rp.cloudfront.net/as-assets/variants/xlo9xl8u67n72y1nsm17tj0it403/7c367cff06fd518c1ca8f9254efb0ec25a25cd43a892ea5364918efafd429189</url>
+            <alt/>
+          </image>
+        </images>
+        <properties>
+        </properties>
+        <events><event id="128667691">
+            <name>
+              <![CDATA[12 Jan 2027 - 18:00 @ Zoom Event (Online) - (opening time 18:00) Winter 2027 Online Art Appreciation Course - On the Palette: The (Art) History of Colour]]>
+            </name>
+            <date_time_iso format="ISO 8601" zone="GMT">2027-01-12T18:00:00+00:00</date_time_iso>
+            <opening_time_iso format="ISO 8601" zone="GMT">2027-01-12T18:00:00+00:00</opening_time_iso>
+            <event_number>128667691</event_number>
+            <venue_layout>Zoom Event</venue_layout>
+            <comment>
+              <![CDATA[]]>
+            </comment>
+            <event_attribute></event_attribute>
+            <url>https://nationalgallery.ticketsolve.com/shows/873668366/events/128667691</url>
+            <status>available</status>
+            <feed>
+              <url>https://nationalgallery.ticketsolve.com/shows/873668366/events/128667691.xml</url>
+            </feed>
+          </event></events>
+        <status>available</status>
+      </show>
+    </shows>
+  </venue>
+</venues>
+
+<!-- __CACHE__ -->

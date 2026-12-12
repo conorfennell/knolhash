@@ -25,6 +25,10 @@ func NewButtonFactory() *Squarespace {
 	return &Squarespace{Slug: "button-factory", CollectionURL: "https://buttonfactory.ie/shows", Category: "Gig"}
 }
 
+func NewCobblestone() *Squarespace {
+	return &Squarespace{Slug: "cobblestone", CollectionURL: "https://www.cobblestonepub.ie/cobblestone-backroom", Category: "Backroom gig"}
+}
+
 func (s *Squarespace) Venue() Venue {
 	v := dirVenue(s.Slug)
 	v.URL = s.CollectionURL

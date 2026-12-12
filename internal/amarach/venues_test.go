@@ -481,3 +481,21 @@ func TestProjectArtsCentre(t *testing.T) {
 		}
 	}
 }
+
+func TestMoLI(t *testing.T) {
+	evs, err := NewMoLI().parse(read(t, "moli.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) != 2 {
+		t.Fatalf("got %d events, want the 2 runs of The Dead (past events dropped): %+v", len(evs), evs)
+	}
+	for _, e := range evs {
+		if e.Title != "The Dead by James Joyce" || e.Until.IsZero() || !strings.HasPrefix(e.URL, "https://moli.ie/events/") {
+			t.Errorf("%+v", e)
+		}
+	}
+	if evs[0].Start.Format("2006-01-02") != "2026-11-20" || evs[0].Until.Format("2006-01-02") != "2027-01-31" {
+		t.Errorf("first run %v – %v", evs[0].Start, evs[0].Until)
+	}
+}

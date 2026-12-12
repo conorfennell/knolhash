@@ -121,7 +121,8 @@ func DefaultSources() []Source {
 		NewIndex(),
 		NewRHA(),
 		NewDouglasHyde(),
-		NewLeinster(),
+		// NewLeinster(): leinsterrugby.ie answers our server with HTTP 202 (a bot
+		// challenge) though it serves a home connection; we don't get round that.
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

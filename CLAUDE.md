@@ -118,7 +118,8 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   from 2018). 3Arena: its `/search/events` JSON (`limit=200`), with show-type filters giving categories.
   NCH: server-rendered month calendar pages. Opium: admin-ajax month lists. Fibber Magee's: the events
   page's own search form, 5 days per request. Sound House: homepage links + each event page (its
-  events ajax answers 403). Leinster Rugby (`leinster.go`): home fixtures from the men's list, ground from each
+  events ajax answers 403). Leinster Rugby (`leinster.go`, NOT live: the site answers our server with HTTP 202, a bot
+  challenge, though a home connection gets 200): home fixtures from the men's list, ground from each
   match page's `venue_vocab`; Laya Arena (RDS Arena) games stay under the `leinster-rugby` row, Aviva/
   Croke games are filed under those venues (a source may emit events for other directory venues; the
   web layer groups by `e.Venue.Slug`). 3Olympia categories come from its own filter endpoint

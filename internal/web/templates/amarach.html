@@ -254,7 +254,7 @@
     {{if not .Until.IsZero}}<div class="run">{{.Start.Format "Mon 2 Jan"}} – {{.Until.Format "Mon 2 Jan"}}</div>{{end}}
     {{if .More}}<div class="more-times">Also {{range $i, $p := .More}}{{if $i}}, {{end}}{{if $p.URL}}<a href="{{$p.URL}}" rel="noopener" target="_blank"{{if $p.SoldOut}} class="gone" title="Sold out"{{end}}>{{$p.At.Format "15:04"}}</a>{{else}}<span{{if $p.SoldOut}} class="gone"{{end}}>{{$p.At.Format "15:04"}}</span>{{end}}{{end}}</div>{{end}}
     <div class="where">
-      <span class="gdot g-{{groupOf .Venue.Kind}}" aria-hidden="true"></span><a class="venue m" href="/amarach?venue={{.Venue.Slug}}&when=all">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</a>
+      <span class="gdot g-{{eventGroup .Event}}" aria-hidden="true"></span><a class="venue m" href="/amarach?venue={{.Venue.Slug}}&when=all">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</a>
       <span class="m">{{.Venue.District}}</span>
       {{if .Category}}<span class="m">{{nice .Category}}</span>{{end}}
       {{if and (not .AllSoldOut) (not .SoldOut) .Price}}<span class="m price">{{nice .Price}}</span>{{end}}
@@ -619,11 +619,13 @@
       const [y, m, dd] = d.split('-').map(Number);
       return new Date(y, m - 1, dd).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
     };
+    // Events are filtered by their own group, so a venue shows under every group it has events in.
+    const inGroup = e => !state.group || e.g === state.group;
     const eventsFor = p => {
       const w = windows[state.when];
-      return (p.events || []).filter(e => inWin(e, w));
+      return (p.events || []).filter(e => inWin(e, w) && inGroup(e));
     };
-    const shown = p => !state.group || p.group === state.group;
+    const shown = p => !state.group || p.group === state.group || (p.events || []).some(e => e.g === state.group);
     const km = (a, b) => {
       const R = 6371, rad = x => x * Math.PI / 180;
       const dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
@@ -694,7 +696,7 @@
       const size = n ? Math.round(Math.min(44, 24 + Math.sqrt(n) * 3)) : 14;
       return L.divIcon({
         className: '', iconSize: [size, size],
-        html: '<div class="pin' + (n ? '' : ' hollow') + (state.sel === p.slug ? ' sel' : '') + '" style="--c:' + COLORS[p.group] + ';width:' + size + 'px;height:' + size + 'px">' + (n || '') + '</div>'
+        html: '<div class="pin' + (n ? '' : ' hollow') + (state.sel === p.slug ? ' sel' : '') + '" style="--c:' + COLORS[state.group || p.group] + ';width:' + size + 'px;height:' + size + 'px">' + (n || '') + '</div>'
       });
     }
 
@@ -763,7 +765,7 @@
         WHEN_PHRASE[state.when] + (state.me ? ' · nearest first' : ' · busiest first');
       const el = document.getElementById('vlist');
       el.innerHTML = rows.map(r => '<button class="vli' + (r.evs.length ? '' : ' zero') + (state.sel === r.p.slug ? ' sel' : '') + '" data-slug="' + esc(r.p.slug) + '">' +
-        '<span class="vdot" style="background:' + COLORS[r.p.group] + '"></span>' +
+        '<span class="vdot" style="background:' + COLORS[state.group || r.p.group] + '"></span>' +
         '<span><b>' + esc(r.p.name) + '</b><span class="vsub">' + esc(r.p.district) + (state.me ? ' · ' + km(state.me, [r.p.lat, r.p.lng]).toFixed(1) + ' km' : '') + '</span>' +
         (r.evs.length ? '<span class="vnext">' + esc(nextLabel(r.p, r.evs)) + '</span>' : '') + '</span>' +
         '<span class="vcount">' + r.evs.length + '<small>event' + (r.evs.length === 1 ? '' : 's') + '</small></span></button>').join('') ||
@@ -789,13 +791,13 @@
     // ── controls ──
     function chips() {
       document.getElementById('when').innerHTML = WHEN.map(([k, label]) => {
-        const n = covered.filter(shown).reduce((a, p) => a + (p.events || []).filter(e => inWin(e, windows[k])).length, 0);
+        const n = covered.reduce((a, p) => a + (p.events || []).filter(e => inWin(e, windows[k]) && inGroup(e)).length, 0);
         return '<button data-when="' + k + '"' + (state.when === k ? ' class="on"' : '') + '>' + label + '<span class="n">' + n + '</span></button>';
       }).join('');
       const me = document.getElementById('me');
       if (me) { me.classList.toggle('on', !!state.me); me.textContent = state.me ? '📍 Near me ✕' : '📍 Near me'; }
       document.getElementById('groups').innerHTML = '<button data-group=""' + (state.group ? '' : ' class="on"') + '>All</button>' + groups.map(g => {
-        const n = covered.filter(p => p.group === g.key).reduce((a, p) => a + eventsFor(p).length, 0);
+        const n = covered.reduce((a, p) => a + (p.events || []).filter(e => inWin(e, windows[state.when]) && e.g === g.key).length, 0);
         if (!n && state.group !== g.key) return '';
         return '<button data-group="' + g.key + '"' + (state.group === g.key ? ' class="on"' : '') + '><span class="sw" style="background:' + COLORS[g.key] + '"></span>' + esc(g.label) + '<span class="n">' + n + '</span></button>';
       }).join('');

@@ -63,11 +63,12 @@ func NewServer(db *storage.DB, wc *worldcup.Cache, lc *worldcup.LiveCache, fc *f
 		},
 		"add1": func(i int) int { return i + 1 },
 		// Amárach
-		"groupOf":    groupOf,
-		"amarachURL": amarachURL,
+		"groupOf":       groupOf,
+		"eventGroup":    eventGroup,
+		"amarachURL":    amarachURL,
 		"amarachNewURL": amarachNewURL,
-		"nice": niceTitle,
-		"today": func() time.Time { return time.Now().In(amarach.Dublin) },
+		"nice":          niceTitle,
+		"today":         func() time.Time { return time.Now().In(amarach.Dublin) },
 		"isNew": func(e amarach.Event) bool {
 			return !e.Regular && !e.FirstSeen.IsZero() && time.Since(e.FirstSeen) < newWindow
 		},

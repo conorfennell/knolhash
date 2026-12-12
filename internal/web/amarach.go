@@ -130,7 +130,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			if v.Venue != "" && e.Venue.Slug != v.Venue {
 				continue
 			}
-			if v.Group != "" && groupOf(e.Venue.Kind) != v.Group {
+			if v.Group != "" && eventGroup(e) != v.Group {
 				continue
 			}
 			if needle != "" && !strings.Contains(strings.ToLower(e.Title+" "+e.Subtitle+" "+e.Venue.Name+" "+e.Room+" "+e.Category), needle) {
@@ -183,7 +183,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		for _, e := range all {
 			matches := needle == "" || strings.Contains(strings.ToLower(e.Title+" "+e.Subtitle+" "+e.Venue.Name+" "+e.Room+" "+e.Category), needle)
 			if matches && !e.Regular && (v.Venue == "" || e.Venue.Slug == v.Venue) && overlaps(e, from, to) {
-				counts[groupOf(e.Venue.Kind)]++
+				counts[eventGroup(e)]++
 				total++
 			}
 		}
@@ -382,7 +382,7 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 		}
 		v.GroupName = amarachGroupNames[v.Group]
 		inVenue := func(e amarach.Event) bool { return v.Venue == "" || e.Venue.Slug == v.Venue }
-		inGroup := func(e amarach.Event) bool { return v.Group == "" || groupOf(e.Venue.Kind) == v.Group }
+		inGroup := func(e amarach.Event) bool { return v.Group == "" || eventGroup(e) == v.Group }
 
 		// Since chips, counted with the venue and group filters on.
 		if day == "" {
@@ -410,7 +410,7 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 			names[e.Venue.Slug] = e.Venue.Name
 			perVenue[e.Venue.Slug]++
 			if inVenue(e) {
-				counts[groupOf(e.Venue.Kind)]++
+				counts[eventGroup(e)]++
 				total++
 			}
 		}
@@ -594,6 +594,7 @@ type amarachPinEvt struct {
 	SoldOut bool   `json:"so,omitempty"`
 	Cat     string `json:"c,omitempty"`
 	Price   string `json:"p,omitempty"`
+	Group   string `json:"g"` // the event's own group (music, stage...)
 }
 
 func (s *Server) handleGetAmarachMap() http.HandlerFunc {
@@ -613,7 +614,7 @@ func (s *Server) handleGetAmarachMap() http.HandlerFunc {
 				continue
 			}
 			pe := amarachPinEvt{Day: e.Start.In(amarach.Dublin).Format("2006-01-02"), Title: niceTitle(e.Title), URL: e.URL,
-				SoldOut: e.SoldOut, Cat: niceTitle(e.Category), Price: niceTitle(e.Price)}
+				SoldOut: e.SoldOut, Cat: niceTitle(e.Category), Price: niceTitle(e.Price), Group: eventGroup(e)}
 			if !e.AllDay {
 				pe.Time = e.Start.In(amarach.Dublin).Format("15:04")
 			}
@@ -638,8 +639,17 @@ func (s *Server) handleGetAmarachMap() http.HandlerFunc {
 			if !ok || u == "" {
 				u = d.URL
 			}
+			// A pin takes the colour of most of its events; with none, the venue's usual group.
+			group := venueGroup(amarach.Venue{Slug: d.Slug, Kind: d.Kind})
+			n := map[string]int{}
+			for _, pe := range upcoming[d.Slug] {
+				n[pe.Group]++
+				if n[pe.Group] > n[group] {
+					group = pe.Group
+				}
+			}
 			pins = append(pins, amarachPin{Name: d.Name, Slug: d.Slug, District: d.District, Lat: d.Lat, Lng: d.Lng,
-				Group: groupOf(d.Kind), Covered: ok, URL: u, Events: upcoming[d.Slug], Regular: regular[d.Slug]})
+				Group: group, Covered: ok, URL: u, Events: upcoming[d.Slug], Regular: regular[d.Slug]})
 		}
 		b, _ := json.Marshal(pins)
 		v.Pins = template.JS(b)
@@ -932,7 +942,7 @@ func (s *Server) handleGetAmarachRegulars() http.HandlerFunc {
 			status[st.Venue.Slug] = st
 		}
 		for _, tt := range s.amarach.Timetables() {
-			tv := amarachTimetableView{Timetable: tt, Group: groupOf(tt.Venue.Kind), Status: status[tt.Venue.Slug]}
+			tv := amarachTimetableView{Timetable: tt, Group: venueGroup(tt.Venue), Status: status[tt.Venue.Slug]}
 			if !tt.Checked.IsZero() {
 				tv.Checked = ago(now.Sub(tt.Checked))
 			}

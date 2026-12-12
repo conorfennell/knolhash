@@ -136,7 +136,10 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   x/net/html), `ParseDateRange`/`ParseClock` in `dates.go` for free-text dates, `Event.Until`
   for multi-day runs. Don't add deps that raise go.mod's `go` line: the Dockerfile is Go 1.25.
 - Main page defaults to everything (`when=all`, the user prefers it); filters `when` (today/weekend/2w/month/all),
-  `group` (music/stage/sport/faith/culture, from venue kind) and `venue`.
+  `group` (music/stage/sport/faith/culture) and `venue`. Groups are per event (`eventGroup` in
+  `internal/web/amarach_group.go`): the venue's own category first, then title words (whole
+  words only), then the venue's usual group (`venueGroups` overrides mixed venues such as the
+  National Stadium). Never group by venue kind alone.
 - Amárach pages are gzipped in-app (`internal/web/gzip.go`): the full listing is ~700 KB of HTML
   and Caddy does not compress. A chosen `venue` overrides `group` everywhere.
 - Display layer `internal/web/amarach_view.go`: `buildDays` folds repeat performances

@@ -2,7 +2,9 @@ package amarach
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"sort"
 	"strings"
@@ -27,7 +29,59 @@ func (o *Olympia) Fetch(ctx context.Context, client *http.Client, now time.Time)
 	if err != nil {
 		return nil, err
 	}
-	return o.parse(body, now)
+	evs, err := o.parse(body, now)
+	if err != nil {
+		return nil, err
+	}
+	o.categorise(ctx, client, evs)
+	return evs, nil
+}
+
+// olympiaCategories are the page's "Event type" filter values, in priority
+// order (Cinderella is in Arts & Theatre, Comedy and Family: the first wins).
+// Music (1) is the venue's default, so it is not asked for.
+var olympiaCategories = []struct{ id, name string }{
+	{"3", "Comedy"}, {"2", "Theatre"}, {"11", "Podcast"}, {"12", "Talk"}, {"4", "Family"},
+}
+
+type olympiaSearch struct {
+	Results []struct {
+		URL struct {
+			Event string `json:"event"`
+		} `json:"url"`
+	} `json:"results"`
+	NumberOfHits int `json:"numberOfHits"`
+}
+
+// categorise asks the listing's own filter endpoint (search/events, 24 per
+// page; it wants the empty "announced" parameter) which shows are comedy,
+// theatre and so on. A failure leaves events uncategorised, never fails.
+func (o *Olympia) categorise(ctx context.Context, client *http.Client, evs []Event) {
+	cat := map[string]string{}
+	for i := len(olympiaCategories) - 1; i >= 0; i-- {
+		c := olympiaCategories[i]
+		for off := 0; off < 240; off += 24 {
+			body, err := get(ctx, client, fmt.Sprintf("https://www.3olympia.ie/search/events/P%d?announced=&category=%s", off, c.id))
+			if err != nil {
+				break
+			}
+			var r olympiaSearch
+			if json.Unmarshal(body, &r) != nil || len(r.Results) == 0 {
+				break
+			}
+			for _, x := range r.Results {
+				cat[strings.TrimSuffix(x.URL.Event, "/")] = c.name
+			}
+			if off+24 >= r.NumberOfHits {
+				break
+			}
+		}
+	}
+	for i := range evs {
+		if c, ok := cat[strings.TrimSuffix(evs[i].URL, "/")]; ok {
+			evs[i].Category = c
+		}
+	}
 }
 
 func (o *Olympia) parse(body []byte, now time.Time) ([]Event, error) {

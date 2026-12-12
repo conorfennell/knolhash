@@ -36,3 +36,39 @@ func TestGetRetriesOnceWhenThrottled(t *testing.T) {
 		}
 	}
 }
+
+// fakeTransport answers every request from a handler, whatever the host.
+type fakeTransport struct{ h http.Handler }
+
+func (f fakeTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	w := httptest.NewRecorder()
+	f.h.ServeHTTP(w, r)
+	return w.Result(), nil
+}
+
+func TestOlympiaCategorise(t *testing.T) {
+	client := &http.Client{Transport: fakeTransport{http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("announced") != "" || !r.URL.Query().Has("announced") {
+			t.Errorf("announced parameter missing: %s", r.URL)
+		}
+		switch r.URL.Query().Get("category") + r.URL.Path {
+		case "3/search/events/P0":
+			w.Write([]byte(`{"results":[{"url":{"event":"https://www.3olympia.ie/whats-on/cinderella"}}],"numberOfHits":25}`))
+		case "3/search/events/P24":
+			w.Write([]byte(`{"results":[{"url":{"event":"https://www.3olympia.ie/whats-on/deirdre-okane"}}],"numberOfHits":25}`))
+		case "4/search/events/P0":
+			w.Write([]byte(`{"results":[{"url":{"event":"https://www.3olympia.ie/whats-on/cinderella"}},{"url":{"event":"https://www.3olympia.ie/whats-on/disney"}}],"numberOfHits":2}`))
+		default:
+			w.Write([]byte(`{"results":[],"numberOfHits":0}`))
+		}
+	})}}
+	evs := []Event{{URL: "https://www.3olympia.ie/whats-on/cinderella"}, {URL: "https://www.3olympia.ie/whats-on/deirdre-okane"},
+		{URL: "https://www.3olympia.ie/whats-on/disney"}, {URL: "https://www.3olympia.ie/whats-on/the-coronas"}}
+	NewOlympia().categorise(context.Background(), client, evs)
+	want := []string{"Comedy", "Comedy", "Family", ""}
+	for i, e := range evs {
+		if e.Category != want[i] {
+			t.Errorf("%s: %q, want %q", e.URL, e.Category, want[i])
+		}
+	}
+}

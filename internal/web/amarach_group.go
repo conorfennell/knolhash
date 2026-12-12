@@ -39,7 +39,7 @@ var titleRules = []groupRule{
 		"v", "6 nations", "six nations", "nations league", "premier league", "champions league", "league of ireland",
 		"league cup", "cup final", "finals", "euro", "cup", "football", "rugby", "hurling", "gaelic"}}, // a lone "v" is a fixture; not "vs": "Ukulele Tuesday vs Sonic Uke"; not a bare "league" (The Human League) or "final" (Final Fantasy)
 	{group: "stage", words: []string{"comedy", "comedian", "stand-up", "stand up", "panto", "pantomime", "ballet", "the musical",
-		"magician", "psychic", "circus", "theatre company", "a play", "story slam", "storytelling", "poetry"}},
+		"magician", "psychic", "circus", "theatre company", "a play", "story slam", "storytelling", "poetry", "live on stage"}},
 	{group: "culture", words: []string{"film", "screening", "exhibition", "lecture", "in conversation", "workshop"}},
 	{group: "music", words: []string{"tribute", "concert", "carols", "by candlelight", "proms", "orchestra", "symphony", "choir", "quartet", "live in", "unplugged", "band", "dj"}},
 }

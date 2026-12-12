@@ -78,6 +78,9 @@ type amarachView struct {
 	WhenParam          string // "when" as given in the URL ("" = the default), kept by the search form
 	GroupName          string // the group filter in words, for the headline ("Music")
 	Since, Day         string // the New page window, kept by its venue menu
+	After              string // the New page: unix time of the user's last visit, "" if not given
+	Custom             string // the New page: a personal feed's filter in words, "" for the chips' own filters
+	FeedQuery          string // the filter as URL parameters, for the feed and calendar links
 	WhenChips          []amarachChip
 	GroupChips         []amarachChip
 	VenueName          string
@@ -381,7 +384,13 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 		var v amarachView
 		var from, to time.Time
 
-		if day := r.URL.Query().Get("day"); day != "" {
+		if after := parseAfter(r.URL.Query().Get("after"), now); !after.IsZero() {
+			v = s.amarachBase(now, "new", "after")
+			from, to = after, now.Add(time.Minute)
+			v.Heading = "New since your last visit"
+			v.Intro = "Announced since " + after.Format("Monday 2 January, 15:04") + "."
+			v.After = r.URL.Query().Get("after")
+		} else if day := r.URL.Query().Get("day"); day != "" {
 			d, err := time.ParseInLocation("2006-01-02", day, amarach.Dublin)
 			if err != nil || d.After(today) {
 				http.Error(w, "day must be YYYY-MM-DD, not in the future", http.StatusBadRequest)
@@ -422,13 +431,36 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 		}
 		q := r.URL.Query()
 		day, since := q.Get("day"), q.Get("since")
-		v.Group, v.Venue = q.Get("group"), q.Get("venue")
-		if v.Venue != "" {
-			v.Group = "" // a venue is more specific than a group
-		}
-		v.GroupName = amarachGroupNames[v.Group]
+		f := parseFeedFilter(q)
+		v.FeedQuery = f.Encode()
 		inVenue := func(e amarach.Event) bool { return v.Venue == "" || e.Venue.Slug == v.Venue }
 		inGroup := func(e amarach.Event) bool { return v.Group == "" || eventGroup(e) == v.Group }
+		newURL := func(since, day, group, venue string) string { return amarachNewURL(since, day, group, venue) }
+		if f.Simple() {
+			v.Group, v.Venue = q.Get("group"), q.Get("venue")
+			if !contains(f.Groups, v.Group) {
+				v.Group = ""
+			}
+			if !contains(f.Venues, v.Venue) {
+				v.Venue = ""
+			}
+			if v.Venue != "" {
+				v.Group = "" // a venue is more specific than a group
+			}
+			v.GroupName = amarachGroupNames[v.Group]
+		} else {
+			// A personal feed: its filter decides, the chips only change the window.
+			v.Custom = f.Describe()
+			inVenue = f.match
+			inGroup = func(amarach.Event) bool { return true }
+			newURL = func(since, day, _, _ string) string {
+				u := amarachNewURL(since, day, "", "")
+				if strings.Contains(u, "?") {
+					return u + "&" + v.FeedQuery
+				}
+				return u + "?" + v.FeedQuery
+			}
+		}
 
 		// Since chips, counted with the venue and group filters on.
 		if day == "" {
@@ -445,8 +477,8 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 						n++
 					}
 				}
-				on := c.key == since || (c.key == "" && since != "hour" && since != "day")
-				v.WhenChips = append(v.WhenChips, amarachChip{Label: c.label, Count: n, On: on, Href: amarachNewURL(c.key, "", v.Group, v.Venue)})
+				on := v.After == "" && (c.key == since || (c.key == "" && since != "hour" && since != "day"))
+				v.WhenChips = append(v.WhenChips, amarachChip{Label: c.label, Count: n, On: on, Href: newURL(c.key, "", v.Group, v.Venue)})
 			}
 		}
 		// Group chips (venue on, group ignored) and the venue menu (group ignored).
@@ -455,7 +487,7 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 		for _, e := range events {
 			names[e.Venue.Slug] = e.Venue.Name
 			perVenue[e.Venue.Slug]++
-			if inVenue(e) {
+			if inVenue(e) && v.Custom == "" {
 				counts[eventGroup(e)]++
 				total++
 			}

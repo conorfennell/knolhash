@@ -49,6 +49,7 @@
     header.bar .wrap { padding-top: 0.75rem; }
     nav.tabs { margin-left: 0; width: 100%; gap: 1.3rem; }
     nav.tabs a { padding: 0.55rem 0 0.8rem; }
+    nav.tabs a.wide-only { display: none; } /* six tabs don't fit a phone: Venues is in the footer */
   }
 
   /* page headline: says what you're looking at, plus a live fact (Luma / Shotgun pattern) */
@@ -94,9 +95,24 @@
   form.search input:focus, form.search select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
   form.search button { font: inherit; font-weight: 650; font-size: 0.88rem; height: 2.65rem; padding: 0 1.05rem; border: 0; border-radius: 0.7rem;
                        background: var(--blue); color: #fff; cursor: pointer; }
-  @media (max-width: 30rem) { form.search select { flex: 1; } }
+  @media (max-width: 30rem) {
+    form.search .field { flex-basis: 0; flex-grow: 1; } /* search box and button share the first line */
+    form.search select { order: 3; flex: 1 1 100%; }
+  }
   .scope { font-size: 0.86rem; margin-top: 0.75rem; color: var(--ink-2); }
   .scope a { color: var(--blue); font-weight: 600; }
+  .feedbar { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; align-items: baseline; font-size: 0.84rem; color: var(--ink-2); margin-top: 0.9rem;
+             padding: 0.65rem 0.85rem; background: var(--blue-soft); border-radius: 0.7rem; }
+  .feedbar a { color: var(--blue); font-weight: 650; text-decoration: none; }
+  .feedbar a:hover { text-decoration: underline; }
+  a.fresh { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.2rem; padding: 0.75rem 0.95rem; border-radius: 0.8rem; background: var(--pop-soft);
+            color: var(--ink); text-decoration: none; font-size: 0.92rem; border: 1px solid color-mix(in srgb, var(--pop) 30%, transparent); }
+  a.fresh b { color: var(--pop); font-variant-numeric: tabular-nums; }
+  a.fresh .fresh-go { margin-left: auto; color: var(--pop); font-weight: 700; white-space: nowrap; }
+  a.fresh.quiet { background: var(--surface); border-color: var(--line-2); }
+  a.fresh.quiet .fresh-go { color: var(--blue); }
+  a.fresh:hover { border-color: var(--pop); }
+  a.fresh[hidden] { display: none; }
 
   /* toolbar + day strip */
   .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.8rem; font-size: 0.82rem; color: var(--muted); margin-top: 1.1rem; }
@@ -212,8 +228,9 @@
     <nav class="tabs" aria-label="Sections">
       <a href="/amarach" {{if eq .Tab "on"}}class="on" aria-current="page"{{end}}>What's on</a>
       {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on" aria-current="page"{{end}}>New</a>{{end}}
+      {{if .History}}<a href="/amarach/follow" {{if eq .Tab "follow"}}class="on" aria-current="page"{{end}}>Follow</a>{{end}}
       <a href="/amarach/regulars" {{if eq .Tab "regulars"}}class="on" aria-current="page"{{end}}>Regulars</a>
-      <a href="/amarach/venues" {{if eq .Tab "venues"}}class="on" aria-current="page"{{end}}>Venues</a>
+      <a href="/amarach/venues" class="wide-only{{if eq .Tab "venues"}} on{{end}}" {{if eq .Tab "venues"}}aria-current="page"{{end}}>Venues</a>
       <a href="/amarach/map" {{if eq .Tab "map"}}class="on" aria-current="page"{{end}}>Map</a>
     </nav>
   </div>
@@ -238,10 +255,14 @@
 {{define "amarach_bottom"}}
   <footer>
     <span class="sig">amárach</span>
-    {{if .History}}<a href="/amarach/daily.xml">Daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours, straight from each venue's own site. Always check with the venue before you go.
+    {{if .History}}<a href="/amarach/follow">Follow</a> what you like, or get the <a href="/amarach/daily.xml">daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours, straight from each venue's own site. Always check with the venue before you go.
     <br><a href="/amarach/venues">Venues &amp; coverage</a>{{if .Commit}} · <span class="commit">{{.Commit}}</span>{{end}}
   </footer>
 </main>
+<script>
+  // Calendar links subscribe (webcal:) where JavaScript runs; without it they download the file.
+  document.querySelectorAll('a[data-webcal]').forEach(a => { a.href = 'webcal://' + location.host + a.getAttribute('href'); });
+</script>
 </body>
 </html>
 {{end}}
@@ -271,7 +292,7 @@
 <main class="wrap">
   {{if eq .Tab "new"}}
   <div class="filters">
-    <form class="search" action="/amarach/new" method="get" onsubmit="const off = [...this.elements].filter(el => el.name && !el.value); off.forEach(el => el.disabled = true); setTimeout(() => off.forEach(el => el.disabled = false))">
+    {{if not .Custom}}<form class="search" action="/amarach/new" method="get" onsubmit="const off = [...this.elements].filter(el => el.name && !el.value); off.forEach(el => el.disabled = true); setTimeout(() => off.forEach(el => el.disabled = false))">
       {{if .Day}}<input type="hidden" name="day" value="{{.Day}}">{{else if .Since}}<input type="hidden" name="since" value="{{.Since}}">{{end}}
       {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}
       <select name="venue" aria-label="Venue" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
@@ -279,13 +300,50 @@
         {{range .VenueOptions}}<option value="{{.Href}}"{{if .On}} selected{{end}}>{{.Label}} ({{.Count}} new)</option>{{end}}
       </select>
       <noscript><button type="submit">Show</button></noscript>
-    </form>
+    </form>{{end}}
     {{if .WhenChips}}<div class="chips" role="group" aria-label="Since">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
-    {{if not .Venue}}<div class="chips" role="group" aria-label="What">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{if .Key}}<span class="gdot g-{{.Key}}"></span>{{end}}{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
+    {{if and (not .Venue) (not .Custom)}}<div class="chips" role="group" aria-label="What">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{if .Key}}<span class="gdot g-{{.Key}}"></span>{{end}}{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
   </div>
   {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="{{amarachNewURL .Since .Day "" ""}}">all venues</a></div>{{end}}
+  {{if .Custom}}<div class="scope">Your feed: <strong>{{.Custom}}</strong> · <a href="{{withQ "/amarach/follow" .FeedQuery}}">change it</a> · <a href="{{amarachNewURL .Since .Day "" ""}}">everything new</a></div>{{end}}
+  <div class="feedbar">Hear about {{if or .Custom .Venue .Group}}these{{else}}new shows{{end}} as they're announced:
+    <a href="{{withQ "/amarach/feed.xml" .FeedQuery}}">Feed reader</a>
+    <a href="{{withQ "/amarach/feed.ics" .FeedQuery}}" data-webcal>Calendar</a>
+    <a href="{{withQ "/amarach/follow" .FeedQuery}}">More ways to follow →</a></div>
   {{end}}
   {{if eq .Tab "on"}}
+  {{if .History}}<a class="fresh" id="fresh" hidden href="/amarach/follow"><span class="fresh-t"></span><span class="fresh-go"></span></a>
+  <script>
+    (() => {
+      // "New since your last visit": the last visit and what you follow live in this browser only.
+      const el = document.getElementById('fresh');
+      let follow = '', since = '';
+      try {
+        follow = localStorage.getItem('amarach-follow') || '';
+        since = sessionStorage.getItem('amarach-since');
+        if (since === null) { // first page of this visit: remember when the previous one was
+          since = localStorage.getItem('amarach-last') || '';
+          sessionStorage.setItem('amarach-since', since);
+        }
+        localStorage.setItem('amarach-last', String(Math.floor(Date.now() / 1000)));
+      } catch (e) { return; }
+      const show = (html, go, href, quiet) => {
+        el.querySelector('.fresh-t').innerHTML = html; el.querySelector('.fresh-go').textContent = go;
+        el.href = href; el.classList.toggle('quiet', !!quiet); el.hidden = false;
+      };
+      if (!since) {
+        if (!follow) show('Hear the moment venues announce something new: follow the kinds of shows you like.', 'Follow →', '/amarach/follow', true);
+        return;
+      }
+      fetch('/amarach/new.json?after=' + encodeURIComponent(since) + (follow ? '&' + follow : ''))
+        .then(r => r.ok ? r.json() : null).then(d => {
+          if (!d) return;
+          const href = '/amarach/new?after=' + encodeURIComponent(since) + (follow ? '&' + follow : '');
+          if (d.count) show('<b>' + d.count + '</b> new ' + (follow ? 'in your feed' : (d.count === 1 ? 'event' : 'events')) + ' announced since your last visit', 'See them →', href);
+          else if (follow) show('Nothing new in your feed since your last visit.', 'Your feed →', '/amarach/new?' + follow, true);
+        }).catch(() => {});
+    })();
+  </script>{{end}}
   <div class="filters">
     <form class="search" action="/amarach" method="get" role="search" onsubmit="const off = [...this.elements].filter(el => el.name && !el.value); off.forEach(el => el.disabled = true); setTimeout(() => off.forEach(el => el.disabled = false))">
       <div class="field">
@@ -310,7 +368,7 @@
   {{if .Building}}
     <div class="empty"><strong>Just started up</strong>Reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">{{if eq .Tab "on"}}<strong>Nothing in this window</strong>{{if .Hidden}}<a href="{{amarachURL "all" .Group .Venue .Query}}">See {{.Hidden}} event{{if ne .Hidden 1}}s{{end}} on other dates →</a>{{else}}Try a wider date range or another venue.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else}}this week{{end}}.</strong>
+    <div class="empty">{{if eq .Tab "on"}}<strong>Nothing in this window</strong>{{if .Hidden}}<a href="{{amarachURL "all" .Group .Venue .Query}}">See {{.Hidden}} event{{if ne .Hidden 1}}s{{end}} on other dates →</a>{{else}}Try a wider date range or another venue.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else if eq .Mode "after"}}since your last visit{{else}}this week{{end}}{{if .Custom}} in your feed{{end}}.</strong>
       Amárach notes each listing the first time it sees it, so this fills up as venues announce shows.
       {{if not .NextCheck.IsZero}}Next check of the venues: {{.NextCheck.Format "15:04"}}.{{end}}
       <br><a href="/amarach?when=weekend">See what's on this weekend →</a>{{end}}</div>
@@ -855,6 +913,270 @@
         map.fitBounds((core.length > 1 ? core : live).map(p => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 15 });
       }
     }
+  })();
+  </script>
+{{template "amarach_bottom" .}}{{end}}
+
+{{define "amarach_follow"}}{{template "amarach_top" .}}
+<style>
+  h2.sec { font-family: var(--display); font-stretch: 112%; font-size: 1.45rem; font-weight: 850; letter-spacing: -0.02em; margin: 2.2rem 0 0.8rem;
+           padding-bottom: 0.45rem; border-bottom: 1.5px solid var(--ink); }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.8rem; }
+  .acts a, .acts button { font: inherit; font-size: 0.82rem; font-weight: 650; padding: 0.42rem 0.8rem; border-radius: 99px; cursor: pointer; text-decoration: none;
+                          background: var(--surface); color: var(--blue); border: 1px solid var(--line-2); white-space: nowrap; }
+  .acts a:hover, .acts button:hover { border-color: var(--blue); }
+  .acts .primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .acts button.following { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .mine { margin-top: 1.4rem; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--blue); color: #fff; }
+  .mine .lbl { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+  .mine b { font-family: var(--display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+  .mine .acts a, .mine .acts button { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.35); }
+  .mine .acts .primary { background: #fff; color: var(--blue); border-color: #fff; }
+  .feeds { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+  .feed { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gc, var(--blue)); border-radius: 0.9rem; padding: 0.95rem 1rem 1rem;
+          display: flex; flex-direction: column; }
+  .feed h3 { margin: 0; font-family: var(--display); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.015em; }
+  .feed p { margin: 0.3rem 0 0; font-size: 0.86rem; color: var(--ink-2); line-height: 1.45; }
+  .feed .wk { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+  .feed .wk b { color: var(--pop); font-variant-numeric: tabular-nums; }
+  .feed ul { list-style: none; margin: 0.35rem 0 0; padding: 0; font-size: 0.82rem; }
+  .feed li { padding: 0.18rem 0; border-top: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .feed li span { color: var(--muted); }
+  .feed .acts { margin-top: auto; padding-top: 0.8rem; }
+  .feed .acts a.text { border: 0; background: none; padding: 0.42rem 0.3rem; color: var(--blue); }
+  .feed .acts a.text:hover { text-decoration: underline; }
+  form.builder { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 0.4rem 1.1rem 1.1rem; }
+  form.builder fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 0.9rem 0; }
+  form.builder legend { float: left; width: 100%; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .pick { display: flex; flex-wrap: wrap; gap: 0.4rem; clear: both; }
+  .pick label { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.84rem; font-weight: 550; padding: 0.36rem 0.75rem; border-radius: 99px;
+                border: 1px solid var(--line-2); cursor: pointer; user-select: none; color: var(--ink-2); }
+  .pick label:has(input:checked) { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick label:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+  form.builder input[type=text], form.builder input[type=search], form.builder select { font: inherit; font-size: 0.92rem; height: 2.5rem; border: 1px solid var(--line-2);
+                border-radius: 0.6rem; padding: 0 0.7rem; background: var(--surface); color: var(--ink); }
+  form.builder input[type=text] { width: 100%; clear: both; }
+  form.builder input:focus, form.builder select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+  .hint { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.35rem; }
+  .near { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; clear: both; font-size: 0.86rem; }
+  .near button { font: inherit; font-weight: 700; font-size: 0.84rem; height: 2.5rem; padding: 0 0.9rem; border-radius: 0.6rem; cursor: pointer;
+                 background: var(--blue-soft); color: var(--blue); border: 1px solid transparent; }
+  .near button:hover { border-color: var(--blue); }
+  .vtools { display: flex; gap: 0.5rem; margin: 0.7rem 0 0.5rem; align-items: center; font-size: 0.8rem; color: var(--muted); }
+  .vtools input { flex: 1; min-width: 0; }
+  .vtools button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; border: 0; color: var(--blue); cursor: pointer; }
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.1rem 0.8rem; max-height: 19rem; overflow-y: auto;
+           border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.4rem 0.6rem; }
+  .vgrid label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.86rem; padding: 0.3rem 0; cursor: pointer; }
+  .vgrid label small { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .vgrid input { accent-color: var(--blue); }
+  .out { padding-top: 0.95rem; }
+  .out .sum { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+  .out .sum b { color: var(--ink); }
+  .out .sum .n { color: var(--pop); font-weight: 700; }
+  .how { margin-top: 2rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; }
+  .how div { background: var(--sunk); border-radius: 0.8rem; padding: 0.85rem 0.95rem; }
+  .how b { display: block; color: var(--ink); margin-bottom: 0.15rem; }
+</style>
+<main class="wrap">
+  <section class="mine" id="mine" hidden aria-live="polite">
+    <span class="lbl">You follow</span><b id="mine-what"></b>
+    <div class="acts"><a class="primary" id="mine-new" href="/amarach/new">See what's new</a><a id="mine-xml" href="/amarach/feed.xml">Feed reader</a><a id="mine-ics" href="/amarach/feed.ics">Calendar</a><button type="button" id="mine-stop">Stop following</button></div>
+  </section>
+
+  <h2 class="sec">Ready-made feeds</h2>
+  <div class="feeds">
+  {{range .Suggested}}
+    <article class="feed{{if .Accent}} g-{{.Accent}}{{end}}">
+      <h3>{{.Name}}</h3>
+      <p>{{.Blurb}}</p>
+      <div class="wk"><b>{{.Week}}</b> announced this week</div>
+      {{if .Latest}}<ul>{{range .Latest}}<li>{{nice .Title}} <span>· {{.Venue.Name}}</span></li>{{end}}</ul>{{end}}
+      <div class="acts">
+        <a class="primary" href="{{withQ "/amarach/new" .Query}}">See what's new</a>
+        <button type="button" data-follow="{{if .Query}}{{.Query}}{{else}}all{{end}}" data-name="{{.Name}}" hidden>Follow</button>
+        <a class="text" href="{{withQ "/amarach/feed.xml" .Query}}" title="Atom feed for a feed reader">Feed</a>
+        <a class="text" href="{{withQ "/amarach/feed.ics" .Query}}" data-webcal title="Subscribe in your calendar app">Calendar</a>
+      </div>
+    </article>
+  {{end}}
+    <article class="feed">
+      <h3>Near me</h3>
+      <p>Shows at the venues closest to you. Your location is used in this browser only, to pick the venues: it is never sent anywhere.</p>
+      <div class="acts"><a class="primary" href="#make" id="near-card">Pick venues near me →</a></div>
+    </article>
+  </div>
+
+  <h2 class="sec" id="make">Make your own</h2>
+  <form class="builder" id="builder" action="/amarach/new" method="get">
+    <fieldset>
+      <legend>What kind of thing</legend>
+      <div class="pick">
+        {{range .Groups}}<label class="g-{{.Key}}"><input type="checkbox" name="group" value="{{.Key}}"{{if .On}} checked{{end}}><span class="gdot"></span>{{.Label}}</label>{{end}}
+        <label><input type="checkbox" name="size" value="big"{{if .Current.Big}} checked{{end}}>Big venues only</label>
+      </div>
+      <span class="hint">Pick none for everything.</span>
+    </fieldset>
+    <fieldset>
+      <legend>Acts, shows or words</legend>
+      <input type="text" name="q" value="{{.Words}}" placeholder="Kneecap, Dylan Moran, panto" autocomplete="off" aria-label="Acts, shows or words">
+      <span class="hint">Separate with commas: any of them counts. Matches titles, support acts, venues and categories.</span>
+    </fieldset>
+    <fieldset>
+      <legend>Where</legend>
+      <div class="near">
+        <button type="button" id="near">📍 Venues near me</button>
+        <label>within <select id="radius" aria-label="Distance"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option><option value="10">10 km</option></select></label>
+        <span id="near-note" class="hint" style="margin:0"></span>
+      </div>
+      <div class="vtools"><input type="search" id="vsearch" placeholder="Find a venue or area (D8, Tallaght…)" aria-label="Find a venue"><button type="button" id="vnone">Clear all</button></div>
+      <div class="vgrid" id="vgrid">
+        {{range .Venues}}<label data-lat="{{.Lat}}" data-lng="{{.Lng}}"><input type="checkbox" name="venue" value="{{.Slug}}"{{if .On}} checked{{end}}><span class="vn">{{.Name}}</span><small>{{.District}}</small></label>{{end}}
+      </div>
+      <span class="hint">Pick none for every venue.</span>
+    </fieldset>
+    <div class="out">
+      <p class="sum">Your feed: <b id="sum">Everything</b> <span class="n" id="cnt"></span></p>
+      <div class="acts">
+        <button type="submit" class="primary">See what's new</button>
+        <button type="button" id="follow-this" hidden>Follow this</button>
+        <a id="b-xml" href="/amarach/feed.xml">Feed reader</a>
+        <a id="b-ics" href="/amarach/feed.ics" data-webcal>Calendar</a>
+      </div>
+    </div>
+  </form>
+
+  <section class="how">
+    <div><b>Follow here</b>Amárach remembers your feed in this browser and opens with what's been announced since your last visit. No account, nothing stored about you.</div>
+    <div><b>Feed reader</b>Paste the feed link into a reader such as Feedly, NetNewsWire or Inoreader: one item per new show, as venues announce them.</div>
+    <div><b>Calendar</b>Subscribe in Apple, Google or Outlook calendar: every matching show appears, and new ones arrive by themselves.</div>
+    <div><b>Daily round-up</b>Rather have one digest a day? The <a href="/amarach/daily.xml">daily newsletter feed</a> has every venue, one issue a day.</div>
+  </section>
+  <script>
+  (() => {
+    const KEY = 'amarach-follow', NAME = 'amarach-follow-name';
+    const store = {
+      get() { try { return [localStorage.getItem(KEY), localStorage.getItem(NAME)]; } catch (e) { return [null, null]; } },
+      set(q, name) { try { localStorage.setItem(KEY, q); localStorage.setItem(NAME, name); } catch (e) {} },
+      clear() { try { localStorage.removeItem(KEY); localStorage.removeItem(NAME); } catch (e) {} },
+    };
+    const link = (path, q) => path + (q && q !== 'all' ? '?' + q : '');
+    const webcal = path => 'webcal://' + location.host + path;
+    const form = document.getElementById('builder');
+
+    // ── what you follow ──
+    function mine() {
+      const [q, name] = store.get();
+      const box = document.getElementById('mine');
+      box.hidden = q === null;
+      if (q !== null) {
+        document.getElementById('mine-what').textContent = name || 'Your feed';
+        document.getElementById('mine-new').href = link('/amarach/new', q);
+        document.getElementById('mine-xml').href = link('/amarach/feed.xml', q);
+        document.getElementById('mine-ics').href = webcal(link('/amarach/feed.ics', q));
+      }
+      document.querySelectorAll('[data-follow]').forEach(b => {
+        b.hidden = false;
+        const on = b.dataset.follow === q;
+        b.classList.toggle('following', on); b.textContent = on ? 'Following ✓' : 'Follow';
+      });
+      const ft = document.getElementById('follow-this');
+      ft.hidden = false;
+      const on = q !== null && query() === (q === 'all' ? '' : q);
+      ft.classList.toggle('following', on); ft.textContent = on ? 'Following ✓' : 'Follow this';
+    }
+    const follow = (q, name) => { store.set(q, name); mine(); document.getElementById('mine').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    document.querySelectorAll('[data-follow]').forEach(b => b.addEventListener('click', () => follow(b.dataset.follow, b.dataset.name)));
+    document.getElementById('mine-stop').addEventListener('click', () => { store.clear(); mine(); });
+
+    // ── builder ──
+    const enc = list => list.map(encodeURIComponent).join(',');
+    const checked = name => [...form.querySelectorAll('input[name="' + name + '"]:checked')].map(i => i.value);
+    const words = () => form.q.value.split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
+    function query() { // same shape as the server writes it (feedFilter.Encode)
+      const p = [];
+      const g = checked('group'), v = checked('venue'), w = words();
+      if (g.length) p.push('group=' + enc(g));
+      if (v.length) p.push('venue=' + enc(v));
+      if (w.length) p.push('q=' + enc(w));
+      if (checked('size').length) p.push('size=big');
+      return p.join('&');
+    }
+    function describe() {
+      const parts = [];
+      if (checked('size').length) parts.push('Big venues');
+      const g = [...form.querySelectorAll('input[name="group"]:checked')].map(i => i.parentNode.textContent.trim());
+      if (g.length) parts.push(g.join(', '));
+      const v = [...form.querySelectorAll('input[name="venue"]:checked')].map(i => i.parentNode.querySelector('.vn').textContent);
+      if (v.length) parts.push(v.length <= 3 ? v.join(', ') : v.length + ' venues');
+      const w = words();
+      if (w.length) parts.push('“' + w.join('”, “') + '”');
+      return parts.join(' · ') || 'Everything';
+    }
+    let timer = null;
+    function update() {
+      const q = query();
+      document.getElementById('sum').textContent = describe();
+      document.getElementById('b-xml').href = link('/amarach/feed.xml', q);
+      document.getElementById('b-ics').href = webcal(link('/amarach/feed.ics', q));
+      mine();
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const week = Math.floor(Date.now() / 1000) - 7 * 86400;
+        fetch('/amarach/new.json?after=' + week + (q ? '&' + q : '')).then(r => r.ok ? r.json() : null).then(d => {
+          if (d) document.getElementById('cnt').textContent = '· ' + d.count + ' announced this week';
+        }).catch(() => {});
+      }, 250);
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', ev => { ev.preventDefault(); location.href = link('/amarach/new', query()); });
+    document.getElementById('follow-this').addEventListener('click', () => follow(query() || 'all', describe()));
+
+    // venue finder
+    const labels = [...document.querySelectorAll('#vgrid label')];
+    document.getElementById('vsearch').addEventListener('input', ev => {
+      const n = ev.target.value.trim().toLowerCase().replace(/\bd\s?(\d)\b/, 'd0$1');
+      labels.forEach(l => { l.hidden = n && !l.textContent.toLowerCase().includes(n); });
+    });
+    document.getElementById('vnone').addEventListener('click', () => { labels.forEach(l => l.querySelector('input').checked = false); update(); });
+
+    // near me: distances worked out here, from coordinates already on the page
+    const km = (a, b) => {
+      const R = 6371, rad = x => x * Math.PI / 180;
+      const dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    };
+    let me = null;
+    const note = document.getElementById('near-note');
+    function pickNear() {
+      const r = Number(document.getElementById('radius').value);
+      let n = 0;
+      labels.forEach(l => {
+        const d = km(me, [Number(l.dataset.lat), Number(l.dataset.lng)]);
+        const box = l.querySelector('input');
+        box.checked = d <= r; if (box.checked) n++;
+        l.querySelector('small').textContent = d.toFixed(1) + ' km';
+      });
+      labels.sort((a, b) => km(me, [a.dataset.lat, a.dataset.lng]) - km(me, [b.dataset.lat, b.dataset.lng])).forEach(l => l.parentNode.appendChild(l));
+      note.textContent = n ? n + ' venue' + (n === 1 ? '' : 's') + ' within ' + r + ' km. Your location stayed on this device.' : 'No venues that close: try a wider distance.';
+      update();
+    }
+    function near() {
+      if (me) return pickNear();
+      if (!navigator.geolocation) { note.textContent = 'This browser can’t share its location.'; return; }
+      note.textContent = 'Finding you…';
+      navigator.geolocation.getCurrentPosition(p => { me = [p.coords.latitude, p.coords.longitude]; pickNear(); },
+        () => { note.textContent = 'Couldn’t get your location: check the browser’s location permission.'; },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    }
+    document.getElementById('near').addEventListener('click', near);
+    document.getElementById('radius').addEventListener('change', () => { if (me) pickNear(); });
+    document.getElementById('near-card').addEventListener('click', () => setTimeout(near, 400));
+
+    update();
   })();
   </script>
 {{template "amarach_bottom" .}}{{end}}

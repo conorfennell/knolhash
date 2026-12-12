@@ -226,14 +226,21 @@ func (s *Server) handleGetAmarachEventICS() http.HandlerFunc {
 }
 
 func eventICS(e amarach.Event, now time.Time) string {
-	esc := func(s string) string {
-		return strings.NewReplacer(`\`, `\\`, ";", `\;`, ",", `\,`, "\n", `\n`).Replace(s)
-	}
 	var b strings.Builder
+	b.WriteString("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//knolhash//amarach//EN\r\n")
+	writeVEvent(&b, e, now)
+	b.WriteString("END:VCALENDAR\r\n")
+	return b.String()
+}
+
+func icsEscape(s string) string {
+	return strings.NewReplacer(`\`, `\\`, ";", `\;`, ",", `\,`, "\n", `\n`).Replace(s)
+}
+
+// writeVEvent writes one event as a VEVENT block.
+func writeVEvent(b *strings.Builder, e amarach.Event, now time.Time) {
+	esc := icsEscape
 	line := func(k, v string) { b.WriteString(k + ":" + v + "\r\n") }
-	line("BEGIN", "VCALENDAR")
-	line("VERSION", "2.0")
-	line("PRODID", "-//knolhash//amarach//EN")
 	line("BEGIN", "VEVENT")
 	line("UID", amarach.EventID(e)+"@knolhash.com")
 	line("DTSTAMP", now.UTC().Format("20060102T150405Z"))
@@ -261,6 +268,4 @@ func eventICS(e amarach.Event, now time.Time) string {
 	}
 	line("DESCRIPTION", esc(desc))
 	line("END", "VEVENT")
-	line("END", "VCALENDAR")
-	return b.String()
 }

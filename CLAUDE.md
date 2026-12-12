@@ -143,6 +143,23 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
 - Routes: `/amarach` (all, "New" badge = first seen in 7 days), `/amarach/new` (last 7
   days; `venue`/`group` filters like the main page), `?since=day` (since start of yesterday), `?day=YYYY-MM-DD` (one day's issue),
   `/amarach/daily.xml` (Atom daily newsletter, complete days only, last 14).
+- Personal feeds (`internal/web/amarach_feeds.go`): a feed is a filter in the URL, no accounts.
+  `feedFilter` = `group`, `venue`, `q` (keywords, any of them) and `size=big`, each a comma list
+  (repeated params from a plain form work too). Parts AND, values OR. Unknown venue slugs are kept so they
+  match nothing (never widen to everything). The same filter drives `/amarach/new` (shows "Your feed: …" and
+  hides the single-venue menu when it isn't one group/venue), `/amarach/feed.xml` (Atom, one entry per
+  newly announced event, last 30 days, newest first), `/amarach/feed.ics` (calendar subscription of
+  upcoming matches; links become `webcal:` in JS) and `/amarach/new.json?after=<unix>` (count).
+  `/amarach/new?after=<unix>` = "New since your last visit". `/amarach/follow`: suggested feeds
+  (`suggestedFeeds`) + a builder whose "Near me" ticks venues within N km in the browser (the position
+  never leaves it). The browser keeps `amarach-follow` (the feed query, `all` = everything) and
+  `amarach-last` (last visit) in localStorage; the main page banner asks new.json for the count.
+  In templates build these links with `withQ path query`: interpolating after `?` makes html/template
+  escape the `=`.
+- Main listing pages itself (~300 rows, `pageDays`, `?from=YYYY-MM-DD` for later dates).
+- `tidyTimes` (cache.go) fixes times venues get wrong: 05:00-09:59 at music venues → pm; 00:00 outside
+  music venues → all day. `tidyTitle` (display only, so event ids don't change) collapses spaces and
+  drops stray wrapping quotes.
 - Venues: `internal/amarach/directory.tsv` (embedded) lists every known venue with tier,
   approximate lat/lng and notes; each Source's `Venue()` comes from it via `dirVenue(slug)`
   (a test fails if a source has no row). Coordinates were checked in Dec 2026 against Wikipedia/Wikidata, the

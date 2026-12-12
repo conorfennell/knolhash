@@ -67,6 +67,7 @@ func NewServer(db *storage.DB, wc *worldcup.Cache, lc *worldcup.LiveCache, fc *f
 		"eventGroup":    eventGroup,
 		"amarachURL":    amarachURL,
 		"amarachNewURL": amarachNewURL,
+		"withQ":         withQuery, // path + "?" + an already-encoded query
 		"nice":          niceTitle,
 		"today":         func() time.Time { return time.Now().In(amarach.Dublin) },
 		"isNew": func(e amarach.Event) bool {
@@ -452,6 +453,10 @@ func (s *Server) routes() {
 	s.router.HandleFunc("/amarach/map", withGzip(s.handleGetAmarachMap()))
 	s.router.HandleFunc("/amarach/event.ics", s.handleGetAmarachEventICS())
 	s.router.HandleFunc("/amarach/regulars", withGzip(s.handleGetAmarachRegulars()))
+	s.router.HandleFunc("/amarach/follow", withGzip(s.handleGetAmarachFollow()))
+	s.router.HandleFunc("/amarach/feed.xml", withGzip(s.handleGetAmarachFeed()))
+	s.router.HandleFunc("/amarach/feed.ics", withGzip(s.handleGetAmarachFeedICS()))
+	s.router.HandleFunc("/amarach/new.json", s.handleGetAmarachNewCount())
 
 	// Secret
 	s.router.HandleFunc("/secret/fibonacci/", s.handleFibonacci())

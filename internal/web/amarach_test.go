@@ -145,3 +145,14 @@ func TestAmarachVenuesAndMap(t *testing.T) {
 		t.Error("pins JSON was HTML-escaped")
 	}
 }
+
+func TestAmarachSearch(t *testing.T) {
+	s := newAmarachServer(t)
+	_, _, body := get(t, s, "/amarach?q=fresh")
+	if !strings.Contains(body, "Fresh &lt;Act&gt;") || strings.Contains(body, "Old Favourite") {
+		t.Error("search should find the matching event across all dates and nothing else")
+	}
+	if !strings.Contains(body, "1 result for") {
+		t.Error("want a result count")
+	}
+}

@@ -11,7 +11,7 @@ helix	Helix	D09	theatre	big	B	53.3858	-6.2566	https://www.thehelix.ie/whats-on	1
 rds	RDS	D04	arena	big	B	53.3254	-6.2297	https://www.rds.ie/whats-on	401 dates in server HTML
 vicar-street	Vicar Street	D08	music	big	B	53.3427	-6.2784	https://www.vicarstreet.com/all-shows-at-vicar-street.html	143 dates in server HTML, 108 ticket links
 aviva-stadium	Aviva Stadium	D04	stadium	big	B	53.3352	-6.2285	https://www.avivastadium.ie/whats-on	16 dates in server HTML
-national-concert-hall	National Concert Hall	D02	music	big	B	53.3346	-6.2588	https://www.nch.ie/calendar/	15 dates in server HTML
+national-concert-hall	National Concert Hall	D02	music	big	C	53.3346	-6.2588	https://www.nch.ie/calendar/	events loaded by JavaScript (Umbraco); the listing pages hold only navigation
 croke-park	Croke Park	D03	stadium	big	B	53.3607	-6.2511	https://crokepark.ie/meetings-events	14 dates in server HTML
 national-stadium	National Stadium	D08	arena	big	B	53.3318	-6.2865	https://www.thenationalstadium.ie	Ticketmaster links carry name + date (13 parse); others use /artist/ links. Ticketmaster venue id 198253
 button-factory	Button Factory	D02	music	mid	B	53.3452	-6.2641	https://buttonfactory.ie/shows	250 dates in server HTML, 3 ticket links

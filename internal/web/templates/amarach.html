@@ -34,6 +34,10 @@
   .chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
   .chips a .n { opacity: 0.6; font-weight: 500; margin-left: 0.2rem; }
   .scope { font-size: 0.85rem; margin-top: 0.6rem; }
+  form.search { display: flex; gap: 0.4rem; }
+  form.search input { flex: 1; min-width: 0; font: inherit; font-size: 0.95rem; padding: 0.45rem 0.7rem; border: 1px solid var(--line);
+                      border-radius: 0.5rem; background: var(--card); color: var(--ink); }
+  form.search button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0 0.9rem; border: 0; border-radius: 0.5rem; background: var(--ink); color: #fff; }
   .scope a { color: var(--accent); font-weight: 700; }
 
   .day { margin-top: 1rem; }
@@ -125,16 +129,22 @@
   {{end}}
   {{if eq .Tab "on"}}
   <div class="filters">
+    <form class="search" action="/amarach" method="get" role="search">
+      <input type="search" name="q" value="{{.Query}}" placeholder="Search acts, shows, venues…" aria-label="Search events">
+      {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}{{if .Venue}}<input type="hidden" name="venue" value="{{.Venue}}">{{end}}
+      <button type="submit">Search</button>
+    </form>
     <div class="chips">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>
     {{if not .Venue}}<div class="chips">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
   </div>
-  {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="/amarach">all venues</a></div>{{end}}
+  {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="{{amarachURL .When .Group "" .Query}}">all venues</a></div>{{end}}
+  {{if .Query}}<div class="scope">{{.Total}} result{{if ne .Total 1}}s{{end}} for <strong>“{{.Query}}”</strong> · <a href="{{amarachURL .When .Group .Venue}}">clear search</a></div>{{end}}
   {{end}}
 
   {{if .Building}}
     <div class="empty">Just started up: reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">{{if eq .Tab "on"}}Nothing in this window.{{if .Hidden}} <a href="{{amarachURL "all" .Group .Venue}}">See all {{.Hidden}} later events</a>.{{end}}{{else}}Nothing new in this window yet. New listings are picked up every 6 hours.{{end}}</div>
+    <div class="empty">{{if eq .Tab "on"}}Nothing in this window.{{if .Hidden}} <a href="{{amarachURL "all" .Group .Venue .Query}}">See all {{.Hidden}} later events</a>.{{end}}{{else}}Nothing new in this window yet. New listings are picked up every 6 hours.{{end}}</div>
   {{end}}
   {{if eq .Mode "issue"}}
     <div class="issue-nav"><a href="/amarach/new?day={{.Prev}}">← {{.Prev}}</a>{{if .Next}}<a href="/amarach/new?day={{.Next}}">{{.Next}} →</a>{{end}}</div>
@@ -152,7 +162,7 @@
   {{end}}
 
   {{if and (eq .Tab "on") .Hidden .Days}}
-    <div class="more"><a href="{{amarachURL "all" .Group .Venue}}">{{.Hidden}} more events later →</a></div>
+    <div class="more"><a href="{{amarachURL "all" .Group .Venue .Query}}">{{.Hidden}} more events later →</a></div>
   {{end}}
 {{template "amarach_bottom" .}}{{end}}
 

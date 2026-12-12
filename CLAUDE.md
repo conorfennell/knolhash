@@ -105,6 +105,10 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
 - `Source` interface per venue; `DefaultSources()` lists the live ones.
 - `Cache` refreshes every 6 h, keeps a source's last good events when a fetch fails,
   and reports per-source status (shown in the page footer so broken parsers are visible).
+- Live venues (see `DefaultSources()`): Tallaght Stadium, The Academy, Christ Church,
+  Vicar Street, 3Olympia, Bord Gáis, Gaiety, National Stadium, Button Factory
+  (Squarespace JSON, reusable for any Squarespace site), Whelan's (3 month pages),
+  Workman's. Card-list sites use `cardSource` in `theatres.go`.
 - Parsers: Shamrock Rovers fixtures iCal (home games only), The Academy via the
   venueCloud API its site uses (`venueCloudId=21`; the page's `__NEXT_DATA__` is stale),
   Christ Church Cathedral via the WordPress Events Calendar REST API (routine

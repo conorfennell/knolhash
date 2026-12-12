@@ -71,6 +71,7 @@ type amarachView struct {
 
 	// Filters (main page only)
 	When, Group, Venue string
+	Query              string // search text
 	WhenChips          []amarachChip
 	GroupChips         []amarachChip
 	VenueName          string
@@ -105,9 +106,14 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		v.Intro = "Straight from the venues' own listings."
 		v.NewSince = now.Add(-newWindow)
 		v.When, v.Group, v.Venue = q.Get("when"), q.Get("group"), q.Get("venue")
+		v.Query = strings.TrimSpace(q.Get("q"))
 		if v.When == "" {
 			v.When = "2w"
+			if v.Query != "" {
+				v.When = "all" // a search looks at every date unless told otherwise
+			}
 		}
+		needle := strings.ToLower(v.Query)
 
 		all := s.amarach.Upcoming(now)
 		// Venue and group filters first, then count what each time window holds.
@@ -117,6 +123,9 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 				continue
 			}
 			if v.Group != "" && groupOf(e.Venue.Kind) != v.Group {
+				continue
+			}
+			if needle != "" && !strings.Contains(strings.ToLower(e.Title+" "+e.Subtitle+" "+e.Venue.Name+" "+e.Room+" "+e.Category), needle) {
 				continue
 			}
 			scoped = append(scoped, e)
@@ -142,7 +151,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 				}
 			}
 			v.WhenChips = append(v.WhenChips, amarachChip{Label: wnd.label, Count: n, On: wnd.key == v.When,
-				Href: amarachURL(wnd.key, v.Group, v.Venue)})
+				Href: amarachURL(wnd.key, v.Group, v.Venue, v.Query)})
 		}
 		v.Hidden = len(scoped) - len(shown)
 
@@ -151,17 +160,18 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		counts := map[string]int{}
 		total := 0
 		for _, e := range all {
-			if (v.Venue == "" || e.Venue.Slug == v.Venue) && overlaps(e, from, to) {
+			matches := needle == "" || strings.Contains(strings.ToLower(e.Title+" "+e.Subtitle+" "+e.Venue.Name+" "+e.Room+" "+e.Category), needle)
+			if matches && (v.Venue == "" || e.Venue.Slug == v.Venue) && overlaps(e, from, to) {
 				counts[groupOf(e.Venue.Kind)]++
 				total++
 			}
 		}
-		v.GroupChips = append(v.GroupChips, amarachChip{Label: "All", Count: total, On: v.Group == "", Href: amarachURL(v.When, "", v.Venue)})
+		v.GroupChips = append(v.GroupChips, amarachChip{Label: "All", Count: total, On: v.Group == "", Href: amarachURL(v.When, "", v.Venue, v.Query)})
 		for _, g := range amarachGroups {
 			if counts[g.Key] == 0 && v.Group != g.Key {
 				continue
 			}
-			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue)})
+			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue, v.Query)})
 		}
 
 		s.fillDays(&v, shown, now)
@@ -212,8 +222,11 @@ func overlaps(e amarach.Event, from, to time.Time) bool {
 	return e.Start.Before(to) && !last.Before(from)
 }
 
-func amarachURL(when, group, venue string) string {
+func amarachURL(when, group, venue string, query ...string) string {
 	q := url.Values{}
+	if len(query) > 0 && query[0] != "" {
+		q.Set("q", query[0])
+	}
 	if when != "" && when != "2w" {
 		q.Set("when", when)
 	}

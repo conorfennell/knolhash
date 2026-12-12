@@ -106,3 +106,114 @@ func TestOngoingRunShownToday(t *testing.T) {
 		t.Errorf("want the run first under Today, got %+v", days)
 	}
 }
+
+func TestBordGais(t *testing.T) {
+	evs, err := NewBordGais().(*cardSource).parseBody(read(t, "bord-gais.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doubtfire *Event
+	for i, e := range evs {
+		if e.Title == "MRS. DOUBTFIRE" {
+			doubtfire = &evs[i]
+		}
+	}
+	if len(evs) < 10 || doubtfire == nil {
+		t.Fatalf("got %d shows; Mrs. Doubtfire (running 2 Dec - 3 Jan) found: %v", len(evs), doubtfire != nil)
+	}
+	if doubtfire.Start.Format("2006-01-02") != "2026-12-02" || doubtfire.Until.Format("2006-01-02") != "2027-01-03" ||
+		doubtfire.Category != "Musical" || doubtfire.Price != "From €29.80" || !strings.Contains(doubtfire.URL, "/show/mrs-doubtfire/") {
+		t.Errorf("Mrs. Doubtfire = %+v", *doubtfire)
+	}
+}
+
+func TestGaiety(t *testing.T) {
+	evs, err := NewGaiety().(*cardSource).parseBody(read(t, "gaiety.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 5 {
+		t.Fatalf("got %d shows", len(evs))
+	}
+	if evs[0].Title != "Robin Hood – The Gaiety Panto" || evs[0].Until.Format("2006-01-02") != "2027-01-17" {
+		t.Errorf("first = %q until %v, want the panto running to 17 Jan", evs[0].Title, evs[0].Until)
+	}
+}
+
+func TestNationalStadium(t *testing.T) {
+	evs, err := NewNationalStadium().parse(read(t, "national-stadium.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 10 {
+		t.Fatalf("got %d shows, want the 13 dated Ticketmaster links", len(evs))
+	}
+	titles := map[string]string{}
+	for _, e := range evs {
+		titles[e.Title] = e.Start.Format("2006-01-02")
+	}
+	if titles["Bonobo"] != "2027-02-16" || titles["An Evening With Jesse Welles"] != "2027-02-23" {
+		t.Errorf("titles = %v", titles)
+	}
+}
+
+func TestButtonFactorySquarespace(t *testing.T) {
+	evs, err := NewButtonFactory().parse(read(t, "button-factory.json"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 50 {
+		t.Fatalf("got %d shows, want the full upcoming list", len(evs))
+	}
+	for _, e := range evs {
+		if e.Start.Before(snapshotNow) || !strings.HasPrefix(e.URL, "https://buttonfactory.ie/shows/") || e.AllDay {
+			t.Errorf("bad event %+v", e)
+			break
+		}
+	}
+}
+
+func TestWhelans(t *testing.T) {
+	evs, err := NewWhelans().(*cardSource).parseBody(read(t, "whelans.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var liam *Event
+	ids := map[string]bool{}
+	for i, e := range evs {
+		if ids[EventID(e)] {
+			t.Errorf("duplicate %s (desktop + mobile card)", e.Title)
+		}
+		ids[EventID(e)] = true
+		if e.Title == "LIAM LYNCH" && e.Start.Format("2006-01-02 15:04") == "2026-12-12 20:00" {
+			liam = &evs[i]
+		}
+	}
+	if len(evs) < 20 || liam == nil {
+		t.Fatalf("got %d shows; Liam Lynch 12 Dec 20:00 found: %v", len(evs), liam != nil)
+	}
+	if liam.Room != "Upstairs" || liam.Price != "€17.55" || liam.Category != "Live" {
+		t.Errorf("Liam Lynch = %+v", *liam)
+	}
+}
+
+func TestWorkmans(t *testing.T) {
+	evs, err := NewWorkmans().(*cardSource).parseBody(read(t, "workmans.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) < 30 {
+		t.Fatalf("got %d gigs", len(evs))
+	}
+	for _, e := range evs {
+		if strings.HasPrefix(e.Price, "€S") || strings.HasPrefix(e.Price, "€F") {
+			t.Errorf("%s: price %q", e.Title, e.Price)
+		}
+		if strings.Contains(e.Title, " – Dec ") {
+			t.Errorf("date left in title: %q", e.Title)
+		}
+		if e.Start.Year() < 2026 || e.Start.Year() > 2027 {
+			t.Errorf("%s: year %d", e.Title, e.Start.Year())
+		}
+	}
+}

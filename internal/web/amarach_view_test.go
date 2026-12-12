@@ -123,3 +123,20 @@ func TestAmarachRegulars(t *testing.T) {
 		t.Errorf("/amarach/regulars: %d", code)
 	}
 }
+
+func TestTidyTitle(t *testing.T) {
+	for in, want := range map[string]string{
+		"Because I’m Worth It  A new One Woman Show  from Barbara Scully": "Because I’m Worth It A new One Woman Show from Barbara Scully",
+		"'When Ireland Rocked'":                    "When Ireland Rocked",
+		"'JULIE by Charlotte McCurry":              "JULIE by Charlotte McCurry",
+		`"The Secret Elephant"`:                    "The Secret Elephant",
+		`"Souvenirs" performed by Claire et Antho`: `"Souvenirs" performed by Claire et Antho`,
+		"¡Bien! - David Puerto":                    "¡Bien! - David Puerto",
+		"Tipple with Art -  January 2027":          "Tipple with Art - January 2027",
+		"'Twas the Night Before Christmas":         "'Twas the Night Before Christmas",
+	} {
+		if got := tidyTitle(in); got != want {
+			t.Errorf("tidyTitle(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

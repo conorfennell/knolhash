@@ -92,6 +92,32 @@ func TestOlympia(t *testing.T) {
 	}
 }
 
+// A card's second heading is a note on the show, not a show of its own.
+func TestOlympiaSecondHeading(t *testing.T) {
+	page := strings.Replace(string(read(t, "3olympia.html")),
+		`<h3 class="h4 card__heading">Razorlight</h3>`,
+		`<h3 class="h4 card__heading">Razorlight</h3><h3 class="h4 card__heading">- Change Of Venue</h3>`, 1)
+	evs, err := NewOlympia().parse([]byte(page), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, e := range evs {
+		if strings.Contains(e.Title, "Change Of Venue") {
+			t.Errorf("note listed as a show: %q", e.Title)
+		}
+		if e.Title == "Razorlight" {
+			found = true
+			if e.Subtitle != "Change Of Venue" {
+				t.Errorf("Razorlight subtitle %q, want the note", e.Subtitle)
+			}
+		}
+	}
+	if !found {
+		t.Error("Razorlight missing")
+	}
+}
+
 func TestOngoingRunShownToday(t *testing.T) {
 	v := Venue{Slug: "t", Name: "T"}
 	run := Event{Venue: v, Title: "Panto", Start: At(snapshotNow.AddDate(0, 0, -20), 19, 0), Until: snapshotNow.AddDate(0, 0, 30)}

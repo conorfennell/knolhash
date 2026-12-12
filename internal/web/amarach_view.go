@@ -107,6 +107,7 @@ func buildDays(events []amarach.Event, now time.Time, merge bool) []amarachDay {
 // Mixed-case titles are left alone. Short consonant-only words (DJ, MCD) and
 // words with inner symbols (AC/DC) keep their capitals.
 func niceTitle(s string) string {
+	s = tidyTitle(s)
 	hasUpper, hasLower := false, false
 	for _, r := range s {
 		hasUpper = hasUpper || unicode.IsUpper(r)
@@ -160,6 +161,45 @@ func niceTitle(s string) string {
 		}
 	}
 	return strings.Join(words, " ")
+}
+
+// tidyTitle drops what venues' listings leave around a title: doubled
+// spaces, and quotes wrapping the whole title or left unclosed at its start
+// ("'When Ireland Rocked'", "'JULIE by Charlotte McCurry"). Quotes inside
+// the title ("\"Souvenirs\" performed by…") stay.
+func tidyTitle(s string) string {
+	s = strings.Join(strings.Fields(s), " ")
+	r := []rune(s)
+	if len(r) < 3 {
+		return s
+	}
+	var closers string
+	switch r[0] {
+	case '"', '“', '”':
+		closers = `"“”`
+	case '\'', '‘', '’':
+		closers = "'‘’"
+	default:
+		return s
+	}
+	body := r[1:]
+	inner := -1 // first matching quote after the opening one
+	for i, c := range body {
+		if strings.ContainsRune(closers, c) {
+			inner = i
+			break
+		}
+	}
+	switch inner {
+	case -1: // never closed, unless it is an elision ('Twas, 'Tis)
+		if lw := strings.ToLower(string(body)); closers != `"“”` && (strings.HasPrefix(lw, "twas") || strings.HasPrefix(lw, "tis ") || strings.HasPrefix(lw, "n ")) {
+			return s
+		}
+		return strings.TrimSpace(string(body))
+	case len(body) - 1: // closed only at the very end: wraps the whole title
+		return strings.TrimSpace(string(body[:inner]))
+	}
+	return s
 }
 
 // handleGetAmarachEventICS serves /amarach/event.ics?id=…: one event as a

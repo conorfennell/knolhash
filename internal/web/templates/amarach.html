@@ -71,6 +71,7 @@
   .filters { margin-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .chips { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding: 0.05rem 0.05rem 0.15rem; }
   .chips::-webkit-scrollbar { display: none; }
+  @media (min-width: 40rem) { .chips { flex-wrap: wrap; overflow: visible; } }
   .chips a { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 550; text-decoration: none; padding: 0.36rem 0.8rem;
              border-radius: 99px; background: var(--surface); border: 1px solid var(--line-2); white-space: nowrap; color: var(--ink-2);
              transition: border-color 0.15s, background 0.15s; }
@@ -363,6 +364,9 @@
   </script>
   {{end}}
 
+  {{if .MoreURL}}
+    <div class="more"><a href="{{.MoreURL}}">{{.MoreCount}} more event{{if ne .MoreCount 1}}s{{end}} from {{.MoreFrom.Format "Mon 2 Jan"}} →</a></div>
+  {{end}}
   {{if and (eq .Tab "on") .Hidden .Days}}
     <div class="more"><a href="{{amarachURL "all" .Group .Venue .Query}}">{{.Hidden}} more event{{if ne .Hidden 1}}s{{end}} on other dates →</a></div>
   {{end}}

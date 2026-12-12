@@ -84,6 +84,38 @@ type amarachView struct {
 	MapURL             string        // the map with the same time and type filters
 	VenueOptions       []amarachChip // venue dropdown: every venue with upcoming events, A–Z
 	Hidden             int           // upcoming events outside the time window
+
+	// Paging (main page): long listings come a few hundred rows at a time.
+	Strip     []amarachDay // every day in the listing, for the jump strip
+	From      string       // first day shown, YYYY-MM-DD ("" = from the start)
+	MoreURL   string       // the next page, "" if this is the last
+	MoreFrom  time.Time    // first day of the next page
+	MoreCount int          // events on later pages
+}
+
+// pageRows is roughly how many rows one page of the listing holds.
+const pageRows = 300
+
+// pageDays keeps the days from `from` on, up to about pageRows rows (always
+// at least one day), and notes where the next page starts.
+func pageDays(v *amarachView, from string) {
+	v.Strip = v.Days
+	start := 0
+	for from != "" && start < len(v.Days) && v.Days[start].Date.Format("2006-01-02") < from {
+		start++
+	}
+	end, rows := start, 0
+	for end < len(v.Days) && (end == start || rows+len(v.Days[end].Rows) <= pageRows) {
+		rows += len(v.Days[end].Rows) + len(v.Days[end].Running)
+		end++
+	}
+	if end < len(v.Days) {
+		v.MoreFrom = v.Days[end].Date
+		for _, d := range v.Days[end:] {
+			v.MoreCount += d.Count
+		}
+	}
+	v.Days = v.Days[start:end]
 }
 
 type amarachChip struct {
@@ -235,6 +267,18 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		s.fillDays(&v, shown, now)
 		if len(all) > 0 {
 			v.Building = false
+		}
+		if from := q.Get("from"); len(from) == 10 {
+			v.From = from
+		}
+		pageDays(&v, v.From)
+		if !v.MoreFrom.IsZero() {
+			v.MoreURL = amarachURL(v.When, v.Group, v.Venue, v.Query)
+			sep := "?"
+			if strings.Contains(v.MoreURL, "?") {
+				sep = "&"
+			}
+			v.MoreURL += sep + "from=" + v.MoreFrom.Format("2006-01-02")
 		}
 		s.renderAmarach(w, "amarach", v, v.Sources)
 	}

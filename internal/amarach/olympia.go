@@ -101,6 +101,18 @@ func (o *Olympia) parse(body []byte, now time.Time) ([]Event, error) {
 		if card == nil || info == nil {
 			continue
 		}
+		// A card can carry a second heading, a note such as "- Change Of Venue":
+		// that is the subtitle of the first, never an event of its own.
+		hs := all(info, "h3.card__heading")
+		if len(hs) > 0 && hs[0] != h {
+			continue
+		}
+		var notes []string
+		for _, x := range hs[1:] {
+			if n := strings.TrimSpace(strings.TrimLeft(text(x), "-–— ")); n != "" {
+				notes = append(notes, n)
+			}
+		}
 		start, until, ok := ParseDateRange(firstText(info, "time.card__date"), now)
 		if !ok {
 			continue
@@ -124,14 +136,15 @@ func (o *Olympia) parse(body []byte, now time.Time) ([]Event, error) {
 			continue
 		}
 		e := Event{
-			Venue:   o.Venue(),
-			Title:   text(h),
-			Start:   start,
-			Until:   until,
-			AllDay:  !timed,
-			Price:   price,
-			SoldOut: strings.Contains(text(card), "Sold Out"),
-			URL:     attr(card, "href"),
+			Venue:    o.Venue(),
+			Title:    text(h),
+			Subtitle: strings.Join(notes, " · "),
+			Start:    start,
+			Until:    until,
+			AllDay:   !timed,
+			Price:    price,
+			SoldOut:  strings.Contains(text(card), "Sold Out"),
+			URL:      attr(card, "href"),
 		}
 		if timed {
 			e.Start = At(start, hour, min)

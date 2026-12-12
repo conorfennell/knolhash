@@ -116,6 +116,9 @@ func (c *Cache) fetch(ctx context.Context, s Source) {
 	v := s.Venue()
 	now := time.Now()
 	evs, err := s.Fetch(ctx, c.client, now)
+	if err == nil {
+		evs = tidyTimes(evs)
+	}
 	if err == nil && c.store != nil {
 		evs = c.record(v.Slug, evs, now)
 	}
@@ -275,4 +278,24 @@ func dayLabel(d, today time.Time) string {
 	default:
 		return d.Format("Mon 2 Jan 2006")
 	}
+}
+
+// tidyTimes fixes start times that venues get wrong in their own listings:
+// a gig at 7:30 in the morning is 19:30 typed without the pm, and a start of
+// exactly midnight outside clubs means "time to be confirmed".
+func tidyTimes(evs []Event) []Event {
+	for i := range evs {
+		e := &evs[i]
+		if e.AllDay || e.Regular {
+			continue
+		}
+		h, m := e.Start.Hour(), e.Start.Minute()
+		switch {
+		case e.Venue.Kind == "music" && h >= 5 && h <= 9:
+			e.Start = e.Start.Add(12 * time.Hour)
+		case h == 0 && m == 0 && e.Venue.Kind != "music":
+			e.AllDay = true
+		}
+	}
+	return evs
 }

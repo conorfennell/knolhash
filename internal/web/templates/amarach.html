@@ -17,6 +17,7 @@
   body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.35; }
   a { color: inherit; }
   .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+  .wrap.wide { max-width: 78rem; }
 
   header { background: linear-gradient(160deg, #7c2d12 0%, #c2410c 55%, #f59e0b 100%); color: #fff; padding: 1.2rem 0 0.9rem; }
   header .brand { margin: 0; font-size: 2.1rem; letter-spacing: -0.02em; font-weight: 900; text-decoration: none; display: inline-block; }
@@ -88,6 +89,7 @@
   .has-strip .day h2 { top: 3.05rem; }
   .day { scroll-margin-top: 3.2rem; }
   .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
+  .toolbar .maplink { color: var(--accent); font-weight: 700; }
   .toolbar label { display: inline-flex; gap: 0.3rem; align-items: center; cursor: pointer; white-space: nowrap; }
   .empty a { color: var(--accent); font-weight: 700; }
   .added { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
@@ -102,7 +104,7 @@
 </head>
 <body>
 <header>
-  <div class="wrap">
+  <div class="wrap{{if eq .Tab "map"}} wide{{end}}">
     <a class="brand" href="/amarach">Amárach</a>
     <p>{{.Heading}}. {{.Intro}}</p>
     <nav class="tabs">
@@ -189,7 +191,7 @@
 
   {{if and (eq .Tab "on") .Days}}
   <div class="toolbar">
-    <span>{{.Total}} event{{if ne .Total 1}}s{{end}} at {{.Venues}} venue{{if ne .Venues 1}}s{{end}}</span>
+    <span>{{.Total}} event{{if ne .Total 1}}s{{end}} at {{.Venues}} venue{{if ne .Venues 1}}s{{end}} · <a class="maplink" href="{{.MapURL}}">see on map</a></span>
     <label><input type="checkbox" id="hide-sold"> Hide sold out</label>
   </div>
   {{if gt (len .Days) 2}}
@@ -317,48 +319,349 @@
 {{define "amarach_map"}}{{template "amarach_top" .}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
-  #map { height: 70vh; min-height: 22rem; border-radius: 0.6rem; border: 1px solid var(--line); margin-top: 1rem; }
-  .legend label { cursor: pointer; }
-  .legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; flex-wrap: wrap; }
-  .dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; vertical-align: -0.05rem; margin-right: 0.25rem; }
-  .pop b { font-size: 0.95rem; } .pop ul { margin: 0.35rem 0; padding-left: 1rem; } .pop a { color: #c2410c; font-weight: 700; }
+  .wrap.wide { max-width: 78rem; }
+  .mapbar { display: grid; gap: 0.45rem; margin-top: 0.8rem; }
+  .mapbar .row { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; align-items: center; }
+  .mapbar button { font: inherit; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 99px; cursor: pointer;
+                   background: var(--card); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+  .mapbar button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .mapbar button .sw { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: -0.02rem; }
+  .mapbar button .n { opacity: 0.6; font-weight: 500; margin-left: 0.25rem; }
+  .me { font: 700 0.8rem ui-sans-serif, -apple-system, sans-serif; padding: 0.4rem 0.7rem; border-radius: 99px; cursor: pointer;
+        background: #fff; border: 0; color: #1d4ed8; box-shadow: 0 1px 5px rgba(0,0,0,0.3); }
+  .me.on { background: #1d4ed8; color: #fff; }
+  .mapgrid { display: grid; gap: 0.8rem; margin-top: 0.7rem; }
+  #map { height: 62vh; min-height: 22rem; border-radius: 0.7rem; border: 1px solid var(--line); background: #e8e4da; }
+  .side { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; display: flex; flex-direction: column; min-height: 0; }
+  .side-h { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+  .side-h b { color: var(--ink); }
+  .vlist { overflow-y: auto; }
+  .vli { display: grid; grid-template-columns: 0.7rem 1fr auto; gap: 0.6rem; width: 100%; text-align: left; font: inherit; color: inherit;
+         background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0.6rem 0.85rem; cursor: pointer; }
+  .vli:hover, .vli.sel { background: #fff4ea; }
+  .vli .vdot { width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-top: 0.3rem; }
+  .vli b { font-size: 0.92rem; }
+  .vli .vsub { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.1rem; }
+  .vli .vnext { display: block; font-size: 0.78rem; margin-top: 0.15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 17rem; }
+  .vli .vcount { font-weight: 800; font-size: 0.95rem; text-align: right; }
+  .vli .vcount small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 600; }
+  .vli.zero { opacity: 0.55; }
+  .side-empty { padding: 1rem; font-size: 0.85rem; color: var(--muted); }
+  .maplegend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.76rem; color: var(--muted); margin-top: 0.5rem; }
+  .maplegend label { cursor: pointer; display: inline-flex; gap: 0.3rem; align-items: center; }
+  @media (min-width: 60rem) {
+    .mapgrid { grid-template-columns: 1fr 22rem; }
+    #map, .side { height: calc(100vh - 15.5rem); min-height: 30rem; }
+  }
+  @media (max-width: 59.99rem) { .vlist { max-height: none; } }
+
+  /* soften the base map so the pins carry the colour */
+  #map .leaflet-tile-pane { filter: saturate(0.35) brightness(1.04) contrast(0.92); }
+  /* pins */
+  .pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); color: #fff;
+         font: 800 12px/1 ui-sans-serif, -apple-system, sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+         transition: transform 0.15s; cursor: pointer; }
+  .pin:hover, .pin.sel { transform: scale(1.18); }
+  .pin.hollow { background: #fff; border: 2.5px solid var(--c); box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+  .pin.cluster { background: #1d1b16; box-shadow: 0 0 0 4px rgba(29,27,22,0.18), 0 1px 4px rgba(0,0,0,0.35); }
+  .pin.cluster span { font-size: 9px; font-weight: 600; opacity: 0.75; margin-left: 1px; }
+  .pin.other { background: #a8a29e; border-width: 1.5px; }
+  .medot { width: 16px; height: 16px; border-radius: 50%; background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(37,99,235,0.25); }
+
+  /* popups */
+  .leaflet-popup-content { margin: 0.75rem 0.85rem; min-width: 15rem; max-width: 19rem; font: 0.85rem/1.35 ui-sans-serif, -apple-system, sans-serif; }
+  .pop-h b { font-size: 1rem; display: block; }
+  .pop-h span { color: var(--muted); font-size: 0.76rem; }
+  .pop-n { margin: 0.45rem 0 0.2rem; font-weight: 700; font-size: 0.8rem; color: var(--accent); }
+  .pop-list { max-height: 15rem; overflow-y: auto; margin: 0 -0.2rem; padding: 0 0.2rem; }
+  .pop-d { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0.5rem 0 0.15rem; }
+  .pop-e { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.4rem; padding: 0.15rem 0; color: var(--ink) !important; text-decoration: none; }
+  .pop-e:hover .pt { text-decoration: underline; }
+  .pop-e .ph { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.78rem; color: var(--muted); }
+  .pop-e .pt { font-weight: 600; }
+  .pop-e.so .pt { color: var(--muted); text-decoration: line-through; }
+  .pop-e .ps { font-size: 0.7rem; color: var(--red); font-weight: 700; margin-left: 0.25rem; }
+  .pop-more { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+  .pop-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--line); font-size: 0.78rem; }
+  .pop-links a { color: var(--accent) !important; font-weight: 700; text-decoration: none; }
+  .leaflet-tooltip.vname { background: rgba(255,253,247,0.92); border: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.2); color: var(--ink);
+                           font: 700 0.7rem ui-sans-serif, -apple-system, sans-serif; padding: 0.05rem 0.35rem; }
+  .leaflet-tooltip.vname::before { display: none; }
+  .leaflet-tooltip.vt { font: 700 0.75rem ui-sans-serif, -apple-system, sans-serif; padding: 0.15rem 0.45rem; border-radius: 0.35rem; }
 </style>
-<main class="wrap">
-  <div id="map" role="region" aria-label="Map of Dublin venues"></div>
-  <div class="legend">
-    <span><span class="dot" style="background:#c2410c"></span>read automatically</span>
-    <label><input type="checkbox" id="show-uncovered" checked> <span class="dot" style="background:#a8a29e"></span>not covered yet</label>
-    <span>Bigger dot = more upcoming events. Locations are approximate.</span>
+<main class="wrap wide">
+  <div class="mapbar">
+    <div class="row" id="when" role="group" aria-label="When"></div>
+    <div class="row" id="groups" role="group" aria-label="What"></div>
   </div>
+  <div class="mapgrid">
+    <div>
+      <div id="map" role="region" aria-label="Map of what's on at Dublin venues"></div>
+      <div class="maplegend">
+        <span>Number on a pin = events then. Dark pins are several venues: tap to zoom in.</span>
+        <label><input type="checkbox" id="show-others"> <span class="pin other" style="width:10px;height:10px;display:inline-block"></span> venues not covered yet</label>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="side-h" id="side-h"></div>
+      <div class="vlist" id="vlist"></div>
+    </aside>
+  </div>
+  <noscript><p class="empty">The map needs JavaScript. <a href="/amarach/venues">See the venue list instead.</a></p></noscript>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+  (() => {
     const pins = {{.Pins}};
-    const map = L.map('map', { scrollWheelZoom: false }).setView([53.345, -6.27], 12);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    const windows = {{.Windows}};
+    const groups = {{.Groups}};
+    const COLORS = { music: '#c2410c', stage: '#be185d', faith: '#6d28d9', sport: '#15803d', culture: '#0369a1' };
+    const WHEN = [['today', 'Tonight'], ['tomorrow', 'Tomorrow'], ['weekend', 'This weekend'], ['2w', 'Next 2 weeks'], ['month', 'Next month']];
+    const WHEN_PHRASE = { today: 'today', tomorrow: 'tomorrow', weekend: 'this weekend', '2w': 'in the next 2 weeks', month: 'in the next month' };
+    const q = new URLSearchParams(location.search);
+    const state = {
+      when: windows[q.get('when')] ? q.get('when') : '2w',
+      group: groups.some(g => g.key === q.get('group')) ? q.get('group') : '',
+      others: q.get('others') === '1',
+      me: null, sel: null,
+    };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const covered = pins.filter(p => p.covered);
+    const others = pins.filter(p => !p.covered);
+
+    // ── dates (YYYY-MM-DD strings compare correctly) ──
+    const inWin = (e, w) => e.d < w[1] && (e.u || e.d) >= w[0];
+    const today = windows.today[0], tomorrow = windows.tomorrow[0];
+    const dayLabel = d => {
+      if (d === today) return 'Today';
+      if (d === tomorrow) return 'Tomorrow';
+      const [y, m, dd] = d.split('-').map(Number);
+      return new Date(y, m - 1, dd).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' });
+    };
+    const eventsFor = p => {
+      const w = windows[state.when];
+      return (p.events || []).filter(e => inWin(e, w));
+    };
+    const shown = p => !state.group || p.group === state.group;
+    const km = (a, b) => {
+      const R = 6371, rad = x => x * Math.PI / 180;
+      const dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    };
+
+    // ── map ──
+    const map = L.map('map', { zoomControl: true, scrollWheelZoom: true, tap: true }).setView([53.345, -6.27], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const coveredLayer = L.layerGroup().addTo(map), otherLayer = L.layerGroup().addTo(map);
-    for (const p of pins) {
-      const r = p.covered ? 7 + Math.min(10, Math.sqrt(p.upcoming)) : 6;
-      const m = L.circleMarker([p.lat, p.lng], {
-        radius: r, weight: 2, color: '#fff',
-        fillColor: p.covered ? '#c2410c' : '#a8a29e', fillOpacity: p.covered ? 0.9 : 0.7
-      }).addTo(p.covered ? coveredLayer : otherLayer);
-      let html = '<div class="pop"><b>' + esc(p.name) + '</b>';
-      if (p.covered) {
-        html += '<br>' + p.upcoming + ' upcoming';
-        if (p.next && p.next.length) html += '<ul>' + p.next.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>';
-        html += '<a href="/amarach?venue=' + encodeURIComponent(p.slug) + '&when=all">See all →</a>';
-      } else {
-        html += '<br>Not covered yet · <a href="' + esc(p.url) + '" target="_blank" rel="noopener">their listings ↗</a>';
+    const MeControl = L.Control.extend({
+      onAdd() {
+        const b = L.DomUtil.create('button', 'me');
+        b.id = 'me'; b.type = 'button'; b.textContent = '📍 Near me';
+        b.title = 'Uses your location in this browser only; nothing is sent anywhere';
+        L.DomEvent.disableClickPropagation(b);
+        L.DomEvent.on(b, 'click', () => locate());
+        return b;
       }
-      m.bindPopup(html + '</div>');
-    }
-    const cov = pins.filter(p => p.covered).map(p => [p.lat, p.lng]);
-    if (cov.length > 1) map.fitBounds(cov, { padding: [24, 24], maxZoom: 14 });
-    document.getElementById('show-uncovered').addEventListener('change', e => {
-      if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer);
     });
+    new MeControl({ position: 'topright' }).addTo(map);
+    const pinLayer = L.layerGroup().addTo(map);
+    const otherLayer = L.layerGroup();
+    let meMarker = null;
+
+    function popupHTML(p) {
+      const evs = eventsFor(p);
+      let h = '<div class="pop"><div class="pop-h"><b>' + esc(p.name) + '</b><span>' + esc(p.district) + ' · ' +
+        esc((groups.find(g => g.key === p.group) || {}).label || '') +
+        (state.me ? ' · ' + km(state.me, [p.lat, p.lng]).toFixed(1) + ' km away' : '') + '</span></div>';
+      if (!p.covered) {
+        h += '<div class="pop-n" style="color:var(--muted)">Not read automatically yet</div>';
+      } else if (!evs.length) {
+        h += '<div class="pop-n" style="color:var(--muted)">Nothing listed ' + WHEN_PHRASE[state.when] + '</div>';
+      } else {
+        h += '<div class="pop-n">' + evs.length + ' event' + (evs.length === 1 ? '' : 's') + ' ' + WHEN_PHRASE[state.when] + '</div><div class="pop-list">';
+        const from = windows[state.when][0];
+        let last = '', n = 0;
+        for (const e of evs) {
+          if (n === 12) break;
+          const d = e.d < from ? from : e.d;
+          if (d !== last) { h += '<div class="pop-d">' + esc(dayLabel(d)) + '</div>'; last = d; }
+          const when = e.u ? 'until ' + esc(dayLabel(e.u)) : esc(e.h || 'All day');
+          const tag = e.url ? 'a href="' + esc(e.url) + '" target="_blank" rel="noopener"' : 'div';
+          h += '<' + tag + ' class="pop-e' + (e.so ? ' so' : '') + '"><span class="ph">' + (e.u ? 'Run' : esc(e.h || 'Day')) + '</span><span><span class="pt">' +
+            esc(e.t) + '</span>' + (e.so ? '<span class="ps">sold out</span>' : '') +
+            (e.u ? '<br><small style="color:var(--muted)">' + when + '</small>' : '') + '</span></' + tag.split(' ')[0] + '>';
+          n++;
+        }
+        h += '</div>';
+        if (evs.length > n) h += '<div class="pop-more">+ ' + (evs.length - n) + ' more</div>';
+      }
+      h += '<div class="pop-links">';
+      if (p.covered) h += '<a href="/amarach?venue=' + encodeURIComponent(p.slug) + '&when=' + (state.when === 'tomorrow' ? '2w' : state.when) + '">All listings →</a>';
+      h += '<a href="https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng + '" target="_blank" rel="noopener">Directions ↗</a>';
+      if (p.url) h += '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Venue site ↗</a>';
+      return h + '</div></div>';
+    }
+
+    function pinIcon(p, n) {
+      const size = n ? Math.round(Math.min(44, 24 + Math.sqrt(n) * 3)) : 14;
+      return L.divIcon({
+        className: '', iconSize: [size, size],
+        html: '<div class="pin' + (n ? '' : ' hollow') + (state.sel === p.slug ? ' sel' : '') + '" style="--c:' + COLORS[p.group] + ';width:' + size + 'px;height:' + size + 'px">' + (n || '') + '</div>'
+      });
+    }
+
+    // Simple screen-space clustering: venues whose pins would overlap at this
+    // zoom merge into one dark pin; tapping it zooms in until they separate.
+    function draw() {
+      pinLayer.clearLayers();
+      const items = covered.filter(shown).map(p => ({ p, n: eventsFor(p).length }))
+        .filter(it => it.n > 0 || !state.group || true)
+        .map(it => ({ ...it, pt: map.latLngToLayerPoint([it.p.lat, it.p.lng]) }))
+        .sort((a, b) => b.n - a.n);
+      const used = new Set();
+      for (const it of items) {
+        if (used.has(it)) continue;
+        const near = items.filter(o => !used.has(o) && o !== it && (o.n > 0) === (it.n > 0) && it.pt.distanceTo(o.pt) < (it.n ? 34 : 14));
+        used.add(it);
+        if (!near.length || map.getZoom() >= 17) {
+          const m = L.marker([it.p.lat, it.p.lng], { icon: pinIcon(it.p, it.n), riseOnHover: true, zIndexOffset: it.n * 10, keyboard: true, title: it.p.name })
+            .bindPopup(() => popupHTML(it.p), { maxWidth: 320, autoPanPadding: [30, 30] })
+            .bindTooltip(esc(it.p.name), map.getZoom() >= 15
+              ? { permanent: true, direction: 'right', offset: [10, 0], className: 'vname' }
+              : { direction: 'top', offset: [0, -10], className: 'vt' });
+          m.on('popupopen', () => select(it.p.slug, false));
+          m.addTo(pinLayer);
+          continue;
+        }
+        near.forEach(o => used.add(o));
+        const group = [it, ...near];
+        const total = group.reduce((a, o) => a + o.n, 0);
+        const lat = group.reduce((a, o) => a + o.p.lat, 0) / group.length, lng = group.reduce((a, o) => a + o.p.lng, 0) / group.length;
+        const size = total ? Math.round(Math.min(52, 30 + Math.sqrt(total) * 2)) : 18;
+        const icon = L.divIcon({ className: '', iconSize: [size, size],
+          html: '<div class="pin cluster" style="width:' + size + 'px;height:' + size + 'px">' + (total || '') + '<span>' + (total ? '' : group.length) + '</span></div>' });
+        L.marker([lat, lng], { icon, zIndexOffset: 1000 + total, title: group.map(o => o.p.name).join(', ') })
+          .bindTooltip(group.map(o => esc(o.p.name) + (o.n ? ' · ' + o.n : '')).join('<br>'), { direction: 'top', offset: [0, -14], className: 'vt' })
+          .on('click', () => map.flyToBounds(L.latLngBounds(group.map(o => [o.p.lat, o.p.lng])).pad(0.6), { maxZoom: 17, duration: 0.6 }))
+          .addTo(pinLayer);
+      }
+    }
+
+    function drawOthers() {
+      otherLayer.clearLayers();
+      for (const p of others.filter(shown)) {
+        L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', iconSize: [11, 11], html: '<div class="pin other" style="width:11px;height:11px"></div>' }), title: p.name })
+          .bindPopup(() => popupHTML(p), { maxWidth: 300 }).bindTooltip(esc(p.name), { direction: 'top', className: 'vt' }).addTo(otherLayer);
+      }
+      if (state.others) otherLayer.addTo(map); else map.removeLayer(otherLayer);
+    }
+
+    // ── side list ──
+    function nextLabel(p, evs) {
+      const e = evs.find(x => !x.u) || evs[0];
+      if (!e) return '';
+      if (e.u) return 'Running: ' + e.t;
+      return dayLabel(e.d) + (e.h ? ' ' + e.h : '') + ' · ' + e.t;
+    }
+    function list() {
+      const rows = covered.filter(shown).map(p => ({ p, evs: eventsFor(p) }));
+      const total = rows.reduce((a, r) => a + r.evs.length, 0), venues = rows.filter(r => r.evs.length).length;
+      if (state.me) rows.sort((a, b) => km(state.me, [a.p.lat, a.p.lng]) - km(state.me, [b.p.lat, b.p.lng]));
+      else {
+        const timed = r => r.evs.filter(e => !e.u).length;
+        rows.sort((a, b) => timed(b) - timed(a) || b.evs.length - a.evs.length || a.p.name.localeCompare(b.p.name));
+      }
+      document.getElementById('side-h').innerHTML = '<b>' + total + ' event' + (total === 1 ? '' : 's') + '</b> at <b>' + venues + '</b> venue' + (venues === 1 ? '' : 's') + ' ' +
+        WHEN_PHRASE[state.when] + (state.me ? ' · nearest first' : ' · busiest first');
+      const el = document.getElementById('vlist');
+      el.innerHTML = rows.map(r => '<button class="vli' + (r.evs.length ? '' : ' zero') + (state.sel === r.p.slug ? ' sel' : '') + '" data-slug="' + esc(r.p.slug) + '">' +
+        '<span class="vdot" style="background:' + COLORS[r.p.group] + '"></span>' +
+        '<span><b>' + esc(r.p.name) + '</b><span class="vsub">' + esc(r.p.district) + (state.me ? ' · ' + km(state.me, [r.p.lat, r.p.lng]).toFixed(1) + ' km' : '') + '</span>' +
+        (r.evs.length ? '<span class="vnext">' + esc(nextLabel(r.p, r.evs)) + '</span>' : '') + '</span>' +
+        '<span class="vcount">' + r.evs.length + '<small>events</small></span></button>').join('') ||
+        '<div class="side-empty">No covered venues of this kind yet.</div>';
+    }
+    document.getElementById('vlist').addEventListener('click', ev => {
+      const b = ev.target.closest('.vli');
+      if (b) select(b.dataset.slug, true);
+    });
+
+    function select(slug, fly) {
+      state.sel = slug;
+      document.querySelectorAll('.vli').forEach(b => b.classList.toggle('sel', b.dataset.slug === slug));
+      const cur = document.querySelector('.vli.sel');
+      if (cur && !fly) cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (!fly) return;
+      const p = pins.find(x => x.slug === slug);
+      if (window.matchMedia('(max-width: 59.99rem)').matches) document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 16), { duration: 0.7 });
+      map.once('moveend', () => L.popup({ maxWidth: 320, offset: [0, -8] }).setLatLng([p.lat, p.lng]).setContent(popupHTML(p)).openOn(map));
+    }
+
+    // ── controls ──
+    function chips() {
+      document.getElementById('when').innerHTML = WHEN.map(([k, label]) => {
+        const n = covered.filter(shown).reduce((a, p) => a + (p.events || []).filter(e => inWin(e, windows[k])).length, 0);
+        return '<button data-when="' + k + '"' + (state.when === k ? ' class="on"' : '') + '>' + label + '<span class="n">' + n + '</span></button>';
+      }).join('');
+      const me = document.getElementById('me');
+      if (me) { me.classList.toggle('on', !!state.me); me.textContent = state.me ? '📍 Near me ✕' : '📍 Near me'; }
+      document.getElementById('groups').innerHTML = '<button data-group=""' + (state.group ? '' : ' class="on"') + '>All</button>' + groups.map(g => {
+        const n = covered.filter(p => p.group === g.key).reduce((a, p) => a + eventsFor(p).length, 0);
+        if (!n && state.group !== g.key) return '';
+        return '<button data-group="' + g.key + '"' + (state.group === g.key ? ' class="on"' : '') + '><span class="sw" style="background:' + COLORS[g.key] + '"></span>' + esc(g.label) + '<span class="n">' + n + '</span></button>';
+      }).join('');
+    }
+    document.querySelector('.mapbar').addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      if (b.dataset.when) state.when = b.dataset.when;
+      if (b.dataset.group !== undefined) state.group = b.dataset.group;
+      map.closePopup();
+      refresh();
+    });
+    document.getElementById('show-others').checked = state.others;
+    document.getElementById('show-others').addEventListener('change', e => { state.others = e.target.checked; drawOthers(); syncURL(); });
+
+    function locate() {
+      if (state.me) { // second tap turns it off
+        state.me = null; if (meMarker) map.removeLayer(meMarker); meMarker = null; refresh(); return;
+      }
+      if (!navigator.geolocation) return alert('Your browser can’t share its location.');
+      document.getElementById('me').textContent = '📍 Finding you…';
+      navigator.geolocation.getCurrentPosition(pos => {
+        state.me = [pos.coords.latitude, pos.coords.longitude];
+        if (meMarker) map.removeLayer(meMarker);
+        meMarker = L.marker(state.me, { icon: L.divIcon({ className: '', iconSize: [16, 16], html: '<div class="medot"></div>' }), zIndexOffset: 5000, title: 'You' }).addTo(map);
+        const near = covered.filter(p => eventsFor(p).length).sort((a, b) => km(state.me, [a.lat, a.lng]) - km(state.me, [b.lat, b.lng])).slice(0, 4);
+        map.flyToBounds(L.latLngBounds([state.me, ...near.map(p => [p.lat, p.lng])]).pad(0.25), { maxZoom: 15, duration: 0.8 });
+        refresh();
+      }, () => { alert('Couldn’t get your location. Check the browser’s location permission.'); chips(); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+    }
+
+    function syncURL() {
+      const u = new URLSearchParams();
+      if (state.when !== '2w') u.set('when', state.when);
+      if (state.group) u.set('group', state.group);
+      if (state.others) u.set('others', '1');
+      history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+    }
+
+    function refresh() { chips(); list(); draw(); drawOthers(); syncURL(); }
+
+    map.on('zoomend', draw);
+    refresh();
+    // Open on the busy middle of town: the venues with the most going on.
+    if (!state.me) {
+      const live = covered.filter(p => eventsFor(p).length);
+      const w = live.reduce((a, p) => a + eventsFor(p).length, 0);
+      if (live.length > 1 && w) {
+        const c = [live.reduce((a, p) => a + p.lat * eventsFor(p).length, 0) / w, live.reduce((a, p) => a + p.lng * eventsFor(p).length, 0) / w];
+        const core = live.filter(p => km(c, [p.lat, p.lng]) < 2.5);
+        map.fitBounds((core.length > 1 ? core : live).map(p => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 15 });
+      }
+    }
+  })();
   </script>
 {{template "amarach_bottom" .}}{{end}}

@@ -76,6 +76,7 @@ type amarachView struct {
 	WhenChips          []amarachChip
 	GroupChips         []amarachChip
 	VenueName          string
+	MapURL             string        // the map with the same time and type filters
 	VenueOptions       []amarachChip // venue dropdown: every venue with upcoming events, A–Z
 	Hidden             int           // upcoming events outside the time window
 }
@@ -188,6 +189,21 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		sort.Slice(v.VenueOptions, func(i, j int) bool {
 			return strings.TrimPrefix(v.VenueOptions[i].Label, "The ") < strings.TrimPrefix(v.VenueOptions[j].Label, "The ")
 		})
+
+		mq := url.Values{}
+		switch v.When {
+		case "today", "weekend", "month":
+			mq.Set("when", v.When)
+		case "all":
+			mq.Set("when", "month")
+		}
+		if v.Group != "" {
+			mq.Set("group", v.Group)
+		}
+		v.MapURL = "/amarach/map"
+		if len(mq) > 0 {
+			v.MapURL += "?" + mq.Encode()
+		}
 
 		s.fillDays(&v, shown, now)
 		if len(all) > 0 {
@@ -425,19 +441,34 @@ func (s *Server) handleGetAmarachVenues() http.HandlerFunc {
 
 type amarachMapView struct {
 	amarachPage
-	Pins template.JS // JSON array for the map script
+	Pins    template.JS // JSON: venues with their events for the next month
+	Windows template.JS // JSON: {"today": ["2026-12-12", "2026-12-13"], ...}, [from, to) as dates
+	Groups  template.JS // JSON: [{"key":"music","label":"Music"}, ...]
 }
 
 type amarachPin struct {
-	Name     string   `json:"name"`
-	Slug     string   `json:"slug"`
-	Lat      float64  `json:"lat"`
-	Lng      float64  `json:"lng"`
-	Group    string   `json:"group"`
-	Covered  bool     `json:"covered"`
-	Upcoming int      `json:"upcoming"`
-	Next     []string `json:"next"` // "Sat 19 Dec · Title"
-	URL      string   `json:"url"`
+	Name     string          `json:"name"`
+	Slug     string          `json:"slug"`
+	District string          `json:"district"`
+	Lat      float64         `json:"lat"`
+	Lng      float64         `json:"lng"`
+	Group    string          `json:"group"`
+	Covered  bool            `json:"covered"`
+	URL      string          `json:"url"`
+	Events   []amarachPinEvt `json:"events,omitempty"`
+}
+
+// amarachPinEvt is one event, compact: dates as YYYY-MM-DD so the browser
+// compares strings and never has to think about time zones.
+type amarachPinEvt struct {
+	Day     string `json:"d"`           // start day
+	Time    string `json:"h,omitempty"` // "19:30"; empty for all-day
+	Until   string `json:"u,omitempty"` // last day of a run
+	Title   string `json:"t"`
+	URL     string `json:"url,omitempty"`
+	SoldOut bool   `json:"so,omitempty"`
+	Cat     string `json:"c,omitempty"`
+	Price   string `json:"p,omitempty"`
 }
 
 func (s *Server) handleGetAmarachMap() http.HandlerFunc {
@@ -448,30 +479,61 @@ func (s *Server) handleGetAmarachMap() http.HandlerFunc {
 		now := time.Now().In(amarach.Dublin)
 		v := amarachMapView{amarachPage: s.amarachPageFor(now, "map")}
 		v.Heading = "Map"
-		v.Intro = "Every venue Amárach knows about. Orange ones are read automatically."
+		v.Intro = "What's on where. Pick a time, tap a venue."
 
-		upcoming := map[string][]amarach.Event{}
+		from, to := window("month", now)
+		upcoming := map[string][]amarachPinEvt{}
 		for _, e := range s.amarach.Upcoming(now) {
-			upcoming[e.Venue.Slug] = append(upcoming[e.Venue.Slug], e)
+			if !overlaps(e, from, to) {
+				continue
+			}
+			pe := amarachPinEvt{Day: e.Start.In(amarach.Dublin).Format("2006-01-02"), Title: niceTitle(e.Title), URL: e.URL,
+				SoldOut: e.SoldOut, Cat: niceTitle(e.Category), Price: niceTitle(e.Price)}
+			if !e.AllDay {
+				pe.Time = e.Start.In(amarach.Dublin).Format("15:04")
+			}
+			if !e.Until.IsZero() {
+				pe.Until = e.Until.In(amarach.Dublin).Format("2006-01-02")
+			}
+			upcoming[e.Venue.Slug] = append(upcoming[e.Venue.Slug], pe)
 		}
-		covered := map[string]bool{}
+		covered := map[string]string{}
 		for _, st := range s.amarach.Status() {
-			covered[st.Venue.Slug] = true
+			covered[st.Venue.Slug] = st.Venue.URL
 		}
 		var pins []amarachPin
 		for _, d := range amarach.Directory() {
-			p := amarachPin{Name: d.Name, Slug: d.Slug, Lat: d.Lat, Lng: d.Lng, Group: groupOf(d.Kind),
-				Covered: covered[d.Slug], Upcoming: len(upcoming[d.Slug]), URL: d.URL}
-			for i, e := range upcoming[d.Slug] {
-				if i == 3 {
-					break
-				}
-				p.Next = append(p.Next, e.Start.Format("Mon 2 Jan")+" · "+e.Title)
+			u, ok := covered[d.Slug]
+			if !ok || u == "" {
+				u = d.URL
 			}
-			pins = append(pins, p)
+			pins = append(pins, amarachPin{Name: d.Name, Slug: d.Slug, District: d.District, Lat: d.Lat, Lng: d.Lng,
+				Group: groupOf(d.Kind), Covered: ok, URL: u, Events: upcoming[d.Slug]})
 		}
 		b, _ := json.Marshal(pins)
 		v.Pins = template.JS(b)
+
+		windows := map[string][2]string{}
+		day := func(t time.Time) string { return t.Format("2006-01-02") }
+		for _, k := range []string{"today", "weekend", "2w", "month"} {
+			f, t := window(k, now)
+			windows[k] = [2]string{day(f), day(t)}
+		}
+		today := amarach.StartOfDay(now)
+		windows["tomorrow"] = [2]string{day(today.AddDate(0, 0, 1)), day(today.AddDate(0, 0, 2))}
+		b, _ = json.Marshal(windows)
+		v.Windows = template.JS(b)
+
+		type grp struct {
+			Key   string `json:"key"`
+			Label string `json:"label"`
+		}
+		var groups []grp
+		for _, g := range amarachGroups {
+			groups = append(groups, grp{g.Key, g.Label})
+		}
+		b, _ = json.Marshal(groups)
+		v.Groups = template.JS(b)
 		s.renderAmarach(w, "amarach_map", v, nil)
 	}
 }

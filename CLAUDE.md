@@ -139,6 +139,11 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   of a show on one day into one row ("Also 19:30"), marks started/sold-out rows;
   `niceTitle` (template `nice`) calms ALL-CAPS titles at display time only;
   `/amarach/event.ics?id=<EventID>` is the per-event "add to calendar" file.
+- Map (`/amarach/map`): the server sends every venue with its next month of events as
+  compact JSON (dates as YYYY-MM-DD strings) plus the when-windows; the browser does
+  filtering (when/group, kept in the URL), clustering, the side list and "Near me"
+  (geolocation stays in the browser). Tiles: tile.openstreetmap.org (CARTO now needs a
+  key), desaturated with CSS.
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
 - Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
   `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.

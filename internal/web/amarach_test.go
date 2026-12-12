@@ -144,6 +144,11 @@ func TestAmarachVenuesAndMap(t *testing.T) {
 	if strings.Contains(body, "&#34;slug") {
 		t.Error("pins JSON was HTML-escaped")
 	}
+	for _, want := range []string{`const windows = {`, `"tomorrow":["`, `"key":"music"`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("/amarach/map missing %s", want)
+		}
+	}
 }
 
 func TestAmarachSearch(t *testing.T) {

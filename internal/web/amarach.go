@@ -591,7 +591,7 @@ func (s *Server) renderAmarach(w http.ResponseWriter, name string, data any, sou
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	cache := "public, max-age=300"
+	cache := "no-cache" // always check: a new deploy or refresh shows at once
 	if sources == nil && s.amarach != nil {
 		sources = s.sourceViews(time.Now())
 	}

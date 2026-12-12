@@ -352,3 +352,31 @@ func TestGrandSocial(t *testing.T) {
 		t.Errorf("Beoga: %+v", beoga)
 	}
 }
+
+func TestLaughterLounge(t *testing.T) {
+	evs, err := NewLaughterLounge().parse(read(t, "laughter-lounge.json"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]Event{}
+	for _, e := range evs {
+		k := e.Start.Format("2006-01-02") + " " + e.Title
+		if _, dup := got[k]; dup {
+			t.Errorf("duplicate %s", k)
+		}
+		got[k] = e
+		if e.Start.Before(StartOfDay(snapshotNow)) || strings.Contains(e.Title, "Gift") {
+			t.Errorf("should be skipped: %s", k)
+		}
+	}
+	fnl, ok := got["2027-01-15 Friday Night Live"]
+	if !ok || fnl.AllDay || fnl.Start.Format("15:04") != "20:30" || fnl.Price != "€31" || fnl.SoldOut {
+		t.Errorf("Friday Night Live: %+v", fnl)
+	}
+	if x, ok := got["2026-12-19 Xmas Party"]; !ok || !x.AllDay || x.Price != "€44.95" {
+		t.Errorf("Xmas Party 19 Dec (two products folded): %+v", x)
+	}
+	if c, ok := got["2027-02-24 CREEPMAS 2027 - Creep Dive Live Podcast Show"]; !ok || c.Start.Format("15:04") != "20:00" {
+		t.Errorf("Creepmas (quotes dropped, 8pm): %+v", c)
+	}
+}

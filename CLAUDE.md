@@ -111,7 +111,8 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   Workman's, Abbey, Gate, Sugar Club, Cobblestone (Squarespace), and via the
   Ticketsolve XML feed: Smock Alley, Draíocht, The Ark, Mill Theatre, National
   Gallery. The Grand Social via `WixEvents` (Wix Events app JSON in the warmup data; first
-  page only, ~18 events). The Helix via `WixRepeater` (`wix.go`: reads a Wix repeater from the page's
+  page only, ~18 events). Laughter Lounge via `ShopifyShows` (`shopify.go`: Shopify's public
+  `/products.json`, one product per show date, date in the title; its HTML pages answer 429). The Helix via `WixRepeater` (`wix.go`: reads a Wix repeater from the page's
   `wix-warmup-data` JSON, finding fields by content, never by generated component ids;
   reusable for other Wix listings). Card-list sites use `cardSource` in `theatres.go`.
 - Before writing a scraper, check whether the box office is Ticketsolve

@@ -40,6 +40,14 @@ func match(n *node, sel string) bool {
 	if n.Type != html.ElementNode {
 		return false
 	}
+	if strings.Contains(sel, ",") { // "p,h2,h3": any of them
+		for _, one := range strings.Split(sel, ",") {
+			if match(n, strings.TrimSpace(one)) {
+				return true
+			}
+		}
+		return false
+	}
 	tag, class, _ := strings.Cut(sel, ".")
 	if tag != "" && n.Data != tag {
 		return false

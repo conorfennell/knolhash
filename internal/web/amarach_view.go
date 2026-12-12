@@ -30,14 +30,22 @@ type amarachPerf struct {
 }
 
 type amarachDay struct {
-	Date    time.Time
-	Label   string // "Today", "Amárach", "Monday 14 Dec"
-	Short   string // "Sun 13" for the day strip
-	Anchor  string // "d-2026-12-13"
-	Weekend bool
-	Rows    []amarachRow
-	Running []amarachRow
-	Count   int // events (performances) that day, runs included
+	Date     time.Time
+	Label    string // "Today", "Amárach", "Monday 14 Dec"
+	Short    string // "Sun 13" for the day strip
+	Anchor   string // "d-2026-12-13"
+	Weekend  bool
+	Rows     []amarachRow
+	Running  []amarachRow
+	Regulars []amarachRegular // masses, prayers: one compact line per day
+	Count    int              // events (performances) that day, runs included, regulars not
+}
+
+// amarachRegular is one place's recurring times on one day: "Mass 9:00 · St Agnes'".
+type amarachRegular struct {
+	Venue amarach.Venue
+	Title string
+	Times []string
 }
 
 // buildDays groups events by day and folds repeat performances into one row.
@@ -49,7 +57,6 @@ func buildDays(events []amarach.Event, now time.Time, merge bool) []amarachDay {
 			Short:   d.Date.Format("Mon 2"),
 			Anchor:  "d-" + d.Date.Format("2006-01-02"),
 			Weekend: d.Date.Weekday() == time.Saturday || d.Date.Weekday() == time.Sunday,
-			Count:   len(d.Events) + len(d.Running),
 		}
 		if d.Label == "Today" {
 			day.Short = "Today"
@@ -60,7 +67,25 @@ func buildDays(events []amarach.Event, now time.Time, merge bool) []amarachDay {
 			day.Running = append(day.Running, amarachRow{Event: e, ID: amarach.EventID(e), AllSoldOut: e.SoldOut})
 		}
 		index := map[string]int{} // venue|title → row
+		regIndex := map[string]int{}
+		for _, e := range d.Running {
+			if !e.Regular {
+				day.Count++
+			}
+		}
 		for _, e := range d.Events {
+			if e.Regular {
+				key := e.Venue.Slug + "|" + e.Title
+				i, ok := regIndex[key]
+				if !ok {
+					i = len(day.Regulars)
+					regIndex[key] = i
+					day.Regulars = append(day.Regulars, amarachRegular{Venue: e.Venue, Title: e.Title})
+				}
+				day.Regulars[i].Times = append(day.Regulars[i].Times, e.Start.Format("15:04"))
+				continue
+			}
+			day.Count++
 			past := !e.AllDay && e.Start.Before(now.Add(-30*time.Minute))
 			key := e.Venue.Slug + "|" + strings.ToLower(strings.TrimSpace(e.Title))
 			if i, ok := index[key]; ok && merge && !e.AllDay {

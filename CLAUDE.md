@@ -144,6 +144,15 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   filtering (when/group, kept in the URL), clustering, the side list and "Near me"
   (geolocation stays in the browser). Tiles: tile.openstreetmap.org (CARTO now needs a
   key), desaturated with CSS.
+- Regulars (`regulars.go`, `/amarach/regulars`): recurring timetables turned into 14
+  days of `Event{Regular: true}` (saved as baseline, so never "new"; left out of counts,
+  map numbers and the New page) plus a `Timetable` for the Regulars page. Shown as one
+  compact "Regulars" line per day. Islamic Foundation: newest Friday-prayers post found
+  on the news page, khutba times regexed. St Agnes' Crumlin: masses typed in by hand
+  (`stAgnesTimes`), the page's standard paragraph is compared with `stAgnesStandard`
+  and the source errors if it changes; dated notices are shown until their dates pass.
+  Transport Club: opening hours and "coming soon" notes (its gigs are only in poster
+  images, which need an LLM: not done).
 - Tests use saved feed snapshots in `internal/amarach/testdata`.
 - Venue survey + ease ranking: `amarach/venues-ranked.tsv` (regenerate with
   `amarach/survey.py` then `amarach/rank.py`). Tier A = structured feed … E = blocked.

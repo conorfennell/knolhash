@@ -67,7 +67,7 @@ func NewServer(db *storage.DB, wc *worldcup.Cache, lc *worldcup.LiveCache, fc *f
 		"amarachURL": amarachURL,
 		"nice": niceTitle,
 		"isNew": func(e amarach.Event) bool {
-			return !e.FirstSeen.IsZero() && time.Since(e.FirstSeen) < newWindow
+			return !e.Regular && !e.FirstSeen.IsZero() && time.Since(e.FirstSeen) < newWindow
 		},
 		"flagEmoji": func(team string) string {
 			return worldcup.TeamFlags[team]
@@ -448,6 +448,7 @@ func (s *Server) routes() {
 	s.router.HandleFunc("/amarach/venues", s.handleGetAmarachVenues())
 	s.router.HandleFunc("/amarach/map", s.handleGetAmarachMap())
 	s.router.HandleFunc("/amarach/event.ics", s.handleGetAmarachEventICS())
+	s.router.HandleFunc("/amarach/regulars", s.handleGetAmarachRegulars())
 
 	// Secret
 	s.router.HandleFunc("/secret/fibonacci/", s.handleFibonacci())

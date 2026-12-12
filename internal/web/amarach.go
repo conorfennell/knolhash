@@ -147,7 +147,9 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			n := 0
 			for _, e := range scoped {
 				if overlaps(e, from, to) {
-					n++
+					if !e.Regular {
+						n++
+					}
 					if wnd.key == v.When {
 						shown = append(shown, e)
 					}
@@ -156,7 +158,17 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			v.WhenChips = append(v.WhenChips, amarachChip{Label: wnd.label, Count: n, On: wnd.key == v.When,
 				Href: amarachURL(wnd.key, v.Group, v.Venue, v.Query)})
 		}
-		v.Hidden = len(scoped) - len(shown)
+		v.Hidden = 0
+		for _, e := range scoped {
+			if !e.Regular {
+				v.Hidden++
+			}
+		}
+		for _, e := range shown {
+			if !e.Regular {
+				v.Hidden--
+			}
+		}
 
 		// Group chips count within the chosen time window (ignoring the group filter itself).
 		from, to := window(v.When, now)
@@ -164,7 +176,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		total := 0
 		for _, e := range all {
 			matches := needle == "" || strings.Contains(strings.ToLower(e.Title+" "+e.Subtitle+" "+e.Venue.Name+" "+e.Room+" "+e.Category), needle)
-			if matches && (v.Venue == "" || e.Venue.Slug == v.Venue) && overlaps(e, from, to) {
+			if matches && !e.Regular && (v.Venue == "" || e.Venue.Slug == v.Venue) && overlaps(e, from, to) {
 				counts[groupOf(e.Venue.Kind)]++
 				total++
 			}
@@ -180,8 +192,12 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 		perVenue := map[string]int{}
 		names := map[string]string{}
 		for _, e := range all {
-			perVenue[e.Venue.Slug]++
 			names[e.Venue.Slug] = e.Venue.Name
+			if !e.Regular {
+				perVenue[e.Venue.Slug]++
+			} else if _, ok := perVenue[e.Venue.Slug]; !ok {
+				perVenue[e.Venue.Slug] = 0
+			}
 		}
 		for slug, n := range perVenue {
 			v.VenueOptions = append(v.VenueOptions, amarachChip{Label: names[slug], Href: slug, Count: n, On: slug == v.Venue})
@@ -379,7 +395,9 @@ func (s *Server) handleGetAmarachVenues() http.HandlerFunc {
 
 		upcoming := map[string][]amarach.Event{}
 		for _, e := range s.amarach.Upcoming(now) {
-			upcoming[e.Venue.Slug] = append(upcoming[e.Venue.Slug], e)
+			if !e.Regular {
+				upcoming[e.Venue.Slug] = append(upcoming[e.Venue.Slug], e)
+			}
 		}
 		added := s.amarach.AddedCounts(now)
 		status := map[string]amarachSourceView{}
@@ -456,6 +474,7 @@ type amarachPin struct {
 	Covered  bool            `json:"covered"`
 	URL      string          `json:"url"`
 	Events   []amarachPinEvt `json:"events,omitempty"`
+	Regular  []string        `json:"regular,omitempty"` // "Mass: Monday to Friday 9:00"
 }
 
 // amarachPinEvt is one event, compact: dates as YYYY-MM-DD so the browser
@@ -484,7 +503,7 @@ func (s *Server) handleGetAmarachMap() http.HandlerFunc {
 		from, to := window("month", now)
 		upcoming := map[string][]amarachPinEvt{}
 		for _, e := range s.amarach.Upcoming(now) {
-			if !overlaps(e, from, to) {
+			if !overlaps(e, from, to) || e.Regular {
 				continue
 			}
 			pe := amarachPinEvt{Day: e.Start.In(amarach.Dublin).Format("2006-01-02"), Title: niceTitle(e.Title), URL: e.URL,
@@ -501,6 +520,12 @@ func (s *Server) handleGetAmarachMap() http.HandlerFunc {
 		for _, st := range s.amarach.Status() {
 			covered[st.Venue.Slug] = st.Venue.URL
 		}
+		regular := map[string][]string{}
+		for _, tt := range s.amarach.Timetables() {
+			for _, l := range tt.Lines {
+				regular[tt.Venue.Slug] = append(regular[tt.Venue.Slug], tt.Kind+": "+l.Days+" "+l.Times)
+			}
+		}
 		var pins []amarachPin
 		for _, d := range amarach.Directory() {
 			u, ok := covered[d.Slug]
@@ -508,7 +533,7 @@ func (s *Server) handleGetAmarachMap() http.HandlerFunc {
 				u = d.URL
 			}
 			pins = append(pins, amarachPin{Name: d.Name, Slug: d.Slug, District: d.District, Lat: d.Lat, Lng: d.Lng,
-				Group: groupOf(d.Kind), Covered: ok, URL: u, Events: upcoming[d.Slug]})
+				Group: groupOf(d.Kind), Covered: ok, URL: u, Events: upcoming[d.Slug], Regular: regular[d.Slug]})
 		}
 		b, _ := json.Marshal(pins)
 		v.Pins = template.JS(b)
@@ -644,13 +669,17 @@ func (s *Server) amarachBase(now time.Time, tab, mode string) amarachView {
 
 func (s *Server) fillDays(v *amarachView, events []amarach.Event, now time.Time) {
 	v.Days = buildDays(events, now, true)
-	v.Total = len(events)
+	v.Total = 0
 	venues := map[string]bool{}
 	for _, e := range events {
+		if e.Regular {
+			continue
+		}
+		v.Total++
 		venues[e.Venue.Slug] = true
 	}
 	v.Venues = len(venues)
-	if v.Total > 0 {
+	if len(events) > 0 {
 		v.Building = false
 	}
 }
@@ -764,5 +793,45 @@ func ago(d time.Duration) string {
 		return strconv.Itoa(int(d.Hours())) + "h ago"
 	default:
 		return strconv.Itoa(int(d.Hours()/24)) + " days ago"
+	}
+}
+
+// ── Regulars ────────────────────────────────────────────────────────────
+
+type amarachRegularsView struct {
+	amarachPage
+	Timetables []amarachTimetableView
+}
+
+type amarachTimetableView struct {
+	amarach.Timetable
+	Group   string
+	Checked string // "2h ago"
+	Status  amarachSourceView
+}
+
+// handleGetAmarachRegulars serves /amarach/regulars: masses, Friday prayers
+// and opening hours, as weekly timetables.
+func (s *Server) handleGetAmarachRegulars() http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if !s.amarachReady(w) {
+			return
+		}
+		now := time.Now().In(amarach.Dublin)
+		v := amarachRegularsView{amarachPage: s.amarachPageFor(now, "regulars")}
+		v.Heading = "Regulars"
+		v.Intro = "Masses, Friday prayers and opening hours: the things that happen every week."
+		status := map[string]amarachSourceView{}
+		for _, st := range s.sourceViews(now) {
+			status[st.Venue.Slug] = st
+		}
+		for _, tt := range s.amarach.Timetables() {
+			tv := amarachTimetableView{Timetable: tt, Group: groupOf(tt.Venue.Kind), Status: status[tt.Venue.Slug]}
+			if !tt.Checked.IsZero() {
+				tv.Checked = ago(now.Sub(tt.Checked))
+			}
+			v.Timetables = append(v.Timetables, tv)
+		}
+		s.renderAmarach(w, "amarach_regulars", v, nil)
 	}
 }

@@ -74,6 +74,8 @@ type amarachView struct {
 	When, Group, Venue string
 	Query              string // search text
 	WhenParam          string // "when" as given in the URL ("" = the default), kept by the search form
+	GroupName          string // the group filter in words, for the headline ("Music")
+	Since, Day         string // the New page window, kept by its venue menu
 	WhenChips          []amarachChip
 	GroupChips         []amarachChip
 	VenueName          string
@@ -117,10 +119,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			v.Group = "" // a venue is more specific than a group, and its chips are hidden
 		}
 		if v.When == "" {
-			v.When = "2w"
-			if v.Query != "" {
-				v.When = "all" // a search looks at every date unless told otherwise
-			}
+			v.When = "all" // the default: everything coming up
 		}
 		needle := strings.ToLower(v.Query)
 
@@ -139,6 +138,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			}
 			scoped = append(scoped, e)
 		}
+		v.GroupName = amarachGroupNames[v.Group]
 		if v.Venue != "" {
 			for _, d := range amarach.Directory() {
 				if d.Slug == v.Venue {
@@ -278,12 +278,36 @@ func overlaps(e amarach.Event, from, to time.Time) bool {
 	return e.Start.Before(to) && !last.Before(from)
 }
 
+// amarachGroupNames are the groups in words, for headlines ("Music in Dublin").
+var amarachGroupNames = map[string]string{"music": "Music", "stage": "Stage & comedy", "sport": "Sport",
+	"faith": "Churches & faith", "culture": "Museums & film"}
+
+// amarachNewURL links to the New page with its filters.
+func amarachNewURL(since, day, group, venue string) string {
+	q := url.Values{}
+	if day != "" {
+		q.Set("day", day)
+	} else if since != "" {
+		q.Set("since", since)
+	}
+	if group != "" {
+		q.Set("group", group)
+	}
+	if venue != "" {
+		q.Set("venue", venue)
+	}
+	if len(q) == 0 {
+		return "/amarach/new"
+	}
+	return "/amarach/new?" + q.Encode()
+}
+
 func amarachURL(when, group, venue string, query ...string) string {
 	q := url.Values{}
 	if len(query) > 0 && query[0] != "" {
 		q.Set("q", query[0])
 	}
-	if when != "" && when != "2w" {
+	if when != "" && when != "all" {
 		q.Set("when", when)
 	}
 	if group != "" {
@@ -350,6 +374,79 @@ func (s *Server) handleGetAmarachNew() http.HandlerFunc {
 			http.Error(w, "could not load new events", http.StatusInternalServerError)
 			return
 		}
+		q := r.URL.Query()
+		day, since := q.Get("day"), q.Get("since")
+		v.Group, v.Venue = q.Get("group"), q.Get("venue")
+		if v.Venue != "" {
+			v.Group = "" // a venue is more specific than a group
+		}
+		v.GroupName = amarachGroupNames[v.Group]
+		inVenue := func(e amarach.Event) bool { return v.Venue == "" || e.Venue.Slug == v.Venue }
+		inGroup := func(e amarach.Event) bool { return v.Group == "" || groupOf(e.Venue.Kind) == v.Group }
+
+		// Since chips, counted with the venue and group filters on.
+		if day == "" {
+			for _, c := range []struct {
+				key, label string
+				from       time.Time
+			}{
+				{"hour", "Last hour", now.Add(-time.Hour)}, {"day", "Since yesterday", today.AddDate(0, 0, -1)}, {"", "This week", today.AddDate(0, 0, -7)},
+			} {
+				evs, err := s.amarach.Added(c.from, now.Add(time.Minute), now)
+				n := 0
+				for _, e := range evs {
+					if err == nil && inVenue(e) && inGroup(e) {
+						n++
+					}
+				}
+				on := c.key == since || (c.key == "" && since != "hour" && since != "day")
+				v.WhenChips = append(v.WhenChips, amarachChip{Label: c.label, Count: n, On: on, Href: amarachNewURL(c.key, "", v.Group, v.Venue)})
+			}
+		}
+		// Group chips (venue on, group ignored) and the venue menu (group ignored).
+		counts, perVenue, names := map[string]int{}, map[string]int{}, map[string]string{}
+		total := 0
+		for _, e := range events {
+			names[e.Venue.Slug] = e.Venue.Name
+			perVenue[e.Venue.Slug]++
+			if inVenue(e) {
+				counts[groupOf(e.Venue.Kind)]++
+				total++
+			}
+		}
+		v.GroupChips = append(v.GroupChips, amarachChip{Label: "All", Count: total, On: v.Group == "", Href: amarachNewURL(since, day, "", v.Venue)})
+		for _, g := range amarachGroups {
+			if counts[g.Key] == 0 && v.Group != g.Key {
+				continue
+			}
+			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Key: g.Key, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachNewURL(since, day, g.Key, v.Venue)})
+		}
+		if v.Venue != "" {
+			if _, ok := names[v.Venue]; !ok { // keep the chosen venue in the menu even with nothing new
+				for _, d := range amarach.Directory() {
+					if d.Slug == v.Venue {
+						names[d.Slug] = d.Name
+						perVenue[d.Slug] = 0
+					}
+				}
+			}
+			v.VenueName = names[v.Venue]
+		}
+		for slug, n := range perVenue {
+			v.VenueOptions = append(v.VenueOptions, amarachChip{Label: names[slug], Href: slug, Count: n, On: slug == v.Venue})
+		}
+		sort.Slice(v.VenueOptions, func(i, j int) bool {
+			return strings.TrimPrefix(v.VenueOptions[i].Label, "The ") < strings.TrimPrefix(v.VenueOptions[j].Label, "The ")
+		})
+		v.Since, v.Day = since, day
+		var shown []amarach.Event
+		for _, e := range events {
+			if inVenue(e) && inGroup(e) {
+				shown = append(shown, e)
+			}
+		}
+		events = shown
+
 		v.NewSince = from
 		s.fillDays(&v, events, now)
 		v.Building = false // an empty "new" list is a real answer

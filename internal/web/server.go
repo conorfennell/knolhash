@@ -65,6 +65,7 @@ func NewServer(db *storage.DB, wc *worldcup.Cache, lc *worldcup.LiveCache, fc *f
 		// Amárach
 		"groupOf":    groupOf,
 		"amarachURL": amarachURL,
+		"amarachNewURL": amarachNewURL,
 		"nice": niceTitle,
 		"today": func() time.Time { return time.Now().In(amarach.Dublin) },
 		"isNew": func(e amarach.Event) bool {
@@ -443,13 +444,13 @@ func (s *Server) routes() {
 	s.router.HandleFunc("/fpl", s.handleGetFPL())
 
 	// Amárach: local events guide
-	s.router.HandleFunc("/amarach", s.handleGetAmarach())
-	s.router.HandleFunc("/amarach/new", s.handleGetAmarachNew())
-	s.router.HandleFunc("/amarach/daily.xml", s.handleGetAmarachDaily())
-	s.router.HandleFunc("/amarach/venues", s.handleGetAmarachVenues())
-	s.router.HandleFunc("/amarach/map", s.handleGetAmarachMap())
+	s.router.HandleFunc("/amarach", withGzip(s.handleGetAmarach()))
+	s.router.HandleFunc("/amarach/new", withGzip(s.handleGetAmarachNew()))
+	s.router.HandleFunc("/amarach/daily.xml", withGzip(s.handleGetAmarachDaily()))
+	s.router.HandleFunc("/amarach/venues", withGzip(s.handleGetAmarachVenues()))
+	s.router.HandleFunc("/amarach/map", withGzip(s.handleGetAmarachMap()))
 	s.router.HandleFunc("/amarach/event.ics", s.handleGetAmarachEventICS())
-	s.router.HandleFunc("/amarach/regulars", s.handleGetAmarachRegulars())
+	s.router.HandleFunc("/amarach/regulars", withGzip(s.handleGetAmarachRegulars()))
 
 	// Secret
 	s.router.HandleFunc("/secret/fibonacci/", s.handleFibonacci())

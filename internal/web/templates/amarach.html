@@ -220,9 +220,12 @@
 <section class="hero{{if eq .Tab "map"}} compact{{end}}">
   <div class="wrap{{if eq .Tab "map"}} wide{{end}}">
   {{if eq .Tab "on"}}
-    <h1>{{if .Venue}}{{.VenueName}}{{else if .Query}}“{{.Query}}”{{else}}What's on in Dublin{{end}}
+    <h1>{{if .Venue}}{{.VenueName}}{{else if .Query}}“{{.Query}}”{{if .GroupName}} in {{.GroupName}}{{end}}{{else if .GroupName}}{{.GroupName}} in Dublin{{else}}What's on in Dublin{{end}}
       <em>{{if eq .When "today"}}today{{else if eq .When "weekend"}}this weekend{{else if eq .When "2w"}}the next two weeks{{else if eq .When "month"}}this month{{else}}from now on{{end}}</em></h1>
     <p class="live"><i class="pulse" aria-hidden="true"></i><span>{{(today).Format "Monday 2 January"}}</span>{{range .WhenChips}}{{if eq .Label "Today"}}<span><b>{{.Count}}</b> on today</span>{{end}}{{end}}</p>
+  {{else if eq .Tab "new"}}
+    <h1>{{.Heading}}{{if .VenueName}}<em>at {{.VenueName}}</em>{{else if .GroupName}}<em>in {{.GroupName}}</em>{{end}}</h1>
+    <p class="dek">{{.Intro}}</p>
   {{else}}
     <h1>{{.Heading}}</h1>
     <p class="dek">{{.Intro}}</p>
@@ -267,12 +270,19 @@
 <main class="wrap">
   {{if eq .Tab "new"}}
   <div class="filters">
-    <div class="chips">
-      <a href="/amarach/new?since=hour" {{if eq .Mode "hour"}}class="on"{{end}}>Last hour</a>
-      <a href="/amarach/new?since=day" {{if eq .Mode "day"}}class="on"{{end}}>Since yesterday</a>
-      <a href="/amarach/new" {{if eq .Mode "week"}}class="on"{{end}}>This week</a>
-    </div>
+    <form class="search" action="/amarach/new" method="get" onsubmit="const off = [...this.elements].filter(el => el.name && !el.value); off.forEach(el => el.disabled = true); setTimeout(() => off.forEach(el => el.disabled = false))">
+      {{if .Day}}<input type="hidden" name="day" value="{{.Day}}">{{else if .Since}}<input type="hidden" name="since" value="{{.Since}}">{{end}}
+      {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}
+      <select name="venue" aria-label="Venue" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
+        <option value="">All venues</option>
+        {{range .VenueOptions}}<option value="{{.Href}}"{{if .On}} selected{{end}}>{{.Label}} ({{.Count}} new)</option>{{end}}
+      </select>
+      <noscript><button type="submit">Show</button></noscript>
+    </form>
+    {{if .WhenChips}}<div class="chips" role="group" aria-label="Since">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
+    {{if not .Venue}}<div class="chips" role="group" aria-label="What">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{if .Key}}<span class="gdot g-{{.Key}}"></span>{{end}}{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
   </div>
+  {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="{{amarachNewURL .Since .Day "" ""}}">all venues</a></div>{{end}}
   {{end}}
   {{if eq .Tab "on"}}
   <div class="filters">
@@ -305,7 +315,7 @@
       <br><a href="/amarach?when=weekend">See what's on this weekend →</a>{{end}}</div>
   {{end}}
   {{if eq .Mode "issue"}}
-    <div class="issue-nav"><a href="/amarach/new?day={{.Prev}}">← {{.Prev}}</a>{{if .Next}}<a href="/amarach/new?day={{.Next}}">{{.Next}} →</a>{{end}}</div>
+    <div class="issue-nav"><a href="{{amarachNewURL "" .Prev .Group .Venue}}">← {{.Prev}}</a>{{if .Next}}<a href="{{amarachNewURL "" .Next .Group .Venue}}">{{.Next}} →</a>{{end}}</div>
   {{end}}
 
   {{if and (eq .Tab "on") .Days}}

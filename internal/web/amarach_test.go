@@ -1,6 +1,7 @@
 package web
 
 import (
+	"compress/gzip"
 	"encoding/xml"
 	"io"
 	"net/http/httptest"
@@ -109,13 +110,18 @@ func TestAmarachDailyFeed(t *testing.T) {
 
 func TestAmarachDefaultWindowAndFilters(t *testing.T) {
 	s := newAmarachServer(t)
-	// Default is the next 2 weeks: the gig in 10 days shows, the one in 20 days is behind "more".
+	// Default is everything: both the gig in 10 days and the one in 20 days show.
 	_, _, body := get(t, s, "/amarach")
-	if !strings.Contains(body, "Old Favourite") || strings.Contains(body, "Fresh &lt;Act&gt;") {
-		t.Error("default window should be the next 2 weeks")
+	if !strings.Contains(body, "Old Favourite") || !strings.Contains(body, "Fresh &lt;Act&gt;") {
+		t.Error("default window should be everything")
 	}
-	if !strings.Contains(body, "1 more event on other dates") {
-		t.Error("want a link to the events beyond the window")
+	// Next 2 weeks: the gig in 20 days is behind "more".
+	_, _, body = get(t, s, "/amarach?when=2w")
+	if !strings.Contains(body, "Old Favourite") || strings.Contains(body, "Fresh &lt;Act&gt;") {
+		t.Error("when=2w should stop at two weeks")
+	}
+	if !strings.Contains(body, "1 more event on other dates") || !strings.Contains(body, `href="/amarach">1 more event`) {
+		t.Error("want a link to everything beyond the window")
 	}
 	// Venue filter, and a group with nothing in it.
 	if _, _, body := get(t, s, "/amarach?venue=hall&when=all"); !strings.Contains(body, "Fresh &lt;Act&gt;") || !strings.Contains(body, "only") {
@@ -128,6 +134,10 @@ func TestAmarachDefaultWindowAndFilters(t *testing.T) {
 	// (the group chips are hidden then, so a leftover group could not be undone).
 	if _, _, body := get(t, s, "/amarach?group=sport&venue=hall&when=all"); !strings.Contains(body, "Fresh &lt;Act&gt;") {
 		t.Error("a venue should override a leftover group filter")
+	}
+	// The headline says which group is on.
+	if _, _, body := get(t, s, "/amarach?group=music&when=weekend"); !strings.Contains(body, "Music in Dublin") || !strings.Contains(body, "this weekend") {
+		t.Error("headline should name the group and the dates")
 	}
 	// The search form keeps the chosen dates.
 	if _, _, body := get(t, s, "/amarach?when=weekend"); !strings.Contains(body, `name="when" value="weekend"`) {
@@ -171,5 +181,41 @@ func TestAmarachSearch(t *testing.T) {
 	}
 	if !strings.Contains(body, "1 result for") {
 		t.Error("want a result count")
+	}
+}
+
+func TestAmarachNewFilters(t *testing.T) {
+	s := newAmarachServer(t)
+	_, _, all := get(t, s, "/amarach/new")
+	if !strings.Contains(all, `name="venue"`) || !strings.Contains(all, `class="gdot g-`) {
+		t.Fatal("New page should have a venue menu and group chips")
+	}
+	if _, _, body := get(t, s, "/amarach/new?venue=nowhere-at-all"); strings.Contains(body, "Fresh &lt;Act&gt;") {
+		t.Error("venue filter should hide other venues' new events")
+	}
+	if _, _, body := get(t, s, "/amarach/new?venue=hall&group=sport"); !strings.Contains(body, "Fresh &lt;Act&gt;") || !strings.Contains(body, "<em>at ") {
+		t.Error("venue on the New page should show its events, override the group and name it in the headline")
+	}
+	if _, _, body := get(t, s, "/amarach/new?since=day&group=music"); !strings.Contains(body, `href="/amarach/new?group=music"`) {
+		t.Error("since chips should keep the group filter")
+	}
+}
+
+func TestAmarachGzip(t *testing.T) {
+	s := newAmarachServer(t)
+	req := httptest.NewRequest("GET", "/amarach", nil)
+	req.Header.Set("Accept-Encoding", "gzip, br")
+	rec := httptest.NewRecorder()
+	s.ServeHTTP(rec, req)
+	if rec.Header().Get("Content-Encoding") != "gzip" || !strings.HasPrefix(rec.Header().Get("Content-Type"), "text/html") {
+		t.Fatalf("headers: %v", rec.Header())
+	}
+	zr, err := gzip.NewReader(rec.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(zr)
+	if !strings.Contains(string(body), "Old Favourite") {
+		t.Error("gzipped page does not decompress to the listing")
 	}
 }

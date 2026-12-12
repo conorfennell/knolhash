@@ -125,7 +125,7 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   A venue's first successful fetch is a baseline and never counts as new. Event id =
   venue + start + title. Also warm-starts the cache after a restart.
 - Routes: `/amarach` (all, "New" badge = first seen in 7 days), `/amarach/new` (last 7
-  days), `?since=day` (since start of yesterday), `?day=YYYY-MM-DD` (one day's issue),
+  days; `venue`/`group` filters like the main page), `?since=day` (since start of yesterday), `?day=YYYY-MM-DD` (one day's issue),
   `/amarach/daily.xml` (Atom daily newsletter, complete days only, last 14).
 - Venues: `internal/amarach/directory.tsv` (embedded) lists every known venue with tier,
   approximate lat/lng and notes; each Source's `Venue()` comes from it via `dirVenue(slug)`
@@ -135,8 +135,10 @@ Upcoming events from Dublin venues, one parser per venue (`internal/amarach`).
   save a page snapshot in testdata and a test. Helpers: `dom.go` (tiny selectors over
   x/net/html), `ParseDateRange`/`ParseClock` in `dates.go` for free-text dates, `Event.Until`
   for multi-day runs. Don't add deps that raise go.mod's `go` line: the Dockerfile is Go 1.25.
-- Main page defaults to the next 2 weeks; filters `when` (today/weekend/2w/month/all),
+- Main page defaults to everything (`when=all`, the user prefers it); filters `when` (today/weekend/2w/month/all),
   `group` (music/stage/sport/faith/culture, from venue kind) and `venue`.
+- Amárach pages are gzipped in-app (`internal/web/gzip.go`): the full listing is ~700 KB of HTML
+  and Caddy does not compress. A chosen `venue` overrides `group` everywhere.
 - Display layer `internal/web/amarach_view.go`: `buildDays` folds repeat performances
   of a show on one day into one row ("Also 19:30"), marks started/sold-out rows;
   `niceTitle` (template `nice`) calms ALL-CAPS titles at display time only;

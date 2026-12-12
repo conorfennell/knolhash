@@ -83,6 +83,7 @@ type amarachView struct {
 
 type amarachChip struct {
 	Label, Href string
+	Key         string // group key, for the category dot
 	Count       int
 	On          bool
 }
@@ -186,7 +187,7 @@ func (s *Server) handleGetAmarach() http.HandlerFunc {
 			if counts[g.Key] == 0 && v.Group != g.Key {
 				continue
 			}
-			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue, v.Query)})
+			v.GroupChips = append(v.GroupChips, amarachChip{Label: g.Label, Key: g.Key, Count: counts[g.Key], On: v.Group == g.Key, Href: amarachURL(v.When, g.Key, v.Venue, v.Query)})
 		}
 
 		perVenue := map[string]int{}

@@ -2,121 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Amárach · {{.Heading}}</title>
 <meta name="description" content="Gigs, theatre, concerts, matches and sung services at Dublin venues, gathered from the venues' own listings.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+<meta name="theme-color" content="#2433ff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232433ff'/><text x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' font-weight='700' fill='white'>á</text></svg>">
 <link rel="alternate" type="application/atom+xml" title="Amárach daily: new events" href="/amarach/daily.xml">
 <style>
   :root {
-    --ink: #0f172a; --muted: #5b6b82; --line: #d8e2f0; --paper: #f2f6fc; --card: #fbfdff;
-    --accent: #1d4ed8; --green: #166534; --red: #b91c1c;
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --bg: #fbfbfe; --surface: #ffffff; --sunk: #f1f2fa; --ink: #0d0f2b; --ink-2: #363a5c; --muted: #6b6f8e;
+    --line: #e6e8f2; --line-2: #cfd3e6;
+    --blue: #2433ff; --blue-soft: #eceeff; --mast: #2433ff; --mast-2: #6a3dff; --pop: #ff2e7e; --pop-soft: #ffe8f1;
+    --red: #c3262e; --red-soft: #fdeced; --green: #1a7f3c;
+    --g-music: #e0561b; --g-stage: #c92a6a; --g-faith: #7048e8; --g-sport: #2b8a3e; --g-culture: #1c7ed6;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* older names, still used by page-specific styles */
+    --paper: var(--bg); --card: var(--surface); --accent: var(--blue);
+    font-family: var(--sans);
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.35; }
-  a { color: inherit; }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
-  .wrap.wide { max-width: 78rem; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.4; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1.15rem; }
+  .wrap.wide { max-width: 80rem; }
 
-  header { background: linear-gradient(160deg, #172554 0%, #1d4ed8 55%, #38bdf8 100%); color: #fff; padding: 1.2rem 0 0.9rem; }
-  header .brand { margin: 0; font-size: 2.1rem; letter-spacing: -0.02em; font-weight: 900; text-decoration: none; display: inline-block; }
-  header p { margin: 0.2rem 0 0; opacity: 0.92; font-size: 0.95rem; }
-  header .count { margin-top: 0.55rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
-  nav.tabs { display: flex; gap: 0.35rem; margin-top: 0.8rem; overflow-x: auto; scrollbar-width: none; }
-  nav.tabs a { font-size: 0.84rem; font-weight: 700; text-decoration: none; padding: 0.32rem 0.8rem; border-radius: 99px;
-               background: rgba(255,255,255,0.18); color: #fff; white-space: nowrap; }
-  nav.tabs a.on { background: #fff; color: #1e40af; }
+  /* masthead */
+  header.mast { color: #fff; padding: 1.5rem 0 0; position: relative; overflow: hidden;
+    background:
+      radial-gradient(65% 130% at 95% 0%, rgba(255,46,126,0.75) 0%, rgba(255,46,126,0) 62%),
+      radial-gradient(70% 140% at 70% 100%, var(--mast-2) 0%, rgba(106,61,255,0) 65%),
+      linear-gradient(135deg, #1a1fd6 0%, var(--mast) 45%, #3a2bff 100%); }
+  header.mast::after { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: rgba(255,255,255,0.14); }
+  .mast-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .brand { font-family: var(--serif); font-size: clamp(2.3rem, 7vw, 3.1rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1;
+           text-decoration: none; color: #fff; }
+  .dateline { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
+  .dek { margin: 0.55rem 0 0; max-width: 34rem; font-family: var(--serif); font-size: 1.05rem; line-height: 1.4; color: rgba(255,255,255,0.86); }
+  nav.tabs { display: flex; gap: 1.4rem; margin-top: 1.15rem; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs a { position: relative; font-size: 0.86rem; font-weight: 600; text-decoration: none; padding: 0.15rem 0 0.8rem;
+               color: rgba(255,255,255,0.66); white-space: nowrap; transition: color 0.15s; }
+  nav.tabs a:hover { color: #fff; }
+  nav.tabs a.on { color: #fff; }
+  nav.tabs a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #fff; z-index: 1; }
 
-  .filters { margin-top: 0.8rem; display: grid; gap: 0.45rem; }
-  .chips { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.1rem; }
-  .chips a { font-size: 0.8rem; font-weight: 600; text-decoration: none; padding: 0.28rem 0.7rem; border-radius: 99px;
-             background: var(--card); border: 1px solid var(--line); white-space: nowrap; color: var(--ink); }
-  .chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .chips a .n { opacity: 0.6; font-weight: 500; margin-left: 0.2rem; }
-  .scope { font-size: 0.85rem; margin-top: 0.6rem; }
-  details.running { margin-top: 0.4rem; border-top: 1px dashed var(--line); }
-  details.running summary { cursor: pointer; padding: 0.7rem 0; font-weight: 700; font-size: 0.9rem; }
-  details.running summary span { font-weight: 400; opacity: 0.6; font-size: 0.8rem; margin-left: 0.3rem; }
-  form.search { display: flex; gap: 0.4rem; }
-  form.search input { flex: 1; min-width: 0; font: inherit; font-size: 0.95rem; padding: 0.45rem 0.7rem; border: 1px solid var(--line);
-                      border-radius: 0.5rem; background: var(--card); color: var(--ink); }
-  form.search { flex-wrap: wrap; }
-  form.search select { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.5rem; border: 1px solid var(--line); border-radius: 0.5rem;
-                       background: var(--card); color: var(--ink); max-width: 100%; }
-  @media (max-width: 30rem) { form.search input { flex-basis: 100%; } form.search select { flex: 1; } }
-  form.search button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0 0.9rem; border: 0; border-radius: 0.5rem; background: var(--ink); color: #fff; }
-  .scope a { color: var(--accent); font-weight: 700; }
+  /* filters */
+  .filters { margin-top: 1.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .chips { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding: 0.05rem 0.05rem 0.15rem; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; font-weight: 550; text-decoration: none; padding: 0.36rem 0.8rem;
+             border-radius: 99px; background: var(--surface); border: 1px solid var(--line-2); white-space: nowrap; color: var(--ink-2);
+             transition: border-color 0.15s, background 0.15s; }
+  .chips a:hover { border-color: var(--ink-2); color: var(--ink); }
+  .chips a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chips a .n { opacity: 0.55; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .chips a .gdot, .gdot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--gc, var(--muted)); flex: none; display: inline-block; }
+  .chips a.on .gdot { box-shadow: 0 0 0 1.5px var(--bg); }
+  .g-music { --gc: var(--g-music); } .g-stage { --gc: var(--g-stage); } .g-faith { --gc: var(--g-faith); }
+  .g-sport { --gc: var(--g-sport); } .g-culture { --gc: var(--g-culture); }
 
-  .day { margin-top: 1rem; }
-  .day h2 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 0.45rem 0; background: var(--paper);
-            font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-            border-bottom: 2px solid var(--line); }
-  .day.soon h2 { color: var(--accent); border-bottom-color: var(--accent); }
-  .ev { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-  .ev time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.95rem; padding-top: 0.05rem; }
-  .ev time.allday { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .title { font-weight: 700; font-size: 1.02rem; text-decoration: none; }
-  .title:hover { text-decoration: underline; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
-  .run { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-top: 0.1rem; }
-  .where { font-size: 0.82rem; margin-top: 0.3rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; }
-  .venue { font-weight: 600; text-decoration: none; }
-  .venue:hover { text-decoration: underline; }
-  .chip { font-size: 0.7rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 99px; background: #e3ebf6; color: var(--muted); white-space: nowrap; }
-  .chip.sold { background: #fee2e2; color: var(--red); }
-  .chip.g-music { background: #ffedd5; color: #9a3412; }
-  .chip.g-stage { background: #fce7f3; color: #9d174d; }
-  .chip.g-faith { background: #ede9fe; color: #5b21b6; }
-  .chip.g-sport { background: #dcfce7; color: var(--green); }
-  .chip.g-culture { background: #e0f2fe; color: #075985; }
-  .chip.new { background: #1d4ed8; color: #fff; }
-  .regs { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; font-size: 0.78rem; color: var(--muted); padding: 0.45rem 0 0.4rem;
-          border-bottom: 1px dashed var(--line); }
-  .regs > a { font-weight: 800; color: #5b21b6; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.68rem; padding-top: 0.1rem; }
-  .regs b { color: var(--ink); font-weight: 700; }
+  form.search { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+  form.search .field { flex: 1 1 14rem; position: relative; min-width: 0; }
+  form.search .field svg { position: absolute; left: 0.8rem; top: 50%; transform: translateY(-50%); width: 1rem; height: 1rem; color: var(--muted); pointer-events: none; }
+  form.search input, form.search select { font: inherit; font-size: 0.95rem; height: 2.65rem; border: 1px solid var(--line-2); border-radius: 0.7rem;
+                                          background: var(--surface); color: var(--ink); }
+  form.search input { width: 100%; padding: 0 0.8rem 0 2.4rem; }
+  form.search input::placeholder { color: var(--muted); }
+  form.search select { padding: 0 0.6rem; max-width: 100%; flex: 0 1 auto; }
+  form.search input:focus, form.search select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+  form.search button { font: inherit; font-weight: 650; font-size: 0.88rem; height: 2.65rem; padding: 0 1.05rem; border: 0; border-radius: 0.7rem;
+                       background: var(--blue); color: #fff; cursor: pointer; }
+  @media (max-width: 30rem) { form.search select { flex: 1; } }
+  .scope { font-size: 0.86rem; margin-top: 0.75rem; color: var(--ink-2); }
+  .scope a { color: var(--blue); font-weight: 600; }
+
+  /* toolbar + day strip */
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 0.8rem; font-size: 0.82rem; color: var(--muted); margin-top: 1.1rem; }
+  .toolbar b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .toolbar .maplink { color: var(--blue); font-weight: 600; text-decoration: none; margin-left: 0.4rem; }
+  .toolbar .maplink:hover { text-decoration: underline; }
+  .switch { display: inline-flex; gap: 0.45rem; align-items: center; cursor: pointer; white-space: nowrap; user-select: none; }
+  .switch input { appearance: none; -webkit-appearance: none; margin: 0; width: 2rem; height: 1.15rem; border-radius: 99px; background: var(--line-2);
+                  position: relative; cursor: pointer; transition: background 0.15s; }
+  .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.15rem - 4px); height: calc(1.15rem - 4px); border-radius: 50%;
+                         background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: transform 0.15s; }
+  .switch input:checked { background: var(--blue); }
+  .switch input:checked::after { transform: translateX(0.85rem); }
+
+  .strip { position: sticky; top: 0; z-index: 3; display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none;
+           background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+           padding: 0.6rem 1.15rem; margin: 0.6rem -1.15rem 0; border-bottom: 1px solid var(--line); }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip a { flex: none; display: grid; justify-items: center; gap: 0.05rem; text-decoration: none; padding: 0.3rem 0 0.32rem; width: 3.2rem;
+             border-radius: 0.6rem; color: var(--ink); border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
+  .strip a:hover { background: var(--surface); border-color: var(--line-2); }
+  .strip a small { font-size: 0.62rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .strip a b { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: lining-nums; }
+  .strip a span { font-size: 0.64rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .strip a.we small { color: var(--blue); }
+  .strip a.now { background: var(--blue-soft); }
+  .strip a.now small, .strip a.now b { color: var(--blue); }
+
+  /* day sections */
+  .day { margin-top: 1.6rem; scroll-margin-top: 4.6rem; }
+  .day h2 { position: sticky; top: 0; z-index: 2; display: flex; align-items: baseline; gap: 0.7rem; margin: 0; padding: 0.55rem 0 0.5rem;
+            background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+            border-bottom: 1.5px solid var(--ink); }
+  .has-strip .day h2 { top: 4.15rem; }
+  .day h2 .dl { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+  .day h2 .dd { font-size: 0.7rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .day h2 .dc { margin-left: auto; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .day.soon h2 .dl { color: var(--blue); }
+
+  .regs { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; font-size: 0.8rem; color: var(--muted);
+          padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .regs > a { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g-faith); text-decoration: none; }
+  .regs > a:hover { text-decoration: underline; }
+  .regs b { color: var(--ink-2); font-weight: 650; }
+
+  /* event rows */
+  .ev { display: grid; grid-template-columns: 3.9rem 1fr; gap: 0.9rem; padding: 0.95rem 0 1rem; border-bottom: 1px solid var(--line); }
+  .ev time { font-size: 0.95rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; padding-top: 0.2rem; color: var(--ink); }
+  .ev time.allday { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 0.38rem; }
+  .title { display: inline; font-family: var(--serif); font-weight: 700; font-size: 1.18rem; line-height: 1.25; letter-spacing: -0.005em;
+           text-decoration: none; color: var(--ink); text-wrap: pretty; }
+  a.title:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1.5px; }
+  .sub { color: var(--ink-2); font-size: 0.9rem; margin-top: 0.2rem; font-family: var(--serif); font-style: italic; }
+  .run { font-size: 0.82rem; color: var(--blue); font-weight: 600; margin-top: 0.2rem; }
+  .more-times { font-size: 0.84rem; margin-top: 0.25rem; color: var(--muted); }
+  .more-times a { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .more-times .gone { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+  .where { font-size: 0.8rem; margin-top: 0.42rem; display: flex; flex-wrap: wrap; gap: 0.3rem 0; align-items: center; color: var(--muted); }
+  .where > .m + .m::before { content: "·"; margin: 0 0.45rem; color: var(--line-2); }
+  .where .gdot { margin-right: 0.45rem; }
+  .venue { font-weight: 650; color: var(--ink-2); text-decoration: none; }
+  .venue:hover { color: var(--blue); text-decoration: underline; }
+  .price { font-variant-numeric: tabular-nums; }
+  .chip { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.14rem 0.42rem; border-radius: 0.3rem;
+          white-space: nowrap; margin-left: 0.55rem; }
+  .chip.new { background: var(--pop); color: #fff; }
+  .chip.sold { background: var(--red-soft); color: var(--red); }
+  .chip.started { background: var(--sunk); color: var(--muted); }
+  .ev { position: relative; }
+  .cal { position: absolute; left: 0; top: 2.45rem; font-size: 0.68rem; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
+         opacity: 0.8; transition: opacity 0.15s, color 0.15s; }
+  .cal:hover { color: var(--blue); opacity: 1; }
+  @media (hover: hover) { .ev .cal { opacity: 0; } .ev:hover .cal, .ev .cal:focus-visible { opacity: 1; } }
   .ev.past { opacity: 0.5; }
   .ev.soldout .title { color: var(--muted); }
-  .ev.soldout { opacity: 0.75; }
   body.hide-sold .ev.soldout { display: none; }
-  .more-times { font-size: 0.82rem; margin-top: 0.15rem; color: var(--muted); }
-  .more-times a { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .more-times .gone { text-decoration: line-through; color: var(--muted); font-weight: 500; }
-  .cal { font-size: 0.72rem; color: var(--muted); text-decoration: none; margin-left: auto; white-space: nowrap; }
-  .cal:hover { color: var(--accent); text-decoration: underline; }
-  .strip { position: sticky; top: 0; z-index: 2; display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none;
-           background: var(--paper); padding: 0.5rem 0; margin-top: 0.4rem; border-bottom: 1px solid var(--line); }
-  .strip a { flex: none; text-align: center; text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 0.45rem; min-width: 3.1rem;
-             font-size: 0.74rem; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); }
-  .strip a.we { background: #e8f1ff; border-color: #bfdbfe; }
-  .strip a span { display: block; font-size: 0.66rem; font-weight: 500; color: var(--muted); }
-  .has-strip .day h2 { top: 3.05rem; }
-  .day { scroll-margin-top: 3.2rem; }
-  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
-  .toolbar .maplink { color: var(--accent); font-weight: 700; }
-  .toolbar label { display: inline-flex; gap: 0.3rem; align-items: center; cursor: pointer; white-space: nowrap; }
-  .empty a { color: var(--accent); font-weight: 700; }
-  .added { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
-  .issue-nav { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.85rem; font-weight: 700; }
-  .empty { margin: 2rem 0; padding: 1.2rem; background: var(--card); border: 1px dashed var(--line); border-radius: 0.6rem; color: var(--muted); text-align: center; }
-  .more { margin: 1.2rem 0; text-align: center; font-weight: 700; }
-  .more a { color: var(--accent); }
+  .added { font-size: 0.72rem; color: var(--pop); font-weight: 600; margin: -0.55rem 0 0.6rem 4.8rem; }
 
-  footer { margin: 2rem 0 2.5rem; font-size: 0.8rem; color: var(--muted); }
-  footer a { color: var(--accent); font-weight: 700; }
+  details.running { margin-top: 0.2rem; }
+  details.running summary { cursor: pointer; padding: 0.85rem 0; font-size: 0.86rem; font-weight: 650; color: var(--ink-2); list-style: none;
+                            display: flex; align-items: baseline; gap: 0.5rem; border-bottom: 1px solid var(--line); }
+  details.running summary::-webkit-details-marker { display: none; }
+  details.running summary::before { content: "▸"; color: var(--muted); transition: transform 0.15s; display: inline-block; }
+  details.running[open] summary::before { transform: rotate(90deg); }
+  details.running summary span { font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+
+  .issue-nav { display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.86rem; font-weight: 600; }
+  .issue-nav a { color: var(--blue); text-decoration: none; }
+  .empty { margin: 2rem 0; padding: 2rem 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; color: var(--muted);
+           text-align: center; font-size: 0.92rem; line-height: 1.55; }
+  .empty strong { display: block; font-family: var(--serif); font-size: 1.25rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .empty a { color: var(--blue); font-weight: 600; }
+  .more { margin: 1.8rem 0; text-align: center; }
+  .more a { display: inline-block; font-weight: 600; font-size: 0.9rem; color: var(--blue); text-decoration: none; padding: 0.6rem 1.2rem;
+            border: 1px solid var(--line-2); border-radius: 99px; background: var(--surface); }
+  .more a:hover { border-color: var(--blue); }
+
+  footer { margin: 3rem 0 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
+  footer .sig { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--ink); display: block; margin-bottom: 0.3rem; }
+  footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .commit { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; opacity: 0.7; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
-<header>
+<header class="mast">
   <div class="wrap{{if eq .Tab "map"}} wide{{end}}">
-    <a class="brand" href="/amarach">Amárach</a>
-    <p>{{.Heading}}. {{.Intro}}</p>
-    <nav class="tabs">
-      <a href="/amarach" {{if eq .Tab "on"}}class="on"{{end}}>What's on</a>
-      {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on"{{end}}>New</a>{{end}}
-      <a href="/amarach/regulars" {{if eq .Tab "regulars"}}class="on"{{end}}>Regulars</a>
-      <a href="/amarach/venues" {{if eq .Tab "venues"}}class="on"{{end}}>Venues</a>
-      <a href="/amarach/map" {{if eq .Tab "map"}}class="on"{{end}}>Map</a>
+    <div class="mast-top">
+      <a class="brand" href="/amarach">Amárach</a>
+      <span class="dateline">Dublin · {{(today).Format "Monday 2 January"}}</span>
+    </div>
+    <p class="dek">{{.Heading}}. {{.Intro}}</p>
+    <nav class="tabs" aria-label="Sections">
+      <a href="/amarach" {{if eq .Tab "on"}}class="on" aria-current="page"{{end}}>What's on</a>
+      {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on" aria-current="page"{{end}}>New</a>{{end}}
+      <a href="/amarach/regulars" {{if eq .Tab "regulars"}}class="on" aria-current="page"{{end}}>Regulars</a>
+      <a href="/amarach/venues" {{if eq .Tab "venues"}}class="on" aria-current="page"{{end}}>Venues</a>
+      <a href="/amarach/map" {{if eq .Tab "map"}}class="on" aria-current="page"{{end}}>Map</a>
     </nav>
   </div>
 </header>
@@ -124,8 +207,9 @@
 
 {{define "amarach_bottom"}}
   <footer>
+    <span class="sig">Amárach</span>
     {{if .History}}<a href="/amarach/daily.xml">Daily newsletter feed</a>: one issue a day of what's new. {{end}}Listings refresh every 6 hours, straight from each venue's own site. Always check with the venue before you go.
-    · <a href="/amarach/venues">Venues &amp; coverage</a>{{if .Commit}} · {{.Commit}}{{end}}
+    <br><a href="/amarach/venues">Venues &amp; coverage</a>{{if .Commit}} · <span class="commit">{{.Commit}}</span>{{end}}
   </footer>
 </main>
 </body>
@@ -136,18 +220,18 @@
 <article class="ev{{if .Ended}} past{{end}}{{if .AllSoldOut}} soldout{{end}}">
   {{if .AllDay}}<time class="allday">{{if not .Until.IsZero}}Running{{else}}All day{{end}}</time>{{else}}<time datetime="{{.Start.Format "2006-01-02T15:04:05Z07:00"}}">{{.Start.Format "15:04"}}</time>{{end}}
   <div>
-    {{if .URL}}<a class="title" href="{{.URL}}" rel="noopener" target="_blank">{{nice .Title}}</a>{{else}}<span class="title">{{nice .Title}}</span>{{end}}
+    {{if .URL}}<a class="title" href="{{.URL}}" rel="noopener" target="_blank">{{nice .Title}}</a>{{else}}<span class="title">{{nice .Title}}</span>{{end}}{{if isNew .Event}}<span class="chip new">New</span>{{end}}
     {{if .Subtitle}}<div class="sub">{{.Subtitle}}</div>{{end}}
     {{if not .Until.IsZero}}<div class="run">{{.Start.Format "Mon 2 Jan"}} – {{.Until.Format "Mon 2 Jan"}}</div>{{end}}
     {{if .More}}<div class="more-times">Also {{range $i, $p := .More}}{{if $i}}, {{end}}{{if $p.URL}}<a href="{{$p.URL}}" rel="noopener" target="_blank"{{if $p.SoldOut}} class="gone" title="Sold out"{{end}}>{{$p.At.Format "15:04"}}</a>{{else}}<span{{if $p.SoldOut}} class="gone"{{end}}>{{$p.At.Format "15:04"}}</span>{{end}}{{end}}</div>{{end}}
     <div class="where">
-      <a class="venue" href="/amarach?venue={{.Venue.Slug}}&when=all">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</a>
-      <span class="chip">{{.Venue.District}}</span>
-      {{if .Category}}<span class="chip g-{{groupOf .Venue.Kind}}">{{nice .Category}}</span>{{end}}
-      {{if .AllSoldOut}}<span class="chip sold">Sold out</span>{{else if .SoldOut}}<span class="chip sold">{{.Start.Format "15:04"}} sold out</span>{{else if .Price}}<span class="chip">{{nice .Price}}</span>{{end}}
-      {{if isNew .Event}}<span class="chip new">New</span>{{end}}
-      {{if .Past}}<span class="chip">started</span>{{end}}
-      <a class="cal" href="/amarach/event.ics?id={{.ID}}" title="Add to calendar" aria-label="Add {{nice .Title}} to your calendar">＋ calendar</a>
+      <span class="gdot g-{{groupOf .Venue.Kind}}" aria-hidden="true"></span><a class="venue m" href="/amarach?venue={{.Venue.Slug}}&when=all">{{.Venue.Name}}{{if .Room}} · {{.Room}}{{end}}</a>
+      <span class="m">{{.Venue.District}}</span>
+      {{if .Category}}<span class="m">{{nice .Category}}</span>{{end}}
+      {{if and (not .AllSoldOut) (not .SoldOut) .Price}}<span class="m price">{{nice .Price}}</span>{{end}}
+      {{if .AllSoldOut}}<span class="chip sold">Sold out</span>{{else if .SoldOut}}<span class="chip sold">{{.Start.Format "15:04"}} sold out</span>{{end}}
+      {{if .Past}}<span class="chip started">Started</span>{{end}}
+      <a class="cal" href="/amarach/event.ics?id={{.ID}}" title="Add to calendar" aria-label="Add {{nice .Title}} to your calendar">＋ Cal</a>
     </div>
   </div>
 </article>
@@ -167,7 +251,10 @@
   {{if eq .Tab "on"}}
   <div class="filters">
     <form class="search" action="/amarach" method="get" role="search">
-      <input type="search" name="q" value="{{.Query}}" placeholder="Search acts, shows, venues…" aria-label="Search events">
+      <div class="field">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <input type="search" name="q" value="{{.Query}}" placeholder="Search acts, shows, venues…" aria-label="Search events">
+      </div>
       {{if .Group}}<input type="hidden" name="group" value="{{.Group}}">{{end}}
       <select name="venue" aria-label="Venue" onchange="this.form.submit()">
         <option value="">All venues</option>
@@ -175,17 +262,17 @@
       </select>
       <button type="submit">Search</button>
     </form>
-    <div class="chips">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>
-    {{if not .Venue}}<div class="chips">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
+    <div class="chips" role="group" aria-label="When">{{range .WhenChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>
+    {{if not .Venue}}<div class="chips" role="group" aria-label="What">{{range .GroupChips}}<a href="{{.Href}}" {{if .On}}class="on" aria-current="true"{{end}}>{{if .Key}}<span class="gdot g-{{.Key}}"></span>{{end}}{{.Label}}<span class="n">{{.Count}}</span></a>{{end}}</div>{{end}}
   </div>
   {{if .Venue}}<div class="scope">Showing <strong>{{.VenueName}}</strong> only · <a href="{{amarachURL .When .Group "" .Query}}">all venues</a></div>{{end}}
   {{if .Query}}<div class="scope">{{.Total}} result{{if ne .Total 1}}s{{end}} for <strong>“{{.Query}}”</strong> · <a href="{{amarachURL .When .Group .Venue}}">clear search</a></div>{{end}}
   {{end}}
 
   {{if .Building}}
-    <div class="empty">Just started up: reading the venues' listings now. Refresh in a minute.</div>
+    <div class="empty"><strong>Just started up</strong>Reading the venues' listings now. Refresh in a minute.</div>
   {{else if not .Days}}
-    <div class="empty">{{if eq .Tab "on"}}Nothing in this window.{{if .Hidden}} <a href="{{amarachURL "all" .Group .Venue .Query}}">See all {{.Hidden}} later events</a>.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else}}this week{{end}}.</strong><br>
+    <div class="empty">{{if eq .Tab "on"}}<strong>Nothing in this window</strong>{{if .Hidden}}<a href="{{amarachURL "all" .Group .Venue .Query}}">See all {{.Hidden}} later events</a>.{{else}}Try a wider date range or another venue.{{end}}{{else}}<strong>Nothing new {{if eq .Mode "hour"}}in the last hour{{else if eq .Mode "day"}}since yesterday{{else if eq .Mode "issue"}}that day{{else}}this week{{end}}.</strong>
       Amárach notes each listing the first time it sees it, so this fills up as venues announce shows.
       {{if not .NextCheck.IsZero}}Next check of the venues: {{.NextCheck.Format "15:04"}}.{{end}}
       <br><a href="/amarach?when=weekend">See what's on this weekend →</a>{{end}}</div>
@@ -196,12 +283,12 @@
 
   {{if and (eq .Tab "on") .Days}}
   <div class="toolbar">
-    <span>{{.Total}} event{{if ne .Total 1}}s{{end}} at {{.Venues}} venue{{if ne .Venues 1}}s{{end}} · <a class="maplink" href="{{.MapURL}}">see on map</a></span>
-    <label><input type="checkbox" id="hide-sold"> Hide sold out</label>
+    <span><b>{{.Total}}</b> event{{if ne .Total 1}}s{{end}} at <b>{{.Venues}}</b> venue{{if ne .Venues 1}}s{{end}} <a class="maplink" href="{{.MapURL}}">See on map →</a></span>
+    <label class="switch"><input type="checkbox" id="hide-sold" role="switch"> Hide sold out</label>
   </div>
   {{if gt (len .Days) 2}}
   <nav class="strip" aria-label="Jump to a day">
-    {{range .Days}}<a href="#{{.Anchor}}"{{if .Weekend}} class="we"{{end}}>{{.Short}}<span>{{.Count}}</span></a>{{end}}
+    {{range .Days}}<a href="#{{.Anchor}}" class="{{if .Weekend}}we{{end}}{{if eq .Short "Today"}} now{{end}}"><small>{{if eq .Short "Today"}}Today{{else}}{{.Date.Format "Mon"}}{{end}}</small><b>{{.Date.Format "2"}}</b><span>{{.Count}}</span></a>{{end}}
   </nav>
   {{end}}
   {{end}}
@@ -209,7 +296,7 @@
   {{$view := .}}
   {{range $i, $d := .Days}}
   <section class="day{{if lt $i 2}}{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}} soon{{end}}{{end}}" id="{{$d.Anchor}}">
-    <h2>{{$d.Label}}</h2>
+    <h2><span class="dl">{{$d.Label}}</span>{{if or (eq $d.Label "Today") (eq $d.Label "Amárach")}}<span class="dd">{{$d.Date.Format "Mon 2 January"}}</span>{{end}}{{if $d.Count}}<span class="dc">{{$d.Count}}</span>{{end}}</h2>
     {{if $d.Regulars}}<div class="regs"><a href="/amarach/regulars">Regulars</a>{{range $d.Regulars}}<span><b>{{.Title}}</b> {{range $i, $t := .Times}}{{if $i}}, {{end}}{{$t}}{{end}} · {{.Venue.Name}}</span>{{end}}</div>{{end}}
     {{range $d.Rows}}
       {{template "amarach_event" .}}
@@ -248,14 +335,15 @@
 <style>
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 1rem; }
   @media (min-width: 40rem) { .stats { grid-template-columns: repeat(4, 1fr); } }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.6rem 0.75rem; }
-  .stat b { display: block; font-size: 1.45rem; font-weight: 900; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.8rem 0.95rem; }
+  .stat b { display: block; font-family: var(--serif); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: lining-nums; }
   .stat span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
-  h2.sec { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 1.6rem 0 0.4rem; }
+  h2.sec { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; margin: 2rem 0 0.6rem; padding-bottom: 0.45rem; border-bottom: 1.5px solid var(--ink); }
   .vc { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.75rem 0.85rem; margin-bottom: 0.55rem; }
-  .vc.broken { border-color: #fca5a5; background: #fff7f7; }
+  .vc.broken { border-color: var(--red); background: var(--red-soft); }
   .vc-head { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; }
-  .vc-name { font-weight: 800; font-size: 1.02rem; text-decoration: none; }
+  .vc-name { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+  .vc-name:hover { color: var(--blue); text-decoration: underline; }
   .vc-state { font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
   .vc-state.ok { color: var(--green); } .vc-state.broken { color: var(--red); } .vc-state.waiting { color: var(--muted); }
   .vc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; margin-top: 0.55rem; text-align: center; }
@@ -265,20 +353,22 @@
   .vc-grid span { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
   .vc-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
   .vc-meta a { color: var(--accent); font-weight: 700; }
-  .vl { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; }
-  .vr { display: grid; grid-template-columns: 0.7rem 1fr; gap: 0.6rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .vl { background: var(--card); border: 1px solid var(--line); border-radius: 0.9rem; overflow: hidden; }
+  .vr { display: grid; grid-template-columns: 0.7rem 1fr; gap: 0.7rem; padding: 0.75rem 0.95rem; border-bottom: 1px solid var(--line); }
   .vr:last-child { border-bottom: 0; }
-  .vr.broken { background: #fff5f5; }
+  .vr.broken { background: var(--red-soft); }
   .dotst { width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-top: 0.4rem; background: var(--muted); }
-  .dotst.ok { background: #16a34a; } .dotst.broken { background: var(--red); }
+  .dotst.ok { background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent); } .dotst.broken { background: var(--red); }
   .vr-top { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
   .vr-n { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
   .vr-n b { color: var(--ink); } .vr-n b.hot { color: var(--accent); }
   .vr-meta { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
-  .vr-meta a { color: var(--accent); font-weight: 700; }
+  .vr-meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .vr-meta .bad { color: var(--red); }
   .err { font-family: ui-monospace, monospace; font-size: 0.72rem; color: var(--red); word-break: break-all; margin-top: 0.35rem; }
-  .todo { font-size: 0.85rem; }
+  .todo { font-size: 0.86rem; color: var(--ink-2); line-height: 1.5; padding-left: 1.1rem; }
+  .todo a { font-weight: 600; text-decoration: none; color: var(--ink); }
+  .todo a:hover { color: var(--blue); text-decoration: underline; }
   .todo li { margin: 0.3rem 0; }
   .todo .note { color: var(--muted); font-size: 0.78rem; }
 </style>
@@ -313,9 +403,9 @@
   </div>
 
   <h2 class="sec">Not covered yet</h2>
-  <p class="todo">These venues have events Amárach can't read automatically yet, easiest first. Until then, check their own sites.</p>
+  <p class="todo" style="padding-left:0">These venues have events Amárach can't read automatically yet, easiest first. Until then, check their own sites.</p>
   {{range .Uncovered}}
-    <h3 style="font-size:0.85rem;margin:1rem 0 0.2rem">{{.Label}}</h3>
+    <h3 style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin:1.4rem 0 0.3rem">{{.Label}}</h3>
     <ul class="todo">
     {{range .Venues}}<li><a href="{{.URL}}" rel="noopener" target="_blank">{{.Name}}</a> · {{.District}} <span class="note">· {{.Note}}</span></li>{{end}}
     </ul>
@@ -324,26 +414,26 @@
 
 {{define "amarach_regulars"}}{{template "amarach_top" .}}
 <style>
-  .tt { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.85rem 1rem; margin-top: 0.8rem; }
+  .tt { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.25rem; margin-top: 1rem; }
   .tt-h { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-  .tt-h h2 { margin: 0; font-size: 1.1rem; }
-  .tt-kind { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
-  .tt-kind.g-faith { color: #5b21b6; } .tt-kind.g-culture { color: #075985; } .tt-kind.g-music { color: #9a3412; }
+  .tt-h h2 { margin: 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+  .tt-kind { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gc, var(--muted)); }
   .tt table { border-collapse: collapse; width: 100%; margin-top: 0.55rem; font-size: 0.92rem; }
   .tt td { padding: 0.35rem 0; border-top: 1px solid var(--line); vertical-align: top; }
   .tt td:first-child { width: 45%; color: var(--muted); font-weight: 600; padding-right: 0.6rem; }
-  .tt td:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tt td:last-child { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .tt tr:first-child td { border-top-color: var(--ink); border-top-width: 1.5px; }
   .tt .since { font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-top: 0.4rem; }
-  .tt .notes { margin: 0.6rem 0 0; padding: 0.55rem 0.7rem; background: #eff6ff; border-radius: 0.5rem; font-size: 0.84rem; }
+  .tt .notes { margin: 0.8rem 0 0; padding: 0.7rem 0.85rem; background: var(--blue-soft); border-radius: 0.6rem; font-size: 0.84rem; }
   .tt .notes b { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.15rem; }
   .tt .notes p { margin: 0.15rem 0; }
   .tt .meta { font-size: 0.76rem; color: var(--muted); margin-top: 0.6rem; }
-  .tt .meta a { color: var(--accent); font-weight: 700; }
+  .tt .meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .tt .warn { font-size: 0.8rem; color: var(--red); font-weight: 700; margin-top: 0.5rem; }
   .intro { font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
 </style>
 <main class="wrap">
-  <p class="intro">Times are read from each place's own website{{if .Timetables}} and checked every 6 hours{{end}}. They also appear as a short "Regulars" line under each day on <a href="/amarach" style="color:var(--accent);font-weight:700">What's on</a>.</p>
+  <p class="intro">Times are read from each place's own website{{if .Timetables}} and checked every 6 hours{{end}}. They also appear as a short "Regulars" line under each day on <a href="/amarach" style="color:var(--accent);font-weight:600">What's on</a>.</p>
   {{range .Timetables}}
   <section class="tt" id="{{.Venue.Slug}}">
     <div class="tt-h">
@@ -369,30 +459,31 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
   .wrap.wide { max-width: 78rem; }
-  .mapbar { display: grid; gap: 0.45rem; margin-top: 0.8rem; }
+  .mapbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; margin-top: 1.2rem; }
   .mapbar .row { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; align-items: center; }
-  .mapbar button { font: inherit; font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 99px; cursor: pointer;
-                   background: var(--card); border: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
-  .mapbar button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .mapbar button { font: inherit; font-size: 0.82rem; font-weight: 550; padding: 0.36rem 0.8rem; border-radius: 99px; cursor: pointer;
+                   background: var(--card); border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
+  .mapbar button:hover { border-color: var(--ink-2); color: var(--ink); }
+  .mapbar button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .mapbar button .sw { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: -0.02rem; }
   .mapbar button .n { opacity: 0.6; font-weight: 500; margin-left: 0.25rem; }
   .me { font: 700 0.8rem ui-sans-serif, -apple-system, sans-serif; padding: 0.4rem 0.7rem; border-radius: 99px; cursor: pointer;
-        background: #fff; border: 0; color: #1d4ed8; box-shadow: 0 1px 5px rgba(0,0,0,0.3); }
-  .me.on { background: #1d4ed8; color: #fff; }
+        background: var(--surface); border: 0; color: var(--blue); box-shadow: 0 1px 5px rgba(0,0,0,0.3); }
+  .me.on { background: var(--blue); color: var(--bg); }
   .mapgrid { display: grid; gap: 0.8rem; margin-top: 0.7rem; }
-  #map { height: 62vh; min-height: 22rem; border-radius: 0.7rem; border: 1px solid var(--line); background: #e2e8f0; }
-  .side { background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; display: flex; flex-direction: column; min-height: 0; }
+  #map { height: 62vh; min-height: 22rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--sunk); }
+  .side { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
   .side-h { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
   .side-h b { color: var(--ink); }
   .vlist { overflow-y: auto; }
   .vli { display: grid; grid-template-columns: 0.7rem 1fr auto; gap: 0.6rem; width: 100%; text-align: left; font: inherit; color: inherit;
          background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0.6rem 0.85rem; cursor: pointer; }
-  .vli:hover, .vli.sel { background: #e8f1ff; }
+  .vli:hover, .vli.sel { background: var(--blue-soft); }
   .vli .vdot { width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-top: 0.3rem; }
-  .vli b { font-size: 0.92rem; }
+  .vli b { font-family: var(--serif); font-size: 1rem; font-weight: 700; }
   .vli .vsub { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.1rem; }
   .vli .vnext { display: block; font-size: 0.78rem; margin-top: 0.15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 17rem; }
-  .vli .vcount { font-weight: 800; font-size: 0.95rem; text-align: right; }
+  .vli .vcount { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; text-align: right; font-variant-numeric: lining-nums; }
   .vli .vcount small { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 600; }
   .vli.zero { opacity: 0.55; }
   .side-empty { padding: 1rem; font-size: 0.85rem; color: var(--muted); }
@@ -405,21 +496,26 @@
   @media (max-width: 59.99rem) { .vlist { max-height: none; } }
 
   /* soften the base map so the pins carry the colour */
-  #map .leaflet-tile-pane { filter: saturate(0.35) brightness(1.04) contrast(0.92); }
+  #map .leaflet-tile-pane { filter: saturate(0.3) brightness(1.04) contrast(0.92); }
   /* pins */
   .pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); color: #fff;
          font: 800 12px/1 ui-sans-serif, -apple-system, sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.35);
          transition: transform 0.15s; cursor: pointer; }
   .pin:hover, .pin.sel { transform: scale(1.18); }
   .pin.hollow { background: #fff; border: 2.5px solid var(--c); box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
-  .pin.cluster { background: #0f172a; box-shadow: 0 0 0 4px rgba(15,23,42,0.18), 0 1px 4px rgba(0,0,0,0.35); }
+  .pin.cluster { background: var(--ink); box-shadow: 0 0 0 4px rgba(36,51,255,0.22), 0 1px 4px rgba(0,0,0,0.35); }
   .pin.cluster span { font-size: 9px; font-weight: 600; opacity: 0.75; margin-left: 1px; }
-  .pin.other { background: #94a3b8; border-width: 1.5px; }
-  .medot { width: 16px; height: 16px; border-radius: 50%; background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(37,99,235,0.25); }
+  .pin.other { background: var(--muted); border-width: 1.5px; }
+  .medot { width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(37,99,235,0.25); }
 
   /* popups */
   .leaflet-popup-content { margin: 0.75rem 0.85rem; min-width: 15rem; max-width: 19rem; font: 0.85rem/1.35 ui-sans-serif, -apple-system, sans-serif; }
-  .pop-h b { font-size: 1rem; display: block; }
+  .pop-h b { font-family: var(--serif); font-size: 1.15rem; display: block; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
+  .leaflet-popup-content-wrapper { border-radius: 0.8rem; }
+  .leaflet-bar a { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+  .leaflet-control-attribution { background: color-mix(in srgb, var(--surface) 80%, transparent) !important; color: var(--muted); }
   .pop-h span { color: var(--muted); font-size: 0.76rem; }
   .pop-n { margin: 0.45rem 0 0.2rem; font-weight: 700; font-size: 0.8rem; color: var(--accent); }
   .pop-list { max-height: 15rem; overflow-y: auto; margin: 0 -0.2rem; padding: 0 0.2rem; }
@@ -433,7 +529,7 @@
   .pop-more { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
   .pop-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--line); font-size: 0.78rem; }
   .pop-links a { color: var(--accent) !important; font-weight: 700; text-decoration: none; }
-  .leaflet-tooltip.vname { background: rgba(255,255,255,0.92); border: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.2); color: var(--ink);
+  .leaflet-tooltip.vname { background: color-mix(in srgb, var(--surface) 92%, transparent); border: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.2); color: var(--ink);
                            font: 700 0.7rem ui-sans-serif, -apple-system, sans-serif; padding: 0.05rem 0.35rem; }
   .leaflet-tooltip.vname::before { display: none; }
   .leaflet-tooltip.vt { font: 700 0.75rem ui-sans-serif, -apple-system, sans-serif; padding: 0.15rem 0.45rem; border-radius: 0.35rem; }
@@ -463,7 +559,8 @@
     const pins = {{.Pins}};
     const windows = {{.Windows}};
     const groups = {{.Groups}};
-    const COLORS = { music: '#c2410c', stage: '#be185d', faith: '#6d28d9', sport: '#15803d', culture: '#0369a1' };
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = Object.fromEntries(['music', 'stage', 'faith', 'sport', 'culture'].map(g => [g, css.getPropertyValue('--g-' + g).trim()]));
     const WHEN = [['today', 'Tonight'], ['tomorrow', 'Tomorrow'], ['weekend', 'This weekend'], ['2w', 'Next 2 weeks'], ['month', 'Next month']];
     const WHEN_PHRASE = { today: 'today', tomorrow: 'tomorrow', weekend: 'this weekend', '2w': 'in the next 2 weeks', month: 'in the next month' };
     const q = new URLSearchParams(location.search);

@@ -116,7 +116,7 @@ func TestAmarachRegulars(t *testing.T) {
 	if strings.Contains(body, `class="title">Mass<`) {
 		t.Error("a regular mass should not be an event row")
 	}
-	if !strings.Contains(body, "2 events at 1 venue") {
+	if !strings.Contains(body, "<b>2</b> events at <b>1</b> venue") {
 		t.Error("regular times should not count as events")
 	}
 	if code, _, body := get(t, s, "/amarach/regulars"); code != 200 || !strings.Contains(body, "Regulars") {

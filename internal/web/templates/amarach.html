@@ -579,7 +579,7 @@
         '<span class="vdot" style="background:' + COLORS[r.p.group] + '"></span>' +
         '<span><b>' + esc(r.p.name) + '</b><span class="vsub">' + esc(r.p.district) + (state.me ? ' · ' + km(state.me, [r.p.lat, r.p.lng]).toFixed(1) + ' km' : '') + '</span>' +
         (r.evs.length ? '<span class="vnext">' + esc(nextLabel(r.p, r.evs)) + '</span>' : '') + '</span>' +
-        '<span class="vcount">' + r.evs.length + '<small>events</small></span></button>').join('') ||
+        '<span class="vcount">' + r.evs.length + '<small>event' + (r.evs.length === 1 ? '' : 's') + '</small></span></button>').join('') ||
         '<div class="side-empty">No covered venues of this kind yet.</div>';
     }
     document.getElementById('vlist').addEventListener('click', ev => {

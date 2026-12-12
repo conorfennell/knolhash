@@ -588,3 +588,22 @@ func Test3Arena(t *testing.T) {
 		t.Errorf("jm=%d sold=%d", jm, sold)
 	}
 }
+
+func TestNCH(t *testing.T) {
+	evs, err := NewNCH().parseMonth(read(t, "nch-2026-12.html"), time.Date(2026, 12, 1, 0, 0, 0, 0, Dublin), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, e := range evs {
+		got[e.Start.Format("2006-01-02 15:04")+" "+e.Title] = true
+		if e.Start.Month() != time.December {
+			t.Errorf("neighbouring month leaked: %s %v", e.Title, e.Start)
+		}
+	}
+	for _, want := range []string{"2026-12-12 20:00 ECM 2026: Sir András Schiff", "2026-12-21 13:05 NSOI Christmas Lunchtime", "2026-12-19 10:30 This Way to Christmas! Featuring the Snowman (Relaxed Performance)"} {
+		if !got[want] {
+			t.Errorf("missing %q", want)
+		}
+	}
+}

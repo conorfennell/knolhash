@@ -105,6 +105,7 @@ func DefaultSources() []Source {
 		NewRDS(),
 		NewAviva(),
 		NewThreeArena(),
+		NewNCH(),
 		NewStAgnes(),
 		NewIslamicFoundation(),
 		NewTransportClub(),

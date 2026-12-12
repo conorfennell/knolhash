@@ -519,3 +519,27 @@ func TestIMMA(t *testing.T) {
 		t.Errorf("Irish-language tour: %+v", e)
 	}
 }
+
+func TestRDS(t *testing.T) {
+	evs, err := NewRDS().(*cardSource).parseBody(read(t, "rds.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]Event{}
+	for _, e := range evs {
+		got[e.Title] = e
+		if strings.Contains(e.Title, "Bridge") || strings.Contains(e.Title, "Members") || strings.Contains(e.Title, "Hospitality") {
+			t.Errorf("members-only event kept: %q", e.Title)
+		}
+	}
+	for title, want := range map[string]string{
+		"Everwinter at the RDS": "2026-11-25 2027-01-03", // the site's year is the start's
+		"House of Banksy Dublin – An Unauthorized Exhibition": "2026-12-18 2027-05-16",
+		"Elf Town Dublin 2026": "2026-11-14 2026-12-23",
+	} {
+		e, ok := got[title]
+		if !ok || e.Start.Format("2006-01-02")+" "+e.Until.Format("2006-01-02") != want {
+			t.Errorf("%s: got %v – %v, want %s", title, e.Start, e.Until, want)
+		}
+	}
+}

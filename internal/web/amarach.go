@@ -29,9 +29,11 @@ var amarachGroups = []struct {
 	Key, Label string
 	Kinds      []string
 }{
-	{"music", "Music", []string{"music"}},
+	// Arenas (3Arena, the National Stadium) are mostly concerts: their sport is
+	// caught by event category and title words (see amarach_group.go).
+	{"music", "Music", []string{"music", "arena"}},
 	{"stage", "Stage & comedy", []string{"theatre", "comedy", "arts_centre"}},
-	{"sport", "Sport", []string{"stadium", "sport", "arena"}},
+	{"sport", "Sport", []string{"stadium", "sport"}},
 	{"faith", "Churches & faith", []string{"church", "mosque"}},
 	{"culture", "Museums, film & more", []string{"museum", "heritage", "cinema", "conference", "social_club"}},
 }

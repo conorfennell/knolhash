@@ -39,15 +39,16 @@ var titleRules = []groupRule{
 	{group: "stage", words: []string{"comedy", "comedian", "stand-up", "stand up", "panto", "pantomime", "ballet", "the musical",
 		"magician", "psychic", "circus", "theatre company", "a play", "story slam", "storytelling", "poetry"}},
 	{group: "culture", words: []string{"film", "screening", "exhibition", "lecture", "in conversation", "workshop"}},
-	{group: "music", words: []string{"tribute", "concert", "carols", "by candlelight", "orchestra", "symphony", "choir", "quartet", "live in", "unplugged", "band", "dj"}},
+	{group: "music", words: []string{"tribute", "concert", "carols", "by candlelight", "proms", "orchestra", "symphony", "choir", "quartet", "live in", "unplugged", "band", "dj"}},
 }
 
 // venueGroups override the venue's kind for mixed venues, as the fallback for
 // events that neither category nor title places.
 var venueGroups = map[string]string{
-	"national-stadium":      "music", // gigs and comedy most nights, boxing now and then
-	"helix":                 "music", // mostly concerts; panto and ballet are caught by title
-	"st-patricks-cathedral": "music", // its listings are concerts; services are not listed
+	"national-stadium":      "music",   // gigs and comedy most nights, boxing now and then
+	"helix":                 "music",   // mostly concerts; panto and ballet are caught by title
+	"st-patricks-cathedral": "music",   // its listings are concerts; services are not listed
+	"rds":                   "culture", // public listings are shows, fairs and exhibitions
 }
 
 func init() {

@@ -712,3 +712,24 @@ func TestIndex(t *testing.T) {
 		t.Error("Luuk van Dijk night missing")
 	}
 }
+
+func TestRHA(t *testing.T) {
+	evs, err := NewRHA().(*cardSource).parseBody(read(t, "rha.html"), snapshotNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]Event{}
+	for _, e := range evs {
+		got[e.Title] = e
+		if strings.Contains(e.Category, "Course") {
+			t.Errorf("course kept: %q", e.Title)
+		}
+	}
+	e, ok := got["Mirror Mirror Curated by Diana Copperwhite RHA Keeper"]
+	if !ok || e.Category != "Exhibition" || e.Until.Format("2006-01-02") != "2027-03-28" {
+		t.Errorf("Mirror Mirror: %+v %v (have %d)", e, ok, len(evs))
+	}
+	if len(evs) != 5 {
+		t.Errorf("want the 5 exhibitions still running, got %d", len(evs))
+	}
+}

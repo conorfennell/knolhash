@@ -49,8 +49,8 @@
     header.bar .wrap { padding-top: 0.75rem; }
     nav.tabs { margin-left: 0; width: 100%; gap: 1.3rem; }
     nav.tabs a { padding: 0.55rem 0 0.8rem; }
-    nav.tabs a.wide-only { display: none; } /* six tabs don't fit a phone: Venues is in the footer */
   }
+  @media (max-width: 22rem) { nav.tabs { gap: 0.8rem; } } /* five tabs on the narrowest phones */
 
   /* page headline: says what you're looking at, plus a live fact (Luma / Shotgun pattern) */
   .hero { padding: 2.2rem 0 0.2rem; }
@@ -224,7 +224,7 @@
       <a href="/amarach" {{if eq .Tab "on"}}class="on" aria-current="page"{{end}}>What's on</a>
       {{if .History}}<a href="/amarach/new" {{if eq .Tab "new"}}class="on" aria-current="page"{{end}}>New</a>{{end}}
       {{if .History}}<a href="/amarach/follow" {{if eq .Tab "follow"}}class="on" aria-current="page"{{end}}>Follow</a>{{end}}
-      <a href="/amarach/venues" class="wide-only{{if eq .Tab "venues"}} on{{end}}" {{if eq .Tab "venues"}}aria-current="page"{{end}}>Venues</a>
+      <a href="/amarach/venues" {{if eq .Tab "venues"}}class="on" aria-current="page"{{end}}>Venues</a>
       <a href="/amarach/map" {{if eq .Tab "map"}}class="on" aria-current="page"{{end}}>Map</a>
     </nav>
   </div>
